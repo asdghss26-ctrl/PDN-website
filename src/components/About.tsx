@@ -13,8 +13,8 @@ export function About({ overview, tone = "paper" }: Props) {
       id="about"
       data-tone={tone}
       className={cn(
-        "border-t border-ink/15 px-5 pb-16 pt-20 text-ink md:px-12 md:pb-24 md:pt-24",
-        tone === "nil" ? "bg-nil" : "bg-paper",
+        "border-t border-ink/15 px-5 pb-16 text-ink md:px-12 md:pb-24",
+        tone === "nil" ? "bg-nil pt-20 md:pt-24" : "bg-paper pt-28 md:pt-36",
       )}
     >
       <div className="mx-auto grid max-w-[1500px] gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">

@@ -40,8 +40,8 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
           <Logo />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 font-medium md:flex">
-          {NAV.slice(0, 4).map((item) => {
+        <nav aria-label="Main" className="hidden items-center gap-7 font-medium md:flex">
+          {NAV.slice(0, -1).map((item) => {
             const active = activeRoute === item.path;
             return (
               <a

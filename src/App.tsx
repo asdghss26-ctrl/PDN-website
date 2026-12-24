@@ -59,25 +59,25 @@ const HOME_PAGES: { path: RoutePath; code: string; title: string; summary: strin
     path: "/planner",
     code: "01",
     title: "Lift Options",
-    summary: "Browse lift uses and the systems and finishes available across the range.",
+    summary: "Configure a lift by building use, drive system, shaft layout and cabin finishes.",
   },
   {
     path: "/products",
     code: "02",
-    title: "Products & Services",
-    summary: "Passenger, home, hospital, goods, industrial and panoramic lifts, installation, maintenance and modernisation.",
+    title: "Products & Specifications",
+    summary: "Browse all 50 passenger, home, hospital, goods, industrial and panoramic lifts with full specifications.",
   },
   {
     path: "/process",
     code: "03",
     title: "Services",
-    summary: "Manufacture in Chennai, new installations, maintenance in Tamil Nadu, Kerala, Karnataka and Andhra Pradesh, and modernisation.",
+    summary: "New installations, maintenance across Tamil Nadu, Kerala, Karnataka and Andhra Pradesh, and modernisation.",
   },
   {
-    path: "/contact",
+    path: "/about",
     code: "04",
-    title: "Contact & Quotation",
-    summary: "Based in Chennai, Tamil Nadu, India. Pricing is by quotation on request.",
+    title: "About PDN Elevators",
+    summary: "Chennai-based manufacturer with 7+ years of experience, led by Prabhu Selvam.",
   },
 ];
 
@@ -117,6 +117,7 @@ function HomeDirectory() {
 
 export default function App() {
   const [use, setUse] = useState<UseId>("homes");
+  const [productFilter, setProductFilter] = useState<UseId | "all">("all");
   const route = useRoute();
   useTone(route);
 
@@ -132,11 +133,11 @@ export default function App() {
         )}
         {route === "/planner" && (
           <>
-            <Planner use={use} onChange={setUse} />
+            <Planner use={use} onChange={setUse} onBrowseCategory={setProductFilter} />
             <About overview={HERO.still} tone="nil" />
           </>
         )}
-        {route === "/products" && <Catalog />}
+        {route === "/products" && <Catalog initialFilter={productFilter} />}
         {route === "/process" && (
           <>
             <About overview={HERO.still} />
@@ -144,6 +145,13 @@ export default function App() {
             <Process />
             <ProjectsGallery projects={PROJECTS} />
             <Certifications certifications={CERTIFICATIONS} />
+          </>
+        )}
+        {route === "/about" && (
+          <>
+            <About overview={HERO.still} />
+            <ProjectsGallery projects={PROJECTS} />
+            <Services items={SERVICES} />
           </>
         )}
         {route === "/contact" && <Contact />}

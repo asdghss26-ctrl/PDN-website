@@ -22,6 +22,7 @@ export const NAV = [
   { href: "#/planner", path: "/planner" as const, label: "Lift options" },
   { href: "#/products", path: "/products" as const, label: "Products" },
   { href: "#/process", path: "/process" as const, label: "Services" },
+  { href: "#/about", path: "/about" as const, label: "About" },
   { href: "#/contact", path: "/contact" as const, label: "Contact" },
 ];
 

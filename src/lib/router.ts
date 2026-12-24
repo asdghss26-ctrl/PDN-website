@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 
-export type RoutePath = "/" | "/planner" | "/products" | "/process" | "/contact";
+export type RoutePath = "/" | "/planner" | "/products" | "/process" | "/about" | "/contact";
 
 const VALID_ROUTES: readonly RoutePath[] = [
   "/",
   "/planner",
   "/products",
   "/process",
+  "/about",
   "/contact",
 ];
 
@@ -15,6 +16,7 @@ export const ROUTE_TITLES: Record<RoutePath, string> = {
   "/planner": "Lift Options | PDN Elevators",
   "/products": "Products & Services | PDN Elevators",
   "/process": "Services | PDN Elevators",
+  "/about": "About Us | PDN Elevators",
   "/contact": "Quotation on Request | PDN Elevators",
 };
 

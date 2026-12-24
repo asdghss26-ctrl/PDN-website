@@ -1,10 +1,14 @@
 import { useCallback, useState } from "react";
-import { LIFT_USES, SYSTEM_OPTIONS, type LiftUse } from "../content";
+import { LIFT_USES, SYSTEM_OPTIONS, type LiftUse, type UseId } from "../content";
 import { PRODUCTS } from "../features/products/data";
 import { ProductGrid } from "../features/products/ProductGrid";
 import { ProductDetails } from "./ProductDetails";
 
-export function Catalog() {
+interface Props {
+  initialFilter?: UseId | "all";
+}
+
+export function Catalog({ initialFilter = "all" }: Props) {
   const [selected, setSelected] = useState<LiftUse | null>(null);
   const closeDetails = useCallback(() => setSelected(null), []);
 
@@ -73,7 +77,7 @@ export function Catalog() {
           })}
         </ul>
 
-        <ProductGrid />
+        <ProductGrid initialFilter={initialFilter} />
 
         <div className="mt-16 border-t border-pale/20 pt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { LIFT_USES, type UseId } from "../../content";
 import { PRODUCTS, visibleSpecs } from "./data";
 import { ProductSpecDialog } from "./ProductSpecDialog";
@@ -7,6 +7,8 @@ import type { Product } from "./types";
 interface Props {
   /** When set, shows only products listed under this use category. */
   category?: UseId;
+  /** Optional controlled initial/external filter from Lift Options. */
+  initialFilter?: UseId | "all";
 }
 
 const CATEGORY_NAMES: Record<UseId, string> = Object.fromEntries(
@@ -14,11 +16,15 @@ const CATEGORY_NAMES: Record<UseId, string> = Object.fromEntries(
 ) as Record<UseId, string>;
 
 /** Reusable product card grid: 3 columns on desktop, 2 on tablet, 1 on mobile. */
-export function ProductGrid({ category }: Props) {
+export function ProductGrid({ category, initialFilter = "all" }: Props) {
   const [selected, setSelected] = useState<Product | null>(null);
-  const [activeFilter, setActiveFilter] = useState<UseId | "all">("all");
+  const [activeFilter, setActiveFilter] = useState<UseId | "all">(initialFilter);
   const [query, setQuery] = useState("");
   const closeDetails = useCallback(() => setSelected(null), []);
+
+  useEffect(() => {
+    setActiveFilter(initialFilter);
+  }, [initialFilter]);
 
   const effectiveCategory = category ?? (activeFilter === "all" ? undefined : activeFilter);
 
@@ -140,7 +146,12 @@ export function ProductGrid({ category }: Props) {
                 className="group flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-5 transition-all hover:-translate-y-0.5 hover:border-turn/60 hover:bg-ink/55"
               >
                 {product.photos[0] && (
-                  <div className="mb-5 overflow-hidden rounded-[3px] bg-night/40">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(product)}
+                    aria-label={`View ${product.name} photos and specifications`}
+                    className="mb-5 block w-full overflow-hidden rounded-[3px] bg-night/40 text-left"
+                  >
                     <img
                       src={product.photos[0].src}
                       alt={product.photos[0].alt}
@@ -150,7 +161,7 @@ export function ProductGrid({ category }: Props) {
                       decoding="async"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
-                  </div>
+                  </button>
                 )}
                 <h3 className="font-display text-lg leading-tight">{product.name}</h3>
                 <p className="mt-1.5 text-xs font-semibold tracking-wide text-turn/90">
