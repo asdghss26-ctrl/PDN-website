@@ -17,7 +17,7 @@ export function Services({ items }: Props) {
     <section
       id="services"
       data-tone="nil"
-      className="bg-nil px-5 py-16 text-ink md:px-12 md:py-20"
+      className="bg-nil px-5 pb-16 pt-28 text-ink md:px-12 md:pb-20 md:pt-36"
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">

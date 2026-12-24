@@ -132,28 +132,18 @@ export default function App() {
           </>
         )}
         {route === "/planner" && (
-          <>
-            <Planner use={use} onChange={setUse} onBrowseCategory={setProductFilter} />
-            <About overview={HERO.still} tone="nil" />
-          </>
+          <Planner use={use} onChange={setUse} onBrowseCategory={setProductFilter} />
         )}
         {route === "/products" && <Catalog initialFilter={productFilter} />}
         {route === "/process" && (
           <>
-            <About overview={HERO.still} />
             <Services items={SERVICES} />
             <Process />
             <ProjectsGallery projects={PROJECTS} />
             <Certifications certifications={CERTIFICATIONS} />
           </>
         )}
-        {route === "/about" && (
-          <>
-            <About overview={HERO.still} />
-            <ProjectsGallery projects={PROJECTS} />
-            <Services items={SERVICES} />
-          </>
-        )}
+        {route === "/about" && <About overview={HERO.still} />}
         {route === "/contact" && <Contact />}
       </main>
       <Footer activeRoute={route} />
