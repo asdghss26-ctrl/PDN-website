@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import type { LiftUse } from "../content";
+import { PRODUCTS } from "../features/products/data";
 import { MATCHING_LIFT_TYPES } from "../lib/useDetails";
 import { routeHref } from "../lib/router";
 import { useDialog } from "../lib/useDialog";
@@ -17,6 +18,9 @@ export function ProductDetails({ item, onClose }: Props) {
   if (!item) return null;
 
   const types = MATCHING_LIFT_TYPES[item.id];
+  const samplePhotos = PRODUCTS.filter((p) => p.categories.includes(item.id))
+    .flatMap((p) => p.photos)
+    .slice(0, 4);
 
   return (
     <div
@@ -60,6 +64,23 @@ export function ProductDetails({ item, onClose }: Props) {
           >
             {item.summary}
           </p>
+
+          {samplePhotos.length > 0 && (
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {samplePhotos.map((photo) => (
+                <img
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full rounded-[3px] object-cover"
+                />
+              ))}
+            </div>
+          )}
 
           <h3 className="mt-7 text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
             Matching lift types

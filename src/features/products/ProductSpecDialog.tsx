@@ -55,6 +55,12 @@ export function ProductSpecDialog({ product, onClose }: Props) {
             {product.name}
           </h2>
 
+          {product.description && (
+            <p className="mt-3 max-w-[60ch] text-[0.98rem] leading-relaxed text-ink/85">
+              {product.description}
+            </p>
+          )}
+
           {product.photos.length > 0 && (
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {product.photos.map((photo) => (
@@ -62,6 +68,10 @@ export function ProductSpecDialog({ product, onClose }: Props) {
                   key={photo.src}
                   src={photo.src}
                   alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full rounded-[3px] object-cover"
                 />
               ))}

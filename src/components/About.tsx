@@ -19,6 +19,15 @@ export function About({ overview }: Props) {
           <h2 className="mt-3 max-w-[16ch] font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">
             {COMPANY.fullName}
           </h2>
+          <img
+            src="/images/showcase/03w4YLJsA9WMiPf5cUjPw.webp"
+            alt="PDN Elevators engineering and manufacturing"
+            width={1920}
+            height={1280}
+            loading="lazy"
+            decoding="async"
+            className="mt-6 aspect-[3/2] w-full rounded-[3px] object-cover"
+          />
         </div>
         <div>
           <p className="max-w-[62ch] text-[1.02rem] leading-relaxed text-ink/85">

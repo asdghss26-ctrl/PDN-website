@@ -1,4 +1,8 @@
+import { useCallback, useState } from "react";
 import { LIFT_USES, type UseId } from "../content";
+import { PRODUCTS } from "../features/products/data";
+import { ProductSpecDialog } from "../features/products/ProductSpecDialog";
+import type { Product } from "../features/products/types";
 import { MATCHING_LIFT_TYPES } from "../lib/useDetails";
 import { routeHref } from "../lib/router";
 import { cn } from "../utils/cn";
@@ -9,8 +13,13 @@ interface Props {
 }
 
 export function Planner({ use, onChange }: Props) {
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const closeProduct = useCallback(() => setSelectedProduct(null), []);
+
   const current = LIFT_USES.find((item) => item.id === use) ?? LIFT_USES[0];
   const types = MATCHING_LIFT_TYPES[current.id];
+  const matchingProducts = PRODUCTS.filter((p) => p.categories.includes(current.id));
+  const heroPhoto = matchingProducts.find((p) => p.photos.length > 0)?.photos[0];
 
   return (
     <section
@@ -36,7 +45,7 @@ export function Planner({ use, onChange }: Props) {
             </legend>
             <div className="mt-3 divide-y divide-ink/15 border-y border-ink/15">
               {LIFT_USES.map((item) => (
-                <label key={item.id} className="relative block">
+                <label key={item.id} className="relative block cursor-pointer">
                   <input
                     type="radio"
                     name="lift-use"
@@ -68,6 +77,20 @@ export function Planner({ use, onChange }: Props) {
 
         <div className="lg:pt-16" aria-live="polite">
           <div className="border-2 border-ink bg-nil/70">
+            {heroPhoto && (
+              <div className="border-b border-ink/15 bg-ink/5">
+                <img
+                  src={heroPhoto.src}
+                  alt={current.name}
+                  width={heroPhoto.width}
+                  height={heroPhoto.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+              </div>
+            )}
+
             <div className="border-b border-ink/15 px-6 py-6 md:px-8 md:py-7">
               <p className="text-xs font-semibold tracking-[0.12em] text-door uppercase">
                 Selected use
@@ -95,6 +118,52 @@ export function Planner({ use, onChange }: Props) {
                 ))}
               </ul>
 
+              {matchingProducts.length > 0 && (
+                <div className="mt-8 border-t border-ink/15 pt-6">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h4 className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
+                      Available products ({matchingProducts.length})
+                    </h4>
+                  </div>
+                  <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {matchingProducts.map((product) => (
+                      <li
+                        key={product.id}
+                        className="flex flex-col rounded-[3px] border border-ink/20 bg-paper p-3.5"
+                      >
+                        {product.photos[0] && (
+                          <img
+                            src={product.photos[0].src}
+                            alt={product.photos[0].alt}
+                            width={product.photos[0].width}
+                            height={product.photos[0].height}
+                            loading="lazy"
+                            decoding="async"
+                            className="mb-3 aspect-[4/3] w-full rounded-[2px] object-cover"
+                          />
+                        )}
+                        <h5 className="font-display text-base leading-tight">
+                          {product.name}
+                        </h5>
+                        {product.description && (
+                          <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-ink/75">
+                            {product.description}
+                          </p>
+                        )}
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          onClick={() => setSelectedProduct(product)}
+                          className="mt-3 inline-flex min-h-[36px] items-center self-start border-b-2 border-door text-xs font-semibold text-door transition-colors hover:text-ink"
+                        >
+                          View details
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-ink/15 pt-6">
                 <p className="max-w-[34ch] text-sm leading-relaxed text-ink/75">
                   Options vary by model. Pricing is by quotation on request.
@@ -107,6 +176,8 @@ export function Planner({ use, onChange }: Props) {
           </div>
         </div>
       </div>
+
+      <ProductSpecDialog product={selectedProduct} onClose={closeProduct} />
     </section>
   );
 }

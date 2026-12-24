@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { LIFT_USES, SYSTEM_OPTIONS, type LiftUse } from "../content";
+import { PRODUCTS } from "../features/products/data";
 import { ProductGrid } from "../features/products/ProductGrid";
 import { ProductDetails } from "./ProductDetails";
 
@@ -29,25 +30,41 @@ export function Catalog() {
         </div>
 
         <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {LIFT_USES.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-6"
-            >
-              <h3 className="font-display text-xl leading-tight">{item.name}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-pale/85">
-                {item.summary}
-              </p>
-              <button
-                type="button"
-                aria-haspopup="dialog"
-                onClick={() => setSelected(item)}
-                className="mt-6 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
+          {LIFT_USES.map((item) => {
+            const cover = PRODUCTS.find(
+              (p) => p.categories.includes(item.id) && p.photos.length > 0,
+            )?.photos[0];
+            return (
+              <li
+                key={item.id}
+                className="flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-6"
               >
-                View details
-              </button>
-            </li>
-          ))}
+                {cover && (
+                  <img
+                    src={cover.src}
+                    alt={item.name}
+                    width={cover.width}
+                    height={cover.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="mb-5 aspect-[4/3] w-full rounded-[3px] object-cover"
+                  />
+                )}
+                <h3 className="font-display text-xl leading-tight">{item.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-pale/85">
+                  {item.summary}
+                </p>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => setSelected(item)}
+                  className="mt-6 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
+                >
+                  View details
+                </button>
+              </li>
+            );
+          })}
         </ul>
 
         <ProductGrid />

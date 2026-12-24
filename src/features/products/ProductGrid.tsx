@@ -16,19 +16,63 @@ const CATEGORY_NAMES: Record<UseId, string> = Object.fromEntries(
 /** Reusable product card grid: 3 columns on desktop, 2 on tablet, 1 on mobile. */
 export function ProductGrid({ category }: Props) {
   const [selected, setSelected] = useState<Product | null>(null);
+  const [activeFilter, setActiveFilter] = useState<UseId | "all">("all");
   const closeDetails = useCallback(() => setSelected(null), []);
 
-  const items = category
-    ? PRODUCTS.filter((product) => product.categories.includes(category))
+  const effectiveCategory = category ?? (activeFilter === "all" ? undefined : activeFilter);
+  const items = effectiveCategory
+    ? PRODUCTS.filter((product) => product.categories.includes(effectiveCategory))
     : PRODUCTS;
 
-  if (!items.length) return null;
+  if (!PRODUCTS.length) return null;
+
+  const usedCategories = LIFT_USES.filter((u) =>
+    PRODUCTS.some((p) => p.categories.includes(u.id)),
+  );
 
   return (
     <div className="mt-16">
-      <h3 className="font-display text-2xl leading-tight md:text-3xl">
-        Product specifications
-      </h3>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h3 className="font-display text-2xl leading-tight md:text-3xl">
+          Products &amp; specifications
+        </h3>
+        <p className="text-sm text-pale/75">{items.length} models &amp; services</p>
+      </div>
+
+      {!category && usedCategories.length > 1 && (
+        <div
+          className="mt-6 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter products by lift use"
+        >
+          <button
+            type="button"
+            onClick={() => setActiveFilter("all")}
+            className={`min-h-[38px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
+              activeFilter === "all"
+                ? "border-turn bg-turn text-night"
+                : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
+            }`}
+          >
+            All ({PRODUCTS.length})
+          </button>
+          {usedCategories.map((u) => (
+            <button
+              key={u.id}
+              type="button"
+              onClick={() => setActiveFilter(u.id)}
+              className={`min-h-[38px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
+                activeFilter === u.id
+                  ? "border-turn bg-turn text-night"
+                  : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
+              }`}
+            >
+              {u.name}
+            </button>
+          ))}
+        </div>
+      )}
+
       <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((product) => (
           <li
@@ -39,13 +83,22 @@ export function ProductGrid({ category }: Props) {
               <img
                 src={product.photos[0].src}
                 alt={product.photos[0].alt}
+                width={product.photos[0].width}
+                height={product.photos[0].height}
+                loading="lazy"
+                decoding="async"
                 className="mb-5 aspect-[4/3] w-full rounded-[3px] object-cover"
               />
             )}
             <h3 className="font-display text-lg leading-tight">{product.name}</h3>
-            <p className="mt-2 flex-1 text-xs leading-relaxed text-pale/75">
+            <p className="mt-1.5 text-xs font-semibold tracking-wide text-turn/90">
               {product.categories.map((id) => CATEGORY_NAMES[id]).join(" / ")}
             </p>
+            {product.description && (
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-pale/80">
+                {product.description}
+              </p>
+            )}
             <button
               type="button"
               aria-haspopup="dialog"

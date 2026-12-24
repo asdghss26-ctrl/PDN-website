@@ -10,6 +10,9 @@ export const COMPANY = {
   proprietor: "Prabhu Selvam",
   location: "Chennai, Tamil Nadu, India",
   city: "Chennai",
+  pincode: "600071",
+  email: "pdnelevators@gmail.com",
+  phone: "+91 90871 15262",
   pricing: "Quotation on request",
   maintenanceStates: "Tamil Nadu, Kerala, Karnataka and Andhra Pradesh",
 };
