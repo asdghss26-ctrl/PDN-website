@@ -8,6 +8,7 @@ import { createDust } from "./dust";
 import { createSparks } from "./sparks";
 import { createRide, floorName, type RideStatus } from "./ride";
 import { createTimeline, ramp, smooth, viewAt, type View } from "./timeline";
+import { setQualityProfile } from "./quality";
 import type { V3 } from "./kit";
 import * as D from "./dims";
 
@@ -69,6 +70,9 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
+  const small = Math.min(window.innerWidth, window.innerHeight) < 700;
+  setQualityProfile(renderer, small);
+
   const assets = await loadAssets();
   const scene = new THREE.Scene();
   const studio = createStudio(renderer, assets.workshop);
@@ -97,12 +101,11 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
   key.position.set(7, 12.5, 10);
   key.target.position.set(0, 0, 0);
   key.castShadow = true;
-  const small = Math.min(window.innerWidth, window.innerHeight) < 700;
   key.shadow.mapSize.setScalar(small ? 1536 : 2048);
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 34 });
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.005;
-  key.shadow.radius = 2.1;
+  key.shadow.radius = 1.2;
   rig.add(key, key.target);
   scene.add(rig);
   const day = new THREE.Color("#fff6e6");
@@ -122,10 +125,17 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
   const size = { w: 1, h: 1 };
   /** The part of the screen the model may use. It changes with the text of each step. */
   let safeAt = (_: number): Box => ({ x: 0, y: 0, w: size.w, h: size.h });
-  let maxRatio = Math.min(window.devicePixelRatio || 1, 2);
-  /** Pixels we are willing to draw per frame, so very large screens stay smooth. */
-  const BUDGET = 4.5e6;
-  const ratio = () => Math.min(maxRatio, Math.max(1, Math.sqrt(BUDGET / (size.w * size.h))));
+  const deviceRatio = () => Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = deviceRatio();
+  let quality = 1;
+  /** Pixels we are willing to draw per frame: generous on desktop, leaner on mobile. */
+  const BUDGET = small ? 3e6 : 9e6;
+  const ratio = () => Math.min(dpr, Math.max(1, Math.sqrt(BUDGET / (size.w * size.h)))) * quality;
+  function applyResolution() {
+    renderer.setPixelRatio(ratio());
+    renderer.setSize(size.w, size.h, false);
+    dirty = true;
+  }
   let target = 0;
   let s = 0;
   let night = 0;
@@ -249,20 +259,43 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
     options.onFrame({ s, night: dark, focus, locate });
   }
 
-  /* Drop the resolution a little if the device cannot keep up. */
-  let slow = 0;
+  /* Only rendered frames count: idle rAF ticks are not a measure of render cost. */
+  const SLOW_FRAME = 0.028;
+  const FAST_FRAME = 0.020;
+  const DEGRADE_AFTER = 40;
+  const RECOVER_AFTER = 80;
+  const COOLDOWN_FRAMES = 90;
+  let streak = 0;
+  let cooldown = 0;
   function watchSpeed(dt: number) {
-    slow = dt > 0.028 ? slow + 1 : Math.max(0, slow - 2);
-    if (slow > 40 && ratio() <= 1 && shading) {
-      shading = false;
-      slow = 0;
-      dirty = true;
+    if (cooldown > 0) {
+      cooldown--;
+      return;
     }
-    if (slow > 40 && ratio() > 1) {
-      maxRatio = Math.max(1, ratio() - 0.25);
-      slow = 0;
-      renderer.setPixelRatio(ratio());
-      renderer.setSize(size.w, size.h, false);
+    if (dt > SLOW_FRAME) streak = Math.min(DEGRADE_AFTER, streak + 1);
+    else if (dt < FAST_FRAME) streak = Math.max(-RECOVER_AFTER, streak - 1);
+    else streak = 0;
+
+    if (streak >= DEGRADE_AFTER) {
+      streak = 0;
+      cooldown = COOLDOWN_FRAMES;
+      if (quality > 0.5) {
+        quality = Math.max(0.5, quality - 0.25);
+        applyResolution();
+      } else if (shading) {
+        shading = false;
+        dirty = true;
+      }
+    } else if (streak <= -RECOVER_AFTER) {
+      streak = 0;
+      cooldown = COOLDOWN_FRAMES;
+      if (!shading) {
+        shading = true;
+        dirty = true;
+      } else if (quality < 1) {
+        quality = Math.min(1, quality + 0.25);
+        applyResolution();
+      }
     }
   }
 
@@ -348,8 +381,10 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
     raf = requestAnimationFrame(tick);
     const elapsed = (now - last) / 1000;
     last = now;
-    if (elapsed < 0.2) watchSpeed(elapsed);
-    if (update(Math.min(elapsed, 0.1))) draw();
+    if (update(Math.min(elapsed, 0.1))) {
+      draw();
+      if (elapsed < 0.2) watchSpeed(Math.min(elapsed, 0.1));
+    }
   }
 
   /* ---------- outside world ---------- */
@@ -372,9 +407,8 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
     size.h = h;
     safeAt = safe;
     camera.aspect = w / h;
-    renderer.setPixelRatio(ratio());
-    renderer.setSize(w, h, false);
-    dirty = true;
+    dpr = deviceRatio();
+    applyResolution();
   }
 
   renderer.compile(scene, camera);

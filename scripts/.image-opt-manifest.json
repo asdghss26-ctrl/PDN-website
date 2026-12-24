@@ -1,0 +1,1194 @@
+{
+  "-BG3dFkDnL2wVCt-wFKbm.jpg": {
+    "sha256": "9e05e372b31bc6ffafe7d7f9394fd87a0adf5c448f7d02931d9f041679d8f22a",
+    "dest": "public/images/products/-BG3dFkDnL2wVCt-wFKbm.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 312036,
+    "optBytes": 34256
+  },
+  "-xifqb2kLqgsf_F9Df9_U.jpg": {
+    "sha256": "52bf662f63e3749907fb5b3bc4a4b13f434c2e788998b2ba6e45fcb3c2e95047",
+    "dest": "public/images/products/-xifqb2kLqgsf_F9Df9_U.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 499551,
+    "optBytes": 57062
+  },
+  "03w4YLJsA9WMiPf5cUjPw.jpg": {
+    "sha256": "d3749d37263fbd6fdffcfcbda7136f445cdc74ee7a223e72adba7ddd82b8689f",
+    "dest": "public/images/showcase/03w4YLJsA9WMiPf5cUjPw.webp",
+    "width": 1920,
+    "height": 1280,
+    "origBytes": 1276778,
+    "optBytes": 68194
+  },
+  "0NoHXK43YIeo5-jxugpRy.jpg": {
+    "sha256": "3b488edb11350025f6b5d15bddd1ec0b04bcbc3d807d956e638544daa4701b0b",
+    "dest": "public/images/products/0NoHXK43YIeo5-jxugpRy.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 442907,
+    "optBytes": 37410
+  },
+  "0ZlEcAGmah5HA3xQDTm2f.jpg": {
+    "sha256": "7c738d30f1b44a17bc667de650253bed405245f04ccf936eac7aa42dbeb9d534",
+    "dest": "public/images/products/0ZlEcAGmah5HA3xQDTm2f.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 630691,
+    "optBytes": 98438
+  },
+  "1x_uNgdHSqp-1PGalzf76.jpg": {
+    "sha256": "a51943506baa9b629887c128d1480ffb449e26f3207beddedbd73f9a415fd8fc",
+    "dest": "public/images/products/1x_uNgdHSqp-1PGalzf76.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 463354,
+    "optBytes": 35478
+  },
+  "227VMB5ylj0FdhkgURa3Z.jpg": {
+    "sha256": "c24a0551ac577366315ce2f884980d987effbb95d5b45550946c6978598c4dda",
+    "dest": "public/images/products/227VMB5ylj0FdhkgURa3Z.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 278264,
+    "optBytes": 16384
+  },
+  "23L1Dk8OfokhjTnjiwUzI.jpg": {
+    "sha256": "9ce28dbfb644c89447479eaceeed28d57fc2b1e784ca39f2fb26d2a9a0c3d334",
+    "dest": "public/images/products/23L1Dk8OfokhjTnjiwUzI.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 550218,
+    "optBytes": 86598
+  },
+  "2P_2p66JgvCA7lsWsFq07.jpg": {
+    "sha256": "af574ce921925721a877d22828080f0539970859ad84bd650fd2c84cb583dc1a",
+    "dest": "public/images/products/2P_2p66JgvCA7lsWsFq07.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 267979,
+    "optBytes": 34254
+  },
+  "2v0K6p7meAakGGTQYnVcc.jpg": {
+    "sha256": "5b84ded64ae1773d40d58cceff41cf40aded990f982cee0b8cc381c1e0fb7412",
+    "dest": "public/images/products/2v0K6p7meAakGGTQYnVcc.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 377492,
+    "optBytes": 29758
+  },
+  "39Npva_2L_rHyq3cKEA7E.jpg": {
+    "sha256": "14dd807598ef50247988a41cc94e0bea6fbd6ab417ef6379fc5e4a6b91f9e7fd",
+    "dest": "public/images/products/39Npva_2L_rHyq3cKEA7E.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 467914,
+    "optBytes": 54940
+  },
+  "3bsKH3_ZouuCdqkfKRyX2.jpg": {
+    "sha256": "da9ae79202e2db7b40b7664a4f119a37cf28f05d9bdc189e231a77669cb721b9",
+    "dest": "public/images/products/3bsKH3_ZouuCdqkfKRyX2.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 426163,
+    "optBytes": 74270
+  },
+  "41j-8orBwcpUy40O_sj2p.jpg": {
+    "sha256": "538bb46a645ea38604711b7979c9dcf3692516c9db5f0883eec903533da640b2",
+    "dest": "public/images/products/41j-8orBwcpUy40O_sj2p.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 529674,
+    "optBytes": 69684
+  },
+  "4JHrg1O-6BccVFbitG0pH.jpg": {
+    "sha256": "9ca13b53658cd403edac21b74028019eb0f4e2e0b387ea11348b78c532bf83cd",
+    "dest": "public/images/products/4JHrg1O-6BccVFbitG0pH.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 259111,
+    "optBytes": 31324
+  },
+  "4k3KDewuAoHOPiypGgWVa.jpg": {
+    "sha256": "a4c007c8da3dd1b58c6b03ddf979e70691260efb99d4f520fc15792b6ff7901a",
+    "dest": "public/images/products/4k3KDewuAoHOPiypGgWVa.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 633962,
+    "optBytes": 99470
+  },
+  "5EMkfYvrb1WDHIr9cxZR6.jpg": {
+    "sha256": "e18ee914eb52f258634e17fa2f9085127a0d56d71114a7a424a80b073c9d44b9",
+    "dest": "public/images/products/5EMkfYvrb1WDHIr9cxZR6.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 299051,
+    "optBytes": 41730
+  },
+  "6R2s2qK5ZyuXxJZdQBB4T.jpg": {
+    "sha256": "538bb46a645ea38604711b7979c9dcf3692516c9db5f0883eec903533da640b2",
+    "dest": "public/images/products/6R2s2qK5ZyuXxJZdQBB4T.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 529674,
+    "optBytes": 69684
+  },
+  "6kdd8nkl_MWr1bjbr_Oqk.png": {
+    "sha256": "435c5f57ca4147c2138cb13e964d940b737eaeec148ef955e257e9fa81cf3aa0",
+    "dest": "public/images/showcase/6kdd8nkl_MWr1bjbr_Oqk.webp",
+    "width": 1200,
+    "height": 540,
+    "origBytes": 551354,
+    "optBytes": 75934
+  },
+  "6twEuUeqDw_z8Bq-ZTnml.jpg": {
+    "sha256": "79e4394e1418e61bd190398d332dbdc1eb9386ccd65afa28932857c3c18a8fa6",
+    "dest": "public/images/products/6twEuUeqDw_z8Bq-ZTnml.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 399569,
+    "optBytes": 20050
+  },
+  "76EqHGblOq7pWPw-UgZyj.jpg": {
+    "sha256": "e2062155475b7c37041e6f8ddfba5d89f2477aa687805b3a6b4426a7fa1aaa8c",
+    "dest": "public/images/products/76EqHGblOq7pWPw-UgZyj.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 452893,
+    "optBytes": 29414
+  },
+  "7JXK7fAvb_SeSXfjLKuGN.jpg": {
+    "sha256": "995ea5769e2a7f7e85d5a4f32001fc0a7e2f71439e0e37310c6475ed1ccd2f0a",
+    "dest": "public/images/products/7JXK7fAvb_SeSXfjLKuGN.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 573942,
+    "optBytes": 98996
+  },
+  "7NTT21ctXq4Z1yvUVqkwQ.jpg": {
+    "sha256": "88d0f1650edc587fe83beeaec1bfd11f1b7a0d158617f69cf414cb88c29385e7",
+    "dest": "public/images/products/7NTT21ctXq4Z1yvUVqkwQ.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 514315,
+    "optBytes": 64856
+  },
+  "7gIa7dMR-JXypV28GtugF.jpg": {
+    "sha256": "bc878ec8c92ed1a8c2860b12f5e8e427c65d84c27eb560adf06c12126c6d0d19",
+    "dest": "public/images/products/7gIa7dMR-JXypV28GtugF.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 470792,
+    "optBytes": 54440
+  },
+  "85A4bALGGT3dREMApTyy_.jpg": {
+    "sha256": "68b47999252ee302a66243ba852bbd6d7f8086d3f11fede2e2cbd262a744fe0a",
+    "dest": "public/images/products/85A4bALGGT3dREMApTyy_.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 281500,
+    "optBytes": 38830
+  },
+  "8HphCPvDFS8hPnahyCwDH.jpg": {
+    "sha256": "5b84ded64ae1773d40d58cceff41cf40aded990f982cee0b8cc381c1e0fb7412",
+    "dest": "public/images/products/8HphCPvDFS8hPnahyCwDH.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 377492,
+    "optBytes": 29758
+  },
+  "90aBIPisTsxsfGQEzevPu.jpg": {
+    "sha256": "f476bcb44ee1624c4372dabe0c3ea03185de71ba2376c808c85a8924fe3d87de",
+    "dest": "public/images/products/90aBIPisTsxsfGQEzevPu.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 234596,
+    "optBytes": 21554
+  },
+  "9AWdvEjPH56vfprWa6cO7.jpg": {
+    "sha256": "c7505ed4d8b4c45c72b1446bd2faa7403fb416bbdd1eb5c2afb91b85812ba4e4",
+    "dest": "public/images/products/9AWdvEjPH56vfprWa6cO7.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 315616,
+    "optBytes": 16692
+  },
+  "9jgANNZCi1GjosstsIxxi.jpg": {
+    "sha256": "16cfd2b57d94eb41d2c23d0e202a30842270d2ca6a201508da57e0739ed70947",
+    "dest": "public/images/products/9jgANNZCi1GjosstsIxxi.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 396911,
+    "optBytes": 24620
+  },
+  "9rImgsnzsrNIz6WBTMtkQ.jpg": {
+    "sha256": "661be5336d8805a2d7128f2f537b3b8ca0191ba602dc55b94b5eeba33a02c347",
+    "dest": "public/images/products/9rImgsnzsrNIz6WBTMtkQ.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 525506,
+    "optBytes": 71120
+  },
+  "9svOHuZfYTdpgO7BEBKSp.jpg": {
+    "sha256": "c70efcc7f7d7727e0768da4ac02a2346a4d0df5d7f38a92adf11a9b43430f0fe",
+    "dest": "public/images/products/9svOHuZfYTdpgO7BEBKSp.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 574540,
+    "optBytes": 93382
+  },
+  "A7i8STEvCpCUjVXE0viuG.jpg": {
+    "sha256": "a1ec24263510421c2f930087b99fafffec769c54524e73c44085eeb21f42c1f4",
+    "dest": "public/images/products/A7i8STEvCpCUjVXE0viuG.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 362966,
+    "optBytes": 14910
+  },
+  "AE4p7jblMzEwWt1GDe9lw.jpg": {
+    "sha256": "11c1c19177f1c7065ae00791d96d8057e84456587e057285ab5207e03acf9100",
+    "dest": "public/images/products/AE4p7jblMzEwWt1GDe9lw.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 197995,
+    "optBytes": 15152
+  },
+  "AbwCaeDXXYC4-jxr1kpk2.jpg": {
+    "sha256": "f39bcbb687cd88c6ea5ee40c26d6679d5fe2fe04f727451725719be915b5d637",
+    "dest": "public/images/products/AbwCaeDXXYC4-jxr1kpk2.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 363393,
+    "optBytes": 62984
+  },
+  "Ak2BtyFXMnU_ystLpQJOR.png": {
+    "sha256": "4784aaa20d2960fe1e20646fe6a04538617879c0f9afd7d276cdaa53867598bc",
+    "dest": "public/images/showcase/Ak2BtyFXMnU_ystLpQJOR.webp",
+    "width": 1920,
+    "height": 760,
+    "origBytes": 1572036,
+    "optBytes": 89204
+  },
+  "C0en9fXdwRJ1rrYx7MVD9.jpg": {
+    "sha256": "3a0de4658a70ae368884ff1dcccd409f5cd6954cdaee9c9c71926920db290a99",
+    "dest": "public/images/products/C0en9fXdwRJ1rrYx7MVD9.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 642375,
+    "optBytes": 98424
+  },
+  "DG_3q4lpetAkKhJnPiK21.jpg": {
+    "sha256": "2037fbf2e2c29c1a35038959d2c2b9abb0a1a3a8ad2807d7c1f11f63209f736b",
+    "dest": "public/images/products/DG_3q4lpetAkKhJnPiK21.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 456649,
+    "optBytes": 39688
+  },
+  "DIROGKr2VYruzSBN4L66t.jpg": {
+    "sha256": "b8e2ecda08b3efd5a282e8c0e03d8f41b62a2cc7cf0140086f4e6cb3abb79c49",
+    "dest": "public/images/products/DIROGKr2VYruzSBN4L66t.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 550138,
+    "optBytes": 77730
+  },
+  "DJ1yOmwP1dRjgqlz8AfoF.jpg": {
+    "sha256": "754282fef053a84a252037667550f061a307cb7d55919097cef8e0e7238a47fc",
+    "dest": "public/images/products/DJ1yOmwP1dRjgqlz8AfoF.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 505948,
+    "optBytes": 58512
+  },
+  "DmBcU96M9TVa3WWiF5qAl.jpg": {
+    "sha256": "03b11682a94581931df265f64305ac6cfa09d0f972c11d7270ba5c0940e72c79",
+    "dest": "public/images/products/DmBcU96M9TVa3WWiF5qAl.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 500420,
+    "optBytes": 76370
+  },
+  "EDgnwuh5rf8-2mKg79gl4.jpg": {
+    "sha256": "ffaf06bf57452b6bd72be34c0bb2035987a12d852ccaff68a103983fabaa351f",
+    "dest": "public/images/products/EDgnwuh5rf8-2mKg79gl4.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 498466,
+    "optBytes": 53258
+  },
+  "El1yTAJUpVaaMQbmSftjH.jpg": {
+    "sha256": "8863b0d2fbd654518dc6423390103a74f02b0e0bb1e17bd2de4fe848e75dd38a",
+    "dest": "public/images/products/El1yTAJUpVaaMQbmSftjH.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 563662,
+    "optBytes": 78352
+  },
+  "Fa0p3EkCQZGFEQtGR_5ko.jpg": {
+    "sha256": "a1622e8be24acc1228a47e18659f04f79a6647e1b964f80269e0f9943fd97181",
+    "dest": "public/images/products/Fa0p3EkCQZGFEQtGR_5ko.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 567249,
+    "optBytes": 80820
+  },
+  "H-6OjMG04NktNr3Lep0pg.jpg": {
+    "sha256": "98fee3f2af8018949f7ca205ccaef14e0bc50f759d3bc322d23ac540f3fe9ef3",
+    "dest": "public/images/products/H-6OjMG04NktNr3Lep0pg.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 316355,
+    "optBytes": 20250
+  },
+  "HE88kot33CzhDDH4DZUGr.jpg": {
+    "sha256": "5e47e27f76852af57b4de4aee7badc5ac5786f6c2edc7c26e44e6730bae1efa1",
+    "dest": "public/images/products/HE88kot33CzhDDH4DZUGr.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 386315,
+    "optBytes": 54124
+  },
+  "HjoNBw5n1zg4NJ_idb7cR.jpg": {
+    "sha256": "9c045f0d86652572549f04ae247697919ce63a4256d5ec35b28aacdd1e58f98f",
+    "dest": "public/images/products/HjoNBw5n1zg4NJ_idb7cR.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 396698,
+    "optBytes": 41702
+  },
+  "IA9_wQfp1V3prg4hVAX-D.jpg": {
+    "sha256": "76aa9a81b89b178c8dd47b20f83d9c0ac509f00803c853b421433167d50ed095",
+    "dest": "public/images/products/IA9_wQfp1V3prg4hVAX-D.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 406609,
+    "optBytes": 84070
+  },
+  "Icg-KCVc7CdHOFMy3QoAQ.jpg": {
+    "sha256": "cd1d0a15fe73676c45e9b6e3913e15011eb7f6d196539301e2739260f3bde93c",
+    "dest": "public/images/products/Icg-KCVc7CdHOFMy3QoAQ.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 584807,
+    "optBytes": 79686
+  },
+  "JOxNMDarOKWSyTotBR83L.jpg": {
+    "sha256": "f941121fe9a55d4e5bc7b83bdf827719a6a46cf717ca036412a949bb882cc08a",
+    "dest": "public/images/products/JOxNMDarOKWSyTotBR83L.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 473504,
+    "optBytes": 50044
+  },
+  "LhmEjUuZ0EeRB2J0bK_o2.jpg": {
+    "sha256": "60514038d58f4508f1cf3fec2ffacbd19949cf4b6b8fbba82cd08c9b5ec69b46",
+    "dest": "public/images/products/LhmEjUuZ0EeRB2J0bK_o2.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 255372,
+    "optBytes": 20186
+  },
+  "LiIDXQe7hqQM36RMPULpS.jpg": {
+    "sha256": "430f17ba07727e16ff97d90f43816ed15bd798570fb9a802cfd56f817661b9a2",
+    "dest": "public/images/products/LiIDXQe7hqQM36RMPULpS.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 280520,
+    "optBytes": 15074
+  },
+  "LunFhN8CQPP0T1WspLVHu.png": {
+    "sha256": "467e28992e1063ac510e4087b2bcf2a5ea3aa5ba7d8f0854140e0fe316410977",
+    "dest": "public/images/showcase/LunFhN8CQPP0T1WspLVHu.webp",
+    "width": 1920,
+    "height": 760,
+    "origBytes": 2048183,
+    "optBytes": 139332
+  },
+  "MUbev_5Vgm0NJ5wcoIIQH.jpg": {
+    "sha256": "5ec22efea3b19f1c670fb3b9487fe125392587147f89038a545ff1b47edc36ba",
+    "dest": "public/images/products/MUbev_5Vgm0NJ5wcoIIQH.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 423238,
+    "optBytes": 54336
+  },
+  "McsZPuJ-oa50WhCiyPjvr.jpg": {
+    "sha256": "5e0b49fed3615690978ea71e4f8a2a61302ef53ada89e133922c0928d2b1a633",
+    "dest": "public/images/products/McsZPuJ-oa50WhCiyPjvr.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 312365,
+    "optBytes": 16270
+  },
+  "Mei_vgUtTGZnciwd3xKHN.jpg": {
+    "sha256": "9fc998d7f8dfed95de65f0050fd4f4f1e47d55e3360fce8cb2f6c1f1046c6f58",
+    "dest": "public/images/products/Mei_vgUtTGZnciwd3xKHN.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 432471,
+    "optBytes": 50586
+  },
+  "Mwb2ykud-qVjCJ4hMAQAN.jpg": {
+    "sha256": "853bda317c3deca754ae8ed4c6bcc0e23773ff5eb46275252ec77ef1fa4ac632",
+    "dest": "public/images/products/Mwb2ykud-qVjCJ4hMAQAN.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 357289,
+    "optBytes": 25338
+  },
+  "NAHr2oO7jQ9oT6rKjrplf.jpg": {
+    "sha256": "72082d35205d61ac55e4ce764aada3d533ecdc7d5a3e32c81054f86d65d33579",
+    "dest": "public/images/products/NAHr2oO7jQ9oT6rKjrplf.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 541404,
+    "optBytes": 93528
+  },
+  "O2aNV216ndukdcziPX8CD.jpg": {
+    "sha256": "4324b2178a89e8b8b63ebefacf5283003d6d48cadd6e0ed126d8fe8d791668aa",
+    "dest": "public/images/products/O2aNV216ndukdcziPX8CD.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 562492,
+    "optBytes": 73056
+  },
+  "O5LjcLczFgTvMBckPJ5PR.jpg": {
+    "sha256": "cadce8056cdf4672b436c8ad5130e56244d296a4e0b96fcfcd40df777171576a",
+    "dest": "public/images/products/O5LjcLczFgTvMBckPJ5PR.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 490323,
+    "optBytes": 57620
+  },
+  "OKu45ATCwvgXpE2csN72q.jpg": {
+    "sha256": "ed7b91da14988aacb6fc4b5c13fbe9182b6b4e853e69ee1da61dbb417f804cd8",
+    "dest": "public/images/products/OKu45ATCwvgXpE2csN72q.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 322535,
+    "optBytes": 42336
+  },
+  "OqqmXYk7xDA2vW_OVR_0J.jpg": {
+    "sha256": "28d25c97db50fa8a2431b8816fdaba89811bfd7f9d28d063b500d658574230b5",
+    "dest": "public/images/products/OqqmXYk7xDA2vW_OVR_0J.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 552555,
+    "optBytes": 77252
+  },
+  "OtVNW0MxePdHe12Xn2rJH.jpg": {
+    "sha256": "cf6d805a6e193fee3596c6623810ee89bc77b025ebbc755b0c564ad13bf8735b",
+    "dest": "public/images/products/OtVNW0MxePdHe12Xn2rJH.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 419369,
+    "optBytes": 78110
+  },
+  "OzRTCWO54ukDT_mxPJDNd.jpg": {
+    "sha256": "8bf11242b281bbcddee27bd2b4abedac34edbec5f8ce214a09a8e52cf4358253",
+    "dest": "public/images/products/OzRTCWO54ukDT_mxPJDNd.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 427635,
+    "optBytes": 38032
+  },
+  "P6tKNSintiUoAgdrtKwEw.png": {
+    "sha256": "340bb3b5316b2571a6c3ec46eeb4d41e81f0e58a0caa70319085b3b2c65e1214",
+    "dest": "public/images/showcase/P6tKNSintiUoAgdrtKwEw.webp",
+    "width": 1920,
+    "height": 760,
+    "origBytes": 1585330,
+    "optBytes": 85366
+  },
+  "P8wmx00c-zeTUnpIFpt0J.jpg": {
+    "sha256": "eec07602415b5e5d9e6e5e560c4ca82d755deb866f15a2397f2e06361f81f497",
+    "dest": "public/images/products/P8wmx00c-zeTUnpIFpt0J.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 395531,
+    "optBytes": 36864
+  },
+  "P_HtJiw2f9b1KX-xkJ5C5.jpg": {
+    "sha256": "56031c0f626afb2ac2a0726e13c39c9c292701dd8375e1514ed2d5d1649f249d",
+    "dest": "public/images/products/P_HtJiw2f9b1KX-xkJ5C5.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 453770,
+    "optBytes": 34808
+  },
+  "PmQZulIk1kan6NI6C3IyD.jpg": {
+    "sha256": "aea99098343f550aaf65186e504084290c7f8da82cad4073b90170fb5a5e03b6",
+    "dest": "public/images/products/PmQZulIk1kan6NI6C3IyD.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 468996,
+    "optBytes": 61726
+  },
+  "QLjQq1nHKMGD0T-ORAx1u.jpg": {
+    "sha256": "0a8bd171cf1f864059d51682f0b70d072375965d12f2b2326aef66c4eaefadb1",
+    "dest": "public/images/products/QLjQq1nHKMGD0T-ORAx1u.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 395035,
+    "optBytes": 28216
+  },
+  "SmWavwNIrGweTqCWnA-zo.jpg": {
+    "sha256": "e5b03d15374043df56256d7c9a6f9d8682637c62bdea5b792763c1a49fae48db",
+    "dest": "public/images/showcase/SmWavwNIrGweTqCWnA-zo.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 561123,
+    "optBytes": 87340
+  },
+  "Tj6OBJfXNJcfaB_P3zd7w.jpg": {
+    "sha256": "7c738d30f1b44a17bc667de650253bed405245f04ccf936eac7aa42dbeb9d534",
+    "dest": "public/images/products/Tj6OBJfXNJcfaB_P3zd7w.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 630691,
+    "optBytes": 98438
+  },
+  "TyBSYgVSwqGjaIAZDj_9v.jpg": {
+    "sha256": "79c1f752261d7d20fefa8d514a94a88a4c1919c5a1932452b23c66ebfac92a03",
+    "dest": "public/images/products/TyBSYgVSwqGjaIAZDj_9v.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 446404,
+    "optBytes": 76262
+  },
+  "UIHKUSZmRj1ee6X3hG9o0.jpg": {
+    "sha256": "b0fe63487582ed7236287c7a53e1cba6bbd789be9ef302ccf3b4ad6242278980",
+    "dest": "public/images/showcase/UIHKUSZmRj1ee6X3hG9o0.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 466462,
+    "optBytes": 39580
+  },
+  "Uh3XYAaO4G3PVS4EXdwbu.jpg": {
+    "sha256": "4fc7a6eef97c2a7635a97acff45fc4b9b58d9983f82a5f9484c45e4d29a06fd6",
+    "dest": "public/images/products/Uh3XYAaO4G3PVS4EXdwbu.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 517340,
+    "optBytes": 54406
+  },
+  "UnGsx4TuqLU8PnM9My5l4.jpg": {
+    "sha256": "5df4e979279456c19b05ec11c51d1c281959064545f956030b890f416637f8c2",
+    "dest": "public/images/products/UnGsx4TuqLU8PnM9My5l4.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 456771,
+    "optBytes": 78458
+  },
+  "VOvBhx55Yyyui3mat-5eM.jpg": {
+    "sha256": "d3c59764bc0059a5ba5e533f8d1fa9eb3303fbc2da4e82cc56f74df5d15cad00",
+    "dest": "public/images/products/VOvBhx55Yyyui3mat-5eM.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 445307,
+    "optBytes": 48774
+  },
+  "Vh6kx_fBsUiG_W8QEshnC.jpg": {
+    "sha256": "756a3a73e134a9a40e18ba77711622e4792996da9e7767cad4fccfd86a17a111",
+    "dest": "public/images/products/Vh6kx_fBsUiG_W8QEshnC.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 402515,
+    "optBytes": 21080
+  },
+  "W1E_s1vJEplplfwIwOxUv.jpg": {
+    "sha256": "7f615f00d25c42575c5e526c354a7335677f680b41905f36eea6f9afbf1ce568",
+    "dest": "public/images/products/W1E_s1vJEplplfwIwOxUv.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 479333,
+    "optBytes": 92674
+  },
+  "WNbf3btpvl2I_EHAm8GN4.jpg": {
+    "sha256": "b521ed2ce6d8feb3e77969fe370f08768a677e8e883dc50b04d04bc6478f0f30",
+    "dest": "public/images/showcase/WNbf3btpvl2I_EHAm8GN4.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 478888,
+    "optBytes": 46952
+  },
+  "WXMcAbNeGmsBsVGhpjcdH.jpg": {
+    "sha256": "6057d17abf8a85e0215ad874dddacc7260346ecd786738f236c57336dd379113",
+    "dest": "public/images/products/WXMcAbNeGmsBsVGhpjcdH.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 279509,
+    "optBytes": 28672
+  },
+  "WYtcqw5ze3taYZCP3smiW.jpg": {
+    "sha256": "3a0de4658a70ae368884ff1dcccd409f5cd6954cdaee9c9c71926920db290a99",
+    "dest": "public/images/products/WYtcqw5ze3taYZCP3smiW.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 642375,
+    "optBytes": 98424
+  },
+  "XC7iYzOa0RyEL6540KizL.jpg": {
+    "sha256": "8b36d2933ba198286f79aed76b9d08b48ce457ff7ffabb5cceb97591087b2d04",
+    "dest": "public/images/showcase/XC7iYzOa0RyEL6540KizL.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 416843,
+    "optBytes": 34192
+  },
+  "Z0NrSyJPzUZ1HLPu97Per.jpg": {
+    "sha256": "1f676444f97bb2bddc61ffce262889b1e4358edbfdf1b17a2807fcf22640aecc",
+    "dest": "public/images/products/Z0NrSyJPzUZ1HLPu97Per.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 418879,
+    "optBytes": 31914
+  },
+  "ZW1Uk86B12cDhiGg4SeT7.jpg": {
+    "sha256": "e85c58422be27a0f6e283567349d8e3b61e79b4c6ce21b657a634efade61526e",
+    "dest": "public/images/products/ZW1Uk86B12cDhiGg4SeT7.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 523156,
+    "optBytes": 68696
+  },
+  "_63OJuruogV4UMjLqInCD.jpg": {
+    "sha256": "853bda317c3deca754ae8ed4c6bcc0e23773ff5eb46275252ec77ef1fa4ac632",
+    "dest": "public/images/products/_63OJuruogV4UMjLqInCD.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 357289,
+    "optBytes": 25338
+  },
+  "_XiuA4xxLVa0e2mgm223P.jpg": {
+    "sha256": "31ded2a76adc85d3aca56af86c0373271ec4c7411b61465e4b64ac7ee60a4ff7",
+    "dest": "public/images/products/_XiuA4xxLVa0e2mgm223P.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 233850,
+    "optBytes": 20852
+  },
+  "_sVEBx7CcOJ2q1pH6FGa0.jpg": {
+    "sha256": "6cf911c4d16e34036ab265b89f64c5d590e423d2fb79a530e3ea5e495ac55b06",
+    "dest": "public/images/products/_sVEBx7CcOJ2q1pH6FGa0.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 429766,
+    "optBytes": 77648
+  },
+  "aQoUM5vlkunvbg1idwKm-.jpg": {
+    "sha256": "e4292bd2b8769a25c4ea655a998ced3773309696b507a88c8f32c973434797da",
+    "dest": "public/images/products/aQoUM5vlkunvbg1idwKm-.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 237646,
+    "optBytes": 21296
+  },
+  "cMS2RzciOm6IhVSMgijum.jpg": {
+    "sha256": "300b43946064aa62fd9b76e8586d8ed6acc0f318ec7c2c95dad5455c8e154c97",
+    "dest": "public/images/products/cMS2RzciOm6IhVSMgijum.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 227446,
+    "optBytes": 20302
+  },
+  "cUlSHG0Q8sT8ZsKwnD1Hv.jpg": {
+    "sha256": "35a207d17f6465abc7ad897d87d9866dfabd2ce0f53538757b5be10725279ed9",
+    "dest": "public/images/products/cUlSHG0Q8sT8ZsKwnD1Hv.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 421887,
+    "optBytes": 45634
+  },
+  "cxFgAAArz10HYOCrDr2Mt.png": {
+    "sha256": "9f40d940a3bab940396b10735ef4f18933f4cac5e544e4af4cb01ae93d3522b0",
+    "dest": "public/images/showcase/cxFgAAArz10HYOCrDr2Mt.webp",
+    "width": 1200,
+    "height": 540,
+    "origBytes": 624785,
+    "optBytes": 103154
+  },
+  "cyi_SV5xSODMEN4Qj8Scr.jpg": {
+    "sha256": "5f3f80862d55e55b7ba8f2d19b2afcd7ff15a312f475c164534e08a769dfc17b",
+    "dest": "public/images/products/cyi_SV5xSODMEN4Qj8Scr.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 326253,
+    "optBytes": 43750
+  },
+  "dSc6Yap5C219xFoXPpFLr.jpg": {
+    "sha256": "56031c0f626afb2ac2a0726e13c39c9c292701dd8375e1514ed2d5d1649f249d",
+    "dest": "public/images/products/dSc6Yap5C219xFoXPpFLr.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 453770,
+    "optBytes": 34808
+  },
+  "dfzJdjS84yw9m6S3IPhGY.jpg": {
+    "sha256": "5baa1110ef06d14e5892c2f098557fd6e1942b7b53272c595ae3ceb53f498757",
+    "dest": "public/images/products/dfzJdjS84yw9m6S3IPhGY.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 467383,
+    "optBytes": 72180
+  },
+  "eAvsiEozdK9wZbbD5cbIt.jpg": {
+    "sha256": "de8527abaf529ec8cc65ec615d19c4f8f387ffa319aee5d16d1fb27f51591089",
+    "dest": "public/images/products/eAvsiEozdK9wZbbD5cbIt.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 397136,
+    "optBytes": 40356
+  },
+  "eMBH53O9OHQxJhWsr3QCw.jpg": {
+    "sha256": "20321d565353f39c0b103bdd273babfe01f8a2902315ac3edf08c298730bff6e",
+    "dest": "public/images/products/eMBH53O9OHQxJhWsr3QCw.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 506151,
+    "optBytes": 59338
+  },
+  "eX_p--AneQvOSgF_O2pJx.jpg": {
+    "sha256": "15a54d6056f26b3f0f41cae214210bfe684ed9dbcbab443cdb91e1862798e9c1",
+    "dest": "public/images/products/eX_p--AneQvOSgF_O2pJx.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 427534,
+    "optBytes": 31906
+  },
+  "fL4-TohpYH_QanKR7Gcuw.jpg": {
+    "sha256": "921737f468ab21f58ca3df644659e1bc3b082979e19fa4235930c5b30107989b",
+    "dest": "public/images/products/fL4-TohpYH_QanKR7Gcuw.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 355833,
+    "optBytes": 36724
+  },
+  "fLJD_0DaAIX5MqmtNfQ3b.jpg": {
+    "sha256": "9463d537fdff983abf91098a336dae46f7378db4312a063dcbb283b50df30e44",
+    "dest": "public/images/products/fLJD_0DaAIX5MqmtNfQ3b.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 499892,
+    "optBytes": 80724
+  },
+  "gFWfjSbsefmSNjr7p6RFB.jpg": {
+    "sha256": "24bf2cd826f74fb1667a902a3dd616abe659c6ee260438fc8fce42ab0e4836c5",
+    "dest": "public/images/products/gFWfjSbsefmSNjr7p6RFB.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 500409,
+    "optBytes": 58228
+  },
+  "gG2P4QSqT7ZI84A9PD-Oj.jpg": {
+    "sha256": "a9631944200f383d3c4d9cbea9b78064873f269dfc41456864dc488e65f3bb2c",
+    "dest": "public/images/products/gG2P4QSqT7ZI84A9PD-Oj.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 342593,
+    "optBytes": 38754
+  },
+  "gWXqmnkA1iJQjwEpTW4Zy.jpg": {
+    "sha256": "661be5336d8805a2d7128f2f537b3b8ca0191ba602dc55b94b5eeba33a02c347",
+    "dest": "public/images/products/gWXqmnkA1iJQjwEpTW4Zy.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 525506,
+    "optBytes": 71120
+  },
+  "hksJp_Q847FYD0qfIG4Sb.jpg": {
+    "sha256": "c58274bf2fc98fe78dbc799b6adc5c5b8dbee1e1b74bf297c8f1446d9184d0c5",
+    "dest": "public/images/products/hksJp_Q847FYD0qfIG4Sb.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 426329,
+    "optBytes": 41398
+  },
+  "iVHoKlBSkCjySRHvxdDbe.jpg": {
+    "sha256": "2f68cad2fd148c732081c5b846cdacf211506b5ba00883e328e24b900795b66b",
+    "dest": "public/images/products/iVHoKlBSkCjySRHvxdDbe.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 554729,
+    "optBytes": 75736
+  },
+  "iaGVHypmV33ME3XrI1eBB.jpg": {
+    "sha256": "428234f7e19aae48d005d430c7459aa5ecb5091c4e470f024419350d3b50c3c5",
+    "dest": "public/images/products/iaGVHypmV33ME3XrI1eBB.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 486399,
+    "optBytes": 54240
+  },
+  "isj9KwgMH-8AXSx1nOnUt.jpg": {
+    "sha256": "de09a139e206c0fa5d9786dac2e7d570d9ac86cfbbec8ebaadfa9e7cc55fbb2e",
+    "dest": "public/images/products/isj9KwgMH-8AXSx1nOnUt.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 442336,
+    "optBytes": 81066
+  },
+  "j2XsQbgTicwR-RkG4I9aR.jpg": {
+    "sha256": "9355397d549795bb19f9b59c22ec5ba7ed02acb53451d24371e3c1ae194607dd",
+    "dest": "public/images/showcase/j2XsQbgTicwR-RkG4I9aR.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 526381,
+    "optBytes": 62498
+  },
+  "kBJz9zc27op7VT0JR4D4q.jpg": {
+    "sha256": "8986bc99fe2126e6c3fd6bced7774ee7fdf3fe18faa435e5de2f447478e56d58",
+    "dest": "public/images/products/kBJz9zc27op7VT0JR4D4q.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 442259,
+    "optBytes": 44700
+  },
+  "kHT3OGjgggB26YKWTpDnQ.jpg": {
+    "sha256": "a51943506baa9b629887c128d1480ffb449e26f3207beddedbd73f9a415fd8fc",
+    "dest": "public/images/products/kHT3OGjgggB26YKWTpDnQ.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 463354,
+    "optBytes": 35478
+  },
+  "kJ6jOsMCev1weEnbOcZbS.jpg": {
+    "sha256": "60cd4af809c41dec70c6476e0d0c5ba172043f56ef7a4bfc8c8ec32c8d4fc573",
+    "dest": "public/images/products/kJ6jOsMCev1weEnbOcZbS.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 577934,
+    "optBytes": 99652
+  },
+  "kgC6vG-VYAnaUqewB30D3.jpg": {
+    "sha256": "0fec59a563ebf986b88652b18f53b7f94bae70ae772a97b7ecf3e738800e8999",
+    "dest": "public/images/products/kgC6vG-VYAnaUqewB30D3.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 415533,
+    "optBytes": 31128
+  },
+  "kq-tL4Oyb3HWWOTVJZo0x.jpg": {
+    "sha256": "95492f75aee53ceec2fcaecd51255f6586aea50d3f932b4d53ecb3d24ea01839",
+    "dest": "public/images/showcase/kq-tL4Oyb3HWWOTVJZo0x.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 355566,
+    "optBytes": 18618
+  },
+  "ks3sgpknly59Z0nvjN-Ey.jpg": {
+    "sha256": "e64bd2b2fe5e2222fc117b845056b93ec77ed5a4a3e3457200c495fc19d7835b",
+    "dest": "public/images/products/ks3sgpknly59Z0nvjN-Ey.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 325536,
+    "optBytes": 22222
+  },
+  "lfn13gYZ1MpcnXjRaojao.jpg": {
+    "sha256": "2037fbf2e2c29c1a35038959d2c2b9abb0a1a3a8ad2807d7c1f11f63209f736b",
+    "dest": "public/images/showcase/lfn13gYZ1MpcnXjRaojao.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 456649,
+    "optBytes": 39688
+  },
+  "mCAMuzexSHBCL8bFwBWlY.jpg": {
+    "sha256": "6e0b6c8ee91beb0ef25d71a50babdbde5845daaa8ba2570afc3a43aa67add312",
+    "dest": "public/images/products/mCAMuzexSHBCL8bFwBWlY.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 359218,
+    "optBytes": 16020
+  },
+  "m_TtFor-n9CnEIjC9XGmy.jpg": {
+    "sha256": "492129d4215540febefcee3dfaec8ed187fc4a254cb9bb64e49414cd950cecd2",
+    "dest": "public/images/showcase/m_TtFor-n9CnEIjC9XGmy.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 517611,
+    "optBytes": 56864
+  },
+  "mmdxdDWXPxS7PpXRYfQNI.jpg": {
+    "sha256": "98e1553907614d6908e246974c84a4299b65e6685b1d10df6085633c72df942e",
+    "dest": "public/images/showcase/mmdxdDWXPxS7PpXRYfQNI.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 397580,
+    "optBytes": 92656
+  },
+  "mmgggBdx3atzRVjUD7RuI.jpg": {
+    "sha256": "c70efcc7f7d7727e0768da4ac02a2346a4d0df5d7f38a92adf11a9b43430f0fe",
+    "dest": "public/images/products/mmgggBdx3atzRVjUD7RuI.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 574540,
+    "optBytes": 93382
+  },
+  "nEQnNK8IJoP2djs8xUl5I.jpg": {
+    "sha256": "7f615f00d25c42575c5e526c354a7335677f680b41905f36eea6f9afbf1ce568",
+    "dest": "public/images/products/nEQnNK8IJoP2djs8xUl5I.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 479333,
+    "optBytes": 92674
+  },
+  "nI4NfOlJSoBJpF-POpZuO.jpg": {
+    "sha256": "1a14bccdb2059b34863dd5f40ee6e8df0a3496da5658dbc5d8f0c40963b01763",
+    "dest": "public/images/products/nI4NfOlJSoBJpF-POpZuO.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 504527,
+    "optBytes": 60764
+  },
+  "ny9cx2-ALEPD9E4_3q_WX.jpg": {
+    "sha256": "0fcd4876b32fdcaa4f645856623afcea0d5a95146ff223b221af763288de43bf",
+    "dest": "public/images/products/ny9cx2-ALEPD9E4_3q_WX.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 299036,
+    "optBytes": 6772
+  },
+  "o_dZxc8a0-gVSuQfM_bZY.jpg": {
+    "sha256": "3b488edb11350025f6b5d15bddd1ec0b04bcbc3d807d956e638544daa4701b0b",
+    "dest": "public/images/showcase/o_dZxc8a0-gVSuQfM_bZY.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 442907,
+    "optBytes": 37410
+  },
+  "oi-Q2NuMP04GVPwueLukT.jpg": {
+    "sha256": "5abad08a5b02b9e83bbd11559c5bde49eb31aae80e92a192091d890804fcb6b7",
+    "dest": "public/images/products/oi-Q2NuMP04GVPwueLukT.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 180012,
+    "optBytes": 13962
+  },
+  "pFM45QczBFQOxWMDetuaA.jpg": {
+    "sha256": "ff121a87b7889ac3b0505a8d65d3f56da91624c6ef7f74978c761fc195e0485b",
+    "dest": "public/images/products/pFM45QczBFQOxWMDetuaA.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 408383,
+    "optBytes": 30282
+  },
+  "pOiWP4U1OFCskyzLVEn0J.jpg": {
+    "sha256": "7c73dc6630ce0e969637cd5313d4b3ea419a55f1094a8b5b1bde635920f5d5ed",
+    "dest": "public/images/products/pOiWP4U1OFCskyzLVEn0J.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 591213,
+    "optBytes": 75772
+  },
+  "pxaBQzxEg7-Te44LpygS4.jpg": {
+    "sha256": "0b85fd4d48de62e17f9b317ab1a113d7c671e356003a40d69707111c1719edf8",
+    "dest": "public/images/products/pxaBQzxEg7-Te44LpygS4.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 604947,
+    "optBytes": 87018
+  },
+  "qBs0fNLktfeiVkFvO9wQz.jpg": {
+    "sha256": "c081085ca83fc8fc1893bdd3a515b36df7b208b3118571f282b4474c6d5d250a",
+    "dest": "public/images/products/qBs0fNLktfeiVkFvO9wQz.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 480612,
+    "optBytes": 53670
+  },
+  "qNN5_yiYQig_vz-PqP81o.jpg": {
+    "sha256": "2d298fd36572a425780f51c7387a4a7ea9e27bb76ac0be920122ddaff442fea6",
+    "dest": "public/images/products/qNN5_yiYQig_vz-PqP81o.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 356515,
+    "optBytes": 62664
+  },
+  "qPkZ5DxLVN9LPw7qNh26F.jpg": {
+    "sha256": "aea99098343f550aaf65186e504084290c7f8da82cad4073b90170fb5a5e03b6",
+    "dest": "public/images/products/qPkZ5DxLVN9LPw7qNh26F.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 468996,
+    "optBytes": 61726
+  },
+  "qjzspSB2xCnY1vG8YwaxM.jpg": {
+    "sha256": "5dc9d52aa8e1408e6e1b87a8db2f698869cb8fd513575a6f4904f4a94371ad36",
+    "dest": "public/images/products/qjzspSB2xCnY1vG8YwaxM.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 497325,
+    "optBytes": 97914
+  },
+  "r3A7fGEgb9V08w6sXoT-h.jpg": {
+    "sha256": "5dc9d52aa8e1408e6e1b87a8db2f698869cb8fd513575a6f4904f4a94371ad36",
+    "dest": "public/images/products/r3A7fGEgb9V08w6sXoT-h.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 497325,
+    "optBytes": 97914
+  },
+  "rMNLHSy28-QtllchPebI4.jpg": {
+    "sha256": "f0f3635cdd49859e18012dcd35269fe55abd8846ec9bd4aa937fc385765346c0",
+    "dest": "public/images/products/rMNLHSy28-QtllchPebI4.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 635458,
+    "optBytes": 94242
+  },
+  "s0q7nqo4j8r3FBfqMhtL_.jpg": {
+    "sha256": "fab88476a35fd5f5d868811a8bce5753d2bd68129ff98f86bb838567d934e63a",
+    "dest": "public/images/products/s0q7nqo4j8r3FBfqMhtL_.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 501274,
+    "optBytes": 44038
+  },
+  "sKiPzRQnnp0tpboR8r6Br.jpg": {
+    "sha256": "c9e666c535f6149d399e822ea311bc4e16af061874bfea35270fe5b4233726fd",
+    "dest": "public/images/products/sKiPzRQnnp0tpboR8r6Br.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 524731,
+    "optBytes": 64656
+  },
+  "sMzSDHL9_TFabqD6lz7p9.jpg": {
+    "sha256": "267502467d6e22cf54a093e656742f5ea1a17248648fa39911546e928a8b4ba1",
+    "dest": "public/images/products/sMzSDHL9_TFabqD6lz7p9.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 596365,
+    "optBytes": 92126
+  },
+  "sOjA9dGC8A0hiBZydjmeq.jpg": {
+    "sha256": "871015560afe36dc445f213a7750e9364e75f825d086586e6e5081223f33986b",
+    "dest": "public/images/products/sOjA9dGC8A0hiBZydjmeq.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 364768,
+    "optBytes": 49230
+  },
+  "sbT82Mq6X9Nrh5vwRolqX.jpg": {
+    "sha256": "70d4205097a8dce7040b83c4a2cfa1aedd4c27391abdc36cbcc5f16e1418d0de",
+    "dest": "public/images/products/sbT82Mq6X9Nrh5vwRolqX.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 418370,
+    "optBytes": 24410
+  },
+  "sz8kvWsWmkLc8T2-kn8Gs.jpg": {
+    "sha256": "f941121fe9a55d4e5bc7b83bdf827719a6a46cf717ca036412a949bb882cc08a",
+    "dest": "public/images/products/sz8kvWsWmkLc8T2-kn8Gs.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 473504,
+    "optBytes": 50044
+  },
+  "tGVTpchBzvxxTNl5I3Ehx.jpg": {
+    "sha256": "ff70144235a04547b0e59a530ea634b4d216dfbfd52dda015700a54c78f3eb70",
+    "dest": "public/images/products/tGVTpchBzvxxTNl5I3Ehx.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 291074,
+    "optBytes": 15620
+  },
+  "u5C4lEKTRrpGpRLk0FPnZ.jpg": {
+    "sha256": "e2666da1bcf1b68b6bf47176cf73c8b85d4a704e47a280460955b650117ab691",
+    "dest": "public/images/products/u5C4lEKTRrpGpRLk0FPnZ.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 439145,
+    "optBytes": 40506
+  },
+  "uLFvHey-YUfvkbCmAMIor.jpg": {
+    "sha256": "75920fd0f9b978d80b68732ddae7480090c4f280682ab4e06cd7fc231ed5c7e1",
+    "dest": "public/images/products/uLFvHey-YUfvkbCmAMIor.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 252062,
+    "optBytes": 24680
+  },
+  "uZbx1rN_ylRi3qhOEupNN.jpg": {
+    "sha256": "b521ed2ce6d8feb3e77969fe370f08768a677e8e883dc50b04d04bc6478f0f30",
+    "dest": "public/images/showcase/uZbx1rN_ylRi3qhOEupNN.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 478888,
+    "optBytes": 46952
+  },
+  "vSs-BJLzF6HoAxHAFtStB.jpg": {
+    "sha256": "f43f5c1a5697f3fb73f0b95b9c0be11d37697f4ba1783e012fb816200ad7092e",
+    "dest": "public/images/products/vSs-BJLzF6HoAxHAFtStB.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 512937,
+    "optBytes": 71476
+  },
+  "w3ZBh_cQpxXbsCKyPdpY0.jpg": {
+    "sha256": "ee6abe276d5e093131534ae91dbacb5fb853c797bfd91f8f8f9425294d8f98d9",
+    "dest": "public/images/products/w3ZBh_cQpxXbsCKyPdpY0.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 443967,
+    "optBytes": 57440
+  },
+  "wyumKE2eQdIniLolL_mQ8.jpg": {
+    "sha256": "e70ddb95349543c4d87254b37d68b299418d56bffc53b77b028b3fc64210ecee",
+    "dest": "public/images/products/wyumKE2eQdIniLolL_mQ8.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 185942,
+    "optBytes": 9878
+  },
+  "x9mmTcxrcHH-bulXQ4QGV.jpg": {
+    "sha256": "602bc98bdabe0efecd7cb9847105405ff435c49a45e1ed867c20851489231a6f",
+    "dest": "public/images/products/x9mmTcxrcHH-bulXQ4QGV.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 495678,
+    "optBytes": 100286
+  },
+  "xQw7di_UDMKbdesJ3T9IB.jpg": {
+    "sha256": "b8e2ecda08b3efd5a282e8c0e03d8f41b62a2cc7cf0140086f4e6cb3abb79c49",
+    "dest": "public/images/products/xQw7di_UDMKbdesJ3T9IB.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 550138,
+    "optBytes": 77730
+  },
+  "xpliV7v7tclgW-LMD8amI.jpg": {
+    "sha256": "c1cbbcbfdfcf68b7de8a8c941cdba38f2c6b74bd501b0ec5dc4ac6710716ca69",
+    "dest": "public/images/products/xpliV7v7tclgW-LMD8amI.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 370823,
+    "optBytes": 29342
+  },
+  "y-n2abm7Z6uK_FhsMrMPK.jpg": {
+    "sha256": "0a66b6db1333407bd28ae8baecfb1540a1a847f36eca688f1b765b77a4b27cf1",
+    "dest": "public/images/products/y-n2abm7Z6uK_FhsMrMPK.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 529499,
+    "optBytes": 47748
+  },
+  "y91LP1wDmdCdKsb5NzRiF.jpg": {
+    "sha256": "ab9c9ddfb6ca7d1d80ec037c90910895f4da2075cb482e92d45871278cd02002",
+    "dest": "public/images/products/y91LP1wDmdCdKsb5NzRiF.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 485468,
+    "optBytes": 41630
+  },
+  "yaFpRfkCSsUnwWjwUp24n.jpg": {
+    "sha256": "bc878ec8c92ed1a8c2860b12f5e8e427c65d84c27eb560adf06c12126c6d0d19",
+    "dest": "public/images/products/yaFpRfkCSsUnwWjwUp24n.webp",
+    "width": 800,
+    "height": 600,
+    "origBytes": 470792,
+    "optBytes": 54440
+  }
+}

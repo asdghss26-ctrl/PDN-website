@@ -26,7 +26,29 @@ export function Contact() {
               <dd className="mt-1.5 font-display text-[clamp(1.35rem,2.2vw,1.9rem)] leading-none">
                 {COMPANY.city}
               </dd>
-              <p className="mt-2 text-sm text-pale/80">Tamil Nadu, India</p>
+              <p className="mt-2 text-sm text-pale/80">
+                Tamil Nadu {COMPANY.pincode}, India
+              </p>
+            </div>
+
+            <div>
+              <dt className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
+                Phone &amp; Email
+              </dt>
+              <dd className="mt-1 space-y-1 text-base font-medium">
+                <a
+                  href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
+                  className="block underline decoration-pale/30 underline-offset-4 hover:text-turn"
+                >
+                  {COMPANY.phone}
+                </a>
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="block text-sm underline decoration-pale/30 underline-offset-4 hover:text-turn"
+                >
+                  {COMPANY.email}
+                </a>
+              </dd>
             </div>
 
             <div>

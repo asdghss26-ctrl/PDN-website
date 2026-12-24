@@ -3,6 +3,7 @@ import workshopUrl from "../assets/workshop.webp";
 import concreteUrl from "../assets/concrete.webp";
 import concreteNormalUrl from "../assets/concrete-normal.webp";
 import oakUrl from "../assets/oak.webp";
+import { anisotropy } from "./quality";
 
 /* Scans from polyhaven.com, free to use (CC0): a car workshop, a cast concrete wall, oak veneer. */
 
@@ -17,7 +18,7 @@ async function surface(url: string, srgb: boolean) {
   const texture = new THREE.Texture(await picture(url));
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = anisotropy();
   texture.needsUpdate = true;
   return texture;
 }

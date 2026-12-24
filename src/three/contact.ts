@@ -64,7 +64,7 @@ void main() {
     float g = 0.24 - float(i) * 0.055;
     for (int s = -1; s <= 1; s += 2) {
       vec2 uv = at + stride * float(i * s);
-      float w = g * max(0.0, 1.0 - abs(z(uv) - here) * 12.0);
+      float w = g * max(0.0, 1.0 - abs(z(uv) - here) * 30.0);
       sum += texture2D(source, uv).r * w;
       all += w;
     }
@@ -149,6 +149,7 @@ export function createContactShading(renderer: THREE.WebGLRenderer, taps: number
       const h = Math.max(2, Math.floor(buffer.y / 2));
       if (solid.width !== w || solid.height !== h) for (const t of [solid, a, b]) t.setSize(w, h);
       texel.set(1 / w, 1 / h);
+      const stride = 0.55;
 
       const layers = camera.layers.mask;
       camera.layers.set(0);
@@ -165,10 +166,10 @@ export function createContactShading(renderer: THREE.WebGLRenderer, taps: number
       shade.uniforms.reach.value = (h / 2) * camera.projectionMatrix.elements[5];
       draw(shade, a);
       blur.uniforms.source.value = a.texture;
-      blur.uniforms.stride.value.set(texel.x, 0);
+      blur.uniforms.stride.value.set(texel.x * stride, 0);
       draw(blur, b);
       blur.uniforms.source.value = b.texture;
-      blur.uniforms.stride.value.set(0, texel.y);
+      blur.uniforms.stride.value.set(0, texel.y * stride);
       draw(blur, a);
       renderer.setRenderTarget(null);
     },

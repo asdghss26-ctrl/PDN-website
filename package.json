@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "optimize-images": "python3 scripts/optimize-images.py",
+    "predev": "npm run optimize-images",
     "dev": "vite",
+    "prebuild": "npm run optimize-images",
     "build": "vite build",
     "preview": "vite preview"
   },

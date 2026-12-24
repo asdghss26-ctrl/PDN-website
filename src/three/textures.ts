@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLYPHS, type Arrow } from "../lib/matrix";
 import { FLOOR_NAMES } from "./dims";
+import { anisotropy, isDesktop } from "./quality";
 
 const DISPLAY_FONT = '"Special Gothic Expanded One", "Arial Black", sans-serif';
 
@@ -26,7 +27,7 @@ function random(seed: number) {
 function texture(canvas: HTMLCanvasElement, srgb: boolean, repeat = false) {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = anisotropy();
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
@@ -48,7 +49,7 @@ function microTexture(size: number, pixel: (x: number, y: number) => [number, nu
   t.generateMipmaps = true;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.magFilter = THREE.LinearFilter;
-  t.anisotropy = 4;
+  t.anisotropy = anisotropy();
   t.needsUpdate = true;
   return t;
 }
@@ -196,7 +197,9 @@ function radial(stops: [number, string][], size = 256) {
 function numeral(label: string, door: string, figure: string) {
   const w = 512;
   const h = 1180;
-  const { canvas, ctx } = surface(w, h);
+  const scale = isDesktop() ? 2 : 1;
+  const { canvas, ctx } = surface(w * scale, h * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   const t = texture(canvas, true);
   const draw = () => {
     ctx.fillStyle = door;
@@ -261,8 +264,11 @@ function indicator() {
 function panel() {
   const w = 192;
   const h = 1160;
-  const color = surface(w, h);
-  const light = surface(w, h);
+  const scale = isDesktop() ? 2 : 1;
+  const color = surface(w * scale, h * scale);
+  const light = surface(w * scale, h * scale);
+  color.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  light.ctx.setTransform(scale, 0, 0, scale, 0, 0);
   const map = texture(color.canvas, true);
   const emissive = texture(light.canvas, true);
   const draw = () => {

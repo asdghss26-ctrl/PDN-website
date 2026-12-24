@@ -27,6 +27,10 @@ export function ProjectsGallery({ projects }: Props) {
                 <img
                   src={project.image}
                   alt={project.alt ?? project.title}
+                  width={project.width}
+                  height={project.height}
+                  loading="lazy"
+                  decoding="async"
                   className="mt-4 aspect-[4/3] w-full rounded-[3px] object-cover"
                 />
               )}
