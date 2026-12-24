@@ -1,98 +1,334 @@
+import { useState } from "react";
 import { COMPANY } from "../content";
 import { routeHref } from "../lib/router";
 import { cn } from "../utils/cn";
 
 interface Props {
-  overview: string;
+  overview?: string;
   tone?: "paper" | "nil";
 }
 
+const ABOUT_TABS = [
+  { id: "about-overview", label: "Overview" },
+  { id: "about-vision", label: "Vision & Mission" },
+  { id: "about-why", label: "Why us" },
+  { id: "about-quality", label: "Quality Assurance" },
+  { id: "about-industries", label: "Industries We Serve" },
+  { id: "about-infra", label: "Infrastructure" },
+  { id: "about-rd", label: "R&D" },
+] as const;
+
+const COMPANY_FACTS = [
+  { label: "Verification Status", value: "Registered Business" },
+  { label: "Legal Status", value: "Registered Business" },
+  { label: "Legal Owner", value: COMPANY.proprietor },
+  { label: "Year of Establishment", value: "2019" },
+  { label: "No. of Employees", value: "26–50" },
+  { label: "Registered Office Size", value: "7000 sq.ft" },
+  { label: "Business Type", value: "Manufacturer" },
+  { label: "Annual Turnover", value: "₹5 Crore – ₹10 Crore" },
+];
+
+const WHY_US = [
+  {
+    title: "Diverse Elevator Portfolio",
+    description:
+      "From passenger and residential lifts to hospital, goods, hydraulic, and capsule.",
+  },
+  {
+    title: "Customized Solutions",
+    description:
+      "Elevator configurations can be selected according to building type, and travel requirements.",
+  },
+  {
+    title: "Professional Installation",
+    description:
+      "We provide elevator installation services to support smooth project execution and dependable system.",
+  },
+  {
+    title: "Quality-Focused Products",
+    description:
+      "Our elevator range includes stainless steel and glass-finished solutions designed.",
+  },
+];
+
+const INDUSTRIES = [
+  {
+    name: "Residential Buildings",
+    description:
+      "Home elevators, residential passenger lifts, glass lifts, and compact vertical mobility solutions for modern residences.",
+  },
+  {
+    name: "Commercial Buildings",
+    description:
+      "Passenger and automatic elevator systems designed for offices, commercial establishments, and business facilities.",
+  },
+  {
+    name: "Industrial Buildings",
+    description:
+      "Industrial elevator solutions for factories, ensuring safe, reliable, and efficient vertical transportation.",
+  },
+  {
+    name: "Warehouses & Logistics Facilities",
+    description:
+      "Safe, reliable elevator solutions for warehouses and logistics facilities, enabling smooth movement of goods and people.",
+  },
+];
+
+const OLD_OVERVIEW =
+  "PDN Elevators & Engineering Services is an established elevator solutions provider offering a comprehensive range of passenger, residential, commercial, hospital, industrial, goods, hydraulic, capsule, and automatic elevator systems. Established in 2016, the company focuses on delivering quality elevator products and services tailored to diverse building requirements. Its portfolio includes stainless steel elevators, glass passenger elevators, residential lifts, MRL elevators, hydraulic lifts, goods-cum-passenger elevators, dumbwaiters, and specialized vertical transportation solutions. With a strong emphasis on customer satisfaction, quality products, professional installation, modernization, and maintenance support, PDN Elevators aims to provide dependable vertical mobility solutions for residential, commercial, healthcare, hospitality, and industrial environments.";
+
 export function About({ overview, tone = "paper" }: Props) {
+  const [activeTab, setActiveTab] = useState<string>(ABOUT_TABS[0].id);
+
+  const jumpTo = (id: string) => {
+    setActiveTab(id);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <section
       id="about"
       data-tone={tone}
       className={cn(
-        "border-t border-ink/15 px-5 pb-16 text-ink md:px-12 md:pb-24",
+        "border-t border-ink/15 px-5 pb-20 text-ink md:px-12 md:pb-24",
         tone === "nil" ? "bg-nil pt-20 md:pt-24" : "bg-paper pt-28 md:pt-36",
       )}
     >
-      <div className="mx-auto grid max-w-[1500px] gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
-        <div>
+      <div className="mx-auto max-w-[1500px]">
+        {/* Section jump bar */}
+        <div
+          className="flex flex-wrap gap-2 border-b border-ink/15 pb-6"
+          role="navigation"
+          aria-label="About sections"
+        >
+          {ABOUT_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => jumpTo(tab.id)}
+              className={cn(
+                "min-h-[38px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors",
+                activeTab === tab.id
+                  ? "border-ink bg-ink text-paper"
+                  : "border-ink/20 bg-paper/60 text-ink/80 hover:border-ink hover:text-ink",
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* 1. Overview & Company Facts */}
+        <div id="about-overview" className="scroll-mt-24 pt-12">
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+                Overview
+              </p>
+              <h2 className="mt-3 max-w-[20ch] font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.06] tracking-[-0.015em]">
+                PDN Elevators delivers reliable, customized elevator solutions engineered for safety.
+              </h2>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <a href={routeHref("/contact")} className="doors">
+                  Request a quote
+                </a>
+                <a
+                  href={routeHref("/products")}
+                  className="inline-flex min-h-[44px] items-center border-b-2 border-ink/30 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                >
+                  Browse all products →
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-[1.02rem] leading-relaxed text-ink/85">
+                {OLD_OVERVIEW}
+              </p>
+              {overview && overview !== OLD_OVERVIEW && (
+                <p className="mt-4 text-sm leading-relaxed text-ink/75">{overview}</p>
+              )}
+            </div>
+          </div>
+
+          <dl className="mt-10 grid gap-4 rounded-[3px] border border-ink/20 bg-paper/80 p-6 sm:grid-cols-2 lg:grid-cols-4">
+            {COMPANY_FACTS.map((fact) => (
+              <div key={fact.label} className="border-t border-ink/10 pt-3 first:border-t-0 sm:border-t-0 sm:pt-0">
+                <dt className="text-xs font-medium text-ink/65">{fact.label}</dt>
+                <dd className="mt-1 font-display text-base leading-snug text-ink">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* 2. Vision & Mission */}
+        <div id="about-vision" className="mt-16 scroll-mt-24 border-t border-ink/15 pt-12">
           <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
-            About Us
+            Vision &amp; Mission
           </p>
-          <h2 className="mt-3 max-w-[16ch] font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">
-            {COMPANY.fullName}
-          </h2>
-          <div className="mt-6 overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
-            <img
-              src="/images/showcase/03w4YLJsA9WMiPf5cUjPw.webp"
-              alt="PDN Elevators engineering and manufacturing"
-              width={1920}
-              height={1280}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[3/2] w-full object-cover"
-            />
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="rounded-[3px] border border-ink/20 bg-paper/75 p-6 md:p-8">
+              <h3 className="font-display text-2xl leading-tight">Vision</h3>
+              <p className="mt-3 text-base leading-relaxed text-ink/85">
+                To become a trusted name in vertical transportation by delivering innovative, safe, and reliable.
+              </p>
+            </div>
+            <div className="rounded-[3px] border border-ink/20 bg-paper/75 p-6 md:p-8">
+              <h3 className="font-display text-2xl leading-tight">Mission</h3>
+              <p className="mt-3 text-base leading-relaxed text-ink/85">
+                To provide dependable elevator products, installation, modernization, and maintenance services.
+              </p>
+            </div>
           </div>
         </div>
-        <div>
-          <p className="max-w-[62ch] text-[1.04rem] leading-relaxed text-ink/85">
-            {overview}
-          </p>
-          <dl className="mt-8 grid gap-6 border-t border-ink/20 pt-6 sm:grid-cols-2 md:grid-cols-4">
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
-                Based in
-              </dt>
-              <dd className="mt-1.5 font-display text-lg leading-tight">{COMPANY.city}</dd>
-              <p className="mt-0.5 text-sm text-ink/75">Tamil Nadu, India</p>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
-                Owner
-              </dt>
-              <dd className="mt-1.5 font-display text-lg leading-tight">
-                {COMPANY.proprietor}
-              </dd>
-              <p className="mt-0.5 text-sm text-ink/75">7+ years experience</p>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
-                Contact
-              </dt>
-              <dd className="mt-1.5 font-display text-base leading-tight">
-                <a
-                  href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
-                  className="underline decoration-ink/30 underline-offset-4 hover:text-drive"
-                >
-                  {COMPANY.phone}
-                </a>
-              </dd>
-              <p className="mt-0.5 truncate text-xs text-ink/75">{COMPANY.email}</p>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
-                Pricing
-              </dt>
-              <dd className="mt-1.5 font-display text-lg leading-tight">
-                {COMPANY.pricing}
-              </dd>
-              <p className="mt-0.5 text-sm text-ink/75">Custom specifications</p>
-            </div>
-          </dl>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-ink/15 pt-6">
-            <a href={routeHref("/contact")} className="doors">
-              Request a quote
-            </a>
-            <a
-              href={routeHref("/products")}
-              className="inline-flex min-h-[44px] items-center border-b-2 border-ink/30 text-sm font-semibold text-ink transition-colors hover:border-ink"
-            >
-              Browse all products →
-            </a>
+        {/* 3. Why Us */}
+        <div id="about-why" className="mt-16 scroll-mt-24 border-t border-ink/15 pt-12">
+          <div className="max-w-[60ch]">
+            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+              Why us
+            </p>
+            <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
+              PDN Elevators combines a diverse elevator portfolio, professional services, and customized solutions.
+            </h3>
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_US.map((item) => (
+              <li
+                key={item.title}
+                className="rounded-[3px] border border-ink/20 border-t-2 border-t-door bg-paper/75 p-5"
+              >
+                <h4 className="font-display text-lg leading-tight">{item.title}</h4>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 4. Quality Assurance */}
+        <div id="about-quality" className="mt-16 scroll-mt-24 border-t border-ink/15 pt-12">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+              <img
+                src="/images/showcase/03w4YLJsA9WMiPf5cUjPw.webp"
+                alt="PDN Elevators Quality Assurance"
+                width={1920}
+                height={1280}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+                Quality Assurance
+              </p>
+              <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
+                Rigorous safety and performance standards
+              </h3>
+              <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink/85">
+                Our quality assurance process ensures safe, reliable, and high-performance elevator solutions through rigorous quality.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 5. Industries We Serve */}
+        <div id="about-industries" className="mt-16 scroll-mt-24 border-t border-ink/15 pt-12">
+          <div className="max-w-[60ch]">
+            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+              Industries We Serve
+            </p>
+            <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
+              We serve diverse sectors, including residential, commercial, healthcare, and hospitality.
+            </h3>
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {INDUSTRIES.map((ind) => (
+              <li
+                key={ind.name}
+                className="rounded-[3px] border border-ink/20 bg-paper/75 p-5"
+              >
+                <h4 className="font-display text-lg leading-tight">{ind.name}</h4>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+                  {ind.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 6. Infrastructure */}
+        <div id="about-infra" className="mt-16 scroll-mt-24 border-t border-ink/15 pt-12">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+                Infrastructure
+              </p>
+              <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
+                Modern facilities and skilled engineering team
+              </h3>
+              <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink/85">
+                PDN Elevators is supported by modern facilities, skilled professionals, and advanced systems for efficient elevator.
+              </p>
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/15 pt-5">
+                <div>
+                  <dt className="text-xs font-medium text-ink/65">No. of Employees</dt>
+                  <dd className="mt-1 font-display text-lg">26–50</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-ink/65">Registered Office Size</dt>
+                  <dd className="mt-1 font-display text-lg">7000 sq.ft</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+              <img
+                src="/images/showcase/6kdd8nkl_MWr1bjbr_Oqk.webp"
+                alt="PDN Elevators office and infrastructure"
+                width={1200}
+                height={540}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 7. R&D */}
+        <div id="about-rd" className="mt-16 scroll-mt-24 border-t border-ink/15 pt-12">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+              <img
+                src="/images/showcase/cxFgAAArz10HYOCrDr2Mt.webp"
+                alt="PDN Elevators Research and Development"
+                width={1200}
+                height={540}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+                R&amp;D
+              </p>
+              <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
+                Research &amp; Development
+              </h3>
+              <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink/85">
+                Our R&amp;D focuses on developing safer, smarter, energy-efficient, and reliable elevator solutions.
+              </p>
+            </div>
           </div>
         </div>
       </div>
