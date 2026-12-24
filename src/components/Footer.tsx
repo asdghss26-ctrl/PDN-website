@@ -9,67 +9,40 @@ export function Footer({ activeRoute }: { activeRoute: RoutePath }) {
       <div className="mx-auto max-w-[1500px]">
         <div className="grid gap-10 border-b border-pale/15 pb-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <a href={routeHref("/")} aria-label={`${COMPANY.fullName}, home`} className="inline-block">
+            <a href={routeHref("/")} aria-label={`${COMPANY.name}, home`} className="inline-block">
               <Logo />
             </a>
             <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-pale/75">
-              {COMPANY.fullName}. Manufacturers and installers of passenger, villa, hospital bed and industrial goods lifts since 2016.
+              {COMPANY.fullName}. Manufacturer of passenger and goods lifts based in Chennai, Tamil Nadu, India. New installations, maintenance and modernisation of lifts.
             </p>
-            <p className="mt-3 font-mono text-xs text-pale/55">GSTIN {COMPANY.gstin}</p>
           </div>
 
           <div>
             <h2 className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
-              Works &amp; office
+              Based in
             </h2>
             <address className="mt-3 space-y-1 text-sm leading-relaxed not-italic text-pale/75">
-              <p>{COMPANY.address.line1}</p>
-              <p>{COMPANY.address.line2}</p>
-              <p>{COMPANY.address.city}</p>
-              <p className="pt-2 text-xs text-pale/60">
-                <strong className="font-semibold text-pale/80">{COMPANY.branch.label}:</strong>{" "}
-                {COMPANY.branch.line1}, {COMPANY.branch.city}
-              </p>
+              <p>{COMPANY.city}</p>
+              <p>Tamil Nadu, India</p>
+              <p className="pt-2 text-xs text-pale/60">Owner: {COMPANY.proprietor}</p>
             </address>
           </div>
 
           <div>
             <h2 className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
-              Contact
+              Enquiries
             </h2>
-            <ul className="mt-3 space-y-2 text-sm tabular-nums text-pale/75">
-              <li>
-                <a href={COMPANY.phoneLink} className="font-semibold text-pale underline underline-offset-4 hover:text-turn">
-                  {COMPANY.phone}
-                </a>
-              </li>
-              <li>
-                <a href={COMPANY.altPhoneLink} className="hover:text-turn">
-                  {COMPANY.altPhone}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${COMPANY.email}`} className="underline underline-offset-4 hover:text-turn">
-                  {COMPANY.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={COMPANY.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-turn underline underline-offset-4"
-                >
-                  {COMPANY.websiteLabel}
-                </a>
-              </li>
+            <ul className="mt-3 space-y-2 text-sm text-pale/75">
+              <li>{COMPANY.pricing}</li>
+              <li>Maintenance: {COMPANY.maintenanceStates}</li>
+              <li className="text-xs text-pale/60">Options vary by model.</li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 pt-8">
           <p className="text-sm text-pale/60">
-            © {new Date().getFullYear()} {COMPANY.fullName}
+            © {new Date().getFullYear()} {COMPANY.name}
           </p>
 
           <nav aria-label="Footer">

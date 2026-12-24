@@ -1,7 +1,7 @@
 /**
  * Every dimension of the 3D lift, in metres.
  * x = across the doors, y = up, z = towards the landing.
- * The car is an 8-person, 630 kg car: 1100 x 1400 mm inside.
+ * Internal geometry for the illustrative 3D model only.
  */
 export const FLOORS = [0, 2.9, 5.8];
 export const FLOOR_NAMES = ["G", "1", "2"];

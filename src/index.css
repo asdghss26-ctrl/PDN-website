@@ -89,12 +89,16 @@
 }
 
 @layer components {
-  /* The bar at the top takes its colours from whatever section is under it. */
+  /* The top bar is always solid and takes both colours from the section under it. */
   :root {
-    --bar: transparent;
+    --bar: var(--color-nil);
     --bar-ink: var(--color-ink);
   }
+  :root[data-tone="day"] {
+    --bar: var(--color-nil);
+  }
   :root[data-tone="night"] {
+    --bar: var(--color-night);
     --bar-ink: var(--color-pale);
   }
   :root[data-tone="paper"] {

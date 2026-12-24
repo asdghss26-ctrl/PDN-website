@@ -13,24 +13,24 @@ export const PAINT = {
 };
 
 export const FINISHES = [
-  { id: "oak", name: "Oak slats", swatch: "#c39258", color: "#ffeedd", metalness: 0, roughness: 0.58 },
+  { id: "oak", name: "Wood-finish door", swatch: "#c39258", color: "#ffeedd", metalness: 0, roughness: 0.58 },
   {
     id: "bronze",
-    name: "Dark bronze",
-    swatch: "#7a4e33",
-    color: "#8a5638",
-    metalness: 0.85,
-    roughness: 0.34,
+    name: "Mild steel",
+    swatch: "#8d9692",
+    color: "#8d9692",
+    metalness: 0.65,
+    roughness: 0.55,
   },
   {
     id: "lacquer",
-    name: "Green lacquer",
+    name: "Powder-coated panel",
     swatch: "#1c5f4b",
     color: "#12473a",
     metalness: 0,
     roughness: 0.16,
   },
-  { id: "steel", name: "Brushed steel", swatch: "#bcc5c1", color: "#a9b2ae", metalness: 1, roughness: 0.4 },
+  { id: "steel", name: "Hairline stainless steel", swatch: "#bcc5c1", color: "#a9b2ae", metalness: 1, roughness: 0.4 },
 ] as const;
 
 export type FinishId = (typeof FINISHES)[number]["id"];

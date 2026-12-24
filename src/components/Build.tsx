@@ -3,7 +3,7 @@ import { createStage, type Box, type Frame, type Stage } from "../three/stage";
 import { SCREENS, ramp, settledAt, smooth, timeAt } from "../three/timeline";
 import type { FinishId } from "../three/materials";
 import type { RideStatus } from "../three/ride";
-import { COLOUR_KEY, CUT_CALLOUT, HERO, STEPS, type Callout } from "../content";
+import { COLOUR_KEY, HERO, STEPS, type Callout } from "../content";
 import { goToStep } from "../lib/scroll";
 import still from "../assets/lift-apart.webp";
 import { FinishPicker } from "./FinishPicker";
@@ -35,16 +35,13 @@ interface Note extends Callout {
   to: number;
 }
 
-const NOTES: Note[] = [
-  ...STEPS.flatMap((step, i) =>
-    step.callouts.map((c) => ({
-      ...c,
-      from: i + 1 === RIDE ? RIDE - 0.1 : (c.when ?? Math.max(settledAt(c.part) - 0.03, i + 0.62)),
-      to: i + 1 === END ? Infinity : i + 1.37,
-    })),
-  ),
-  { ...CUT_CALLOUT, from: Infinity, to: Infinity },
-];
+const NOTES: Note[] = STEPS.flatMap((step, i) =>
+  step.callouts.map((c) => ({
+    ...c,
+    from: i + 1 === RIDE ? RIDE - 0.1 : (c.when ?? Math.max(settledAt(c.part) - 0.03, i + 0.62)),
+    to: i + 1 === END ? Infinity : i + 1.37,
+  })),
+);
 
 const PARKED: RideStatus = { phase: "parked", floor: 0, target: 0, arrow: " ", drop: 0 };
 
@@ -137,11 +134,8 @@ export function Build() {
         const label = labels.current[i];
         const line = lines.current[i];
         if (!label || !line) return;
-        const cut = i === NOTES.length - 1;
-        let alpha = cut
-          ? ramp(focus, 0.75, 1) * (s > RIDE - 0.3 ? 1 : 0)
-          : ramp(s, note.from, note.from + 0.07) * (1 - ramp(s, note.to, note.to + 0.1));
-        if (note.to === Infinity && !cut) alpha *= 1 - ramp(focus, 0, 0.3);
+        let alpha = ramp(s, note.from, note.from + 0.07) * (1 - ramp(s, note.to, note.to + 0.1));
+        if (note.to === Infinity) alpha *= 1 - ramp(focus, 0, 0.3);
         if (!view.wide && !note.small) alpha = 0;
         const point = alpha > 0.01 ? locate(note.part, note.at) : null;
         if (!point) {
@@ -260,7 +254,7 @@ export function Build() {
             </h1>
             <p className="mt-6 max-w-[40ch] text-lg">{HERO.still}</p>
             <a href="#/planner" className="doors mt-8">
-              Plan your lift
+              Explore lift options
             </a>
           </div>
           <img
@@ -351,7 +345,7 @@ export function Build() {
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 wide:mt-8 short:mt-4 short:gap-x-4">
                 <a href="#/planner" className="doors">
-                  Plan your lift
+                  Explore lift options
                 </a>
                 <button
                   type="button"
@@ -391,12 +385,7 @@ export function Build() {
                   />
                 )}
                 {i + 1 === RIDE && (
-                  <RidePanel
-                    status={ride}
-                    onCall={(f) => stage.current?.call(f)}
-                    onCut={() => stage.current?.cut()}
-                    onReset={() => stage.current?.reset()}
-                  />
+                  <RidePanel status={ride} onCall={(f) => stage.current?.call(f)} />
                 )}
               </div>
             </div>

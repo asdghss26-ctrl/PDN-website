@@ -22,7 +22,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-40 transition-colors duration-300"
+      className="fixed inset-x-0 top-0 z-40 border-b border-current/15 transition-colors duration-300"
       style={{
         background: open ? "var(--color-night)" : "var(--bar)",
         color: open ? "var(--color-pale)" : "var(--bar-ink)",
@@ -32,11 +32,11 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
         href={routeHref("/planner")}
         className="absolute left-4 top-3 z-10 -translate-y-20 rounded-[2px] bg-ink px-4 py-2 text-sm font-semibold text-paper focus:translate-y-0"
       >
-        Skip to planner
+        Skip to lift options
       </a>
 
       <div className="flex h-16 items-center justify-between gap-6 px-5 md:h-[72px] md:px-12">
-        <a href={routeHref("/")} aria-label={`${COMPANY.fullName}, home`} onClick={() => setOpen(false)}>
+        <a href={routeHref("/")} aria-label={`${COMPANY.name}, home`} onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -58,12 +58,6 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
             );
           })}
           <a
-            href={COMPANY.phoneLink}
-            className="hidden text-sm font-medium tracking-tight tabular-nums opacity-75 transition-opacity hover:opacity-100 lg:inline"
-          >
-            {COMPANY.phone}
-          </a>
-          <a
             href={routeHref("/contact")}
             aria-current={activeRoute === "/contact" ? "page" : undefined}
             className={cn(
@@ -73,7 +67,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
                 : "border-current hover:border-turn hover:bg-turn hover:text-ink",
             )}
           >
-            Get a quote
+            Request a quote
           </a>
         </nav>
 
@@ -107,13 +101,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
               </li>
             ))}
             <li className="pt-5">
-              <a
-                href={COMPANY.phoneLink}
-                className="block font-display text-lg tabular-nums text-turn"
-              >
-                {COMPANY.phone}
-              </a>
-              <p className="mt-1 text-xs text-pale/65">{COMPANY.address.city}</p>
+              <p className="text-sm text-pale/75">{COMPANY.location}</p>
             </li>
           </ul>
         </nav>

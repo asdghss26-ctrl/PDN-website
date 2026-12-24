@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 const INK = "var(--color-ink)";
 const TURN = "var(--color-turn)";
 const DRIVE = "var(--color-drive)";
-const STOP = "var(--color-stop)";
 const STEEL = "#b9c3be";
 
 function Scene({ children }: { children: ReactNode }) {
@@ -83,19 +82,15 @@ const Installation = () => (
   </Scene>
 );
 
-/** Test weights in the car, and the red wedges on the rails. */
+/** Car travelling between two landing doors. */
 const Testing = () => (
   <Scene>
     <path d="M26 6V130M134 6V130" strokeWidth="6" stroke={STEEL} strokeLinecap="butt" />
     <path d="M23 6V130M29 6V130M131 6V130M137 6V130" strokeWidth="1.8" />
     <path d="M42 14H118V108H42Z" fill="#fff" />
     <path d="M42 108H118" strokeWidth="7" />
-    <path
-      d="M52 86H78V104H52ZM82 86H108V104H82ZM52 66H78V84H52ZM82 66H108V84H82ZM67 46H93V64H67Z"
-      fill={STEEL}
-    />
-    <path d="M60 90H70M90 90H100M60 70H70M90 70H100M75 50H85" strokeWidth="2" />
-    <path d="M18 102H42V122H18ZM118 102H142V122H118Z" fill={STOP} />
+    <path d="M74 14V108" strokeWidth="2.4" />
+    <path d="M52 40H66M94 40H108M52 72H66M94 72H108" stroke={DRIVE} strokeWidth="3" />
   </Scene>
 );
 

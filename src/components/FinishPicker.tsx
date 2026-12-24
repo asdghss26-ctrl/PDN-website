@@ -9,7 +9,7 @@ export function FinishPicker({ value, onChange }: Props) {
   const current = FINISHES.find((f) => f.id === value);
   return (
     <fieldset className="mt-5 wide:mt-8 short:mt-4">
-      <legend className="sr-only">Finish of the back wall</legend>
+      <legend className="sr-only">Example cabin finish</legend>
       <div className="flex items-center gap-3">
         {FINISHES.map((f) => (
           <label key={f.id} className="relative block">

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { RideStatus } from "../three/ride";
 import { DotMatrix } from "./DotMatrix";
 
@@ -10,7 +9,7 @@ const FLOORS = [
 const nameOf = (i: number) => FLOORS.find((f) => f.index === i)?.name ?? "";
 const labelOf = (i: number) => FLOORS.find((f) => f.index === i)?.label ?? " ";
 
-function describe({ phase, floor, target, arrow, drop }: RideStatus) {
+function describe({ phase, floor, target, arrow }: RideStatus) {
   switch (phase) {
     case "moving":
       return `Going ${arrow === "down" ? "down" : "up"} to ${nameOf(target)}.`;
@@ -18,13 +17,6 @@ function describe({ phase, floor, target, arrow, drop }: RideStatus) {
       return "Doors closing.";
     case "opening":
       return `Doors opening at ${nameOf(floor)}.`;
-    case "snapping":
-    case "falling":
-      return "Ropes cut.";
-    case "held":
-      return `Held. The car dropped ${Math.round(drop * 100)} cm, then the safety gear gripped the rails.`;
-    case "recovering":
-      return "Fitting new ropes.";
     default:
       return `Doors open at ${nameOf(floor)}.`;
   }
@@ -33,13 +25,10 @@ function describe({ phase, floor, target, arrow, drop }: RideStatus) {
 interface Props {
   status: RideStatus;
   onCall: (floor: number) => void;
-  onCut: () => void;
-  onReset: () => void;
 }
 
-export function RidePanel({ status, onCall, onCut, onReset }: Props) {
+export function RidePanel({ status, onCall }: Props) {
   const { phase, floor, target, arrow } = status;
-  const broken = phase === "snapping" || phase === "falling" || phase === "held" || phase === "recovering";
   const heading = phase === "moving" || phase === "closing" ? target : -1;
   return (
     <div className="mt-5 wide:mt-8 short:mt-3">
@@ -49,37 +38,14 @@ export function RidePanel({ status, onCall, onCut, onReset }: Props) {
           <button
             key={f.index}
             type="button"
-            className="call size-14 text-xl disabled:opacity-40 short:size-11 short:text-base"
+            className="call size-14 text-xl short:size-11 short:text-base"
             data-lit={heading === f.index}
-            disabled={broken}
             aria-label={`Go to ${f.name}`}
             onClick={() => onCall(f.index)}
           >
             {f.label}
           </button>
         ))}
-      </div>
-      <div className="mt-4 flex wide:mt-6 short:mt-3">
-        {phase === "held" ? (
-          <button
-            type="button"
-            className="doors"
-            style={{ "--panel": "var(--color-pale)", "--label": "var(--color-ink)" } as CSSProperties}
-            onClick={onReset}
-          >
-            Fit new ropes
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="doors disabled:pointer-events-none disabled:opacity-60"
-            style={{ "--panel": "var(--color-stop)", "--label": "#fff" } as CSSProperties}
-            disabled={broken}
-            onClick={onCut}
-          >
-            Cut the ropes
-          </button>
-        )}
       </div>
       <p
         role="status"

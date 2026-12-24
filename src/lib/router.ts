@@ -11,11 +11,11 @@ const VALID_ROUTES: readonly RoutePath[] = [
 ];
 
 export const ROUTE_TITLES: Record<RoutePath, string> = {
-  "/": "PDN Elevators & Engineering Services | 3D Assembly & Lifts",
-  "/planner": "Lift Planner & Shaft Sizing | PDN Elevators",
+  "/": "PDN Elevators | Passenger and Goods Lifts, Chennai",
+  "/planner": "Lift Options | PDN Elevators",
   "/products": "Products & Services | PDN Elevators",
-  "/process": "Engineering Process | PDN Elevators",
-  "/contact": "Contact & Quote | PDN Elevators",
+  "/process": "Services | PDN Elevators",
+  "/contact": "Quotation on Request | PDN Elevators",
 };
 
 function readRoute(): RoutePath {

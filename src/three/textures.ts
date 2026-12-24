@@ -3,7 +3,6 @@ import { GLYPHS, type Arrow } from "../lib/matrix";
 import { FLOOR_NAMES } from "./dims";
 
 const DISPLAY_FONT = '"Special Gothic Expanded One", "Arial Black", sans-serif';
-const TEXT_FONT = '"Special Gothic Variable", "Helvetica Neue", Arial, sans-serif';
 
 function surface(w: number, h: number) {
   const canvas = document.createElement("canvas");
@@ -258,7 +257,7 @@ function indicator() {
   return { texture: t, set };
 }
 
-/** Car operating panel: display, floor buttons and the load plate. */
+/** Car operating panel: display and floor buttons. */
 function panel() {
   const w = 192;
   const h = 1160;
@@ -310,11 +309,6 @@ function panel() {
     [...FLOOR_NAMES].reverse().forEach((name, i) => button(300 + i * 112, name, "#ffc22e"));
     button(668, "!", "#d9482f");
 
-    c.fillStyle = "#10221d";
-    c.textAlign = "center";
-    c.font = `600 30px ${TEXT_FONT}`;
-    c.fillText("630 kg", w / 2, 800);
-    c.fillText("8 persons", w / 2, 838);
     map.needsUpdate = true;
     emissive.needsUpdate = true;
   };

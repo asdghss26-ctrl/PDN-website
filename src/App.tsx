@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
+import { HERO, SERVICES, type UseId } from "./content";
+import { About } from "./components/About";
 import { Build } from "./components/Build";
 import { Catalog } from "./components/Catalog";
+import { Certifications } from "./components/Certifications";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
 import { Planner } from "./components/Planner";
 import { Process } from "./components/Process";
-import { START } from "./lib/plan";
+import { ProjectsGallery } from "./components/ProjectsGallery";
+import { Services } from "./components/Services";
+import { CERTIFICATIONS, PROJECTS } from "./lib/sections";
 import { routeHref, useRoute, type RoutePath } from "./lib/router";
 
 const BROWSER_BAR: Record<string, string> = {
@@ -53,26 +58,26 @@ const HOME_PAGES: { path: RoutePath; code: string; title: string; summary: strin
   {
     path: "/planner",
     code: "01",
-    title: "Lift Planner",
-    summary: "Scaled shaft plan, section drawing, pit depth and headroom calculator.",
+    title: "Lift Options",
+    summary: "Browse lift uses and the systems and finishes available across the range.",
   },
   {
     path: "/products",
     code: "02",
     title: "Products & Services",
-    summary: "Passenger, MRL, villa, glass capsule, hospital, goods lifts and AMC.",
+    summary: "Passenger, home, hospital, goods, industrial and panoramic lifts, installation, maintenance and modernisation.",
   },
   {
     path: "/process",
     code: "03",
-    title: "Engineering Process",
-    summary: "Six stages from laser site survey to load testing and 24/7 aftercare.",
+    title: "Services",
+    summary: "Manufacture in Chennai, new installations, maintenance in Tamil Nadu, Kerala, Karnataka and Andhra Pradesh, and modernisation.",
   },
   {
     path: "/contact",
     code: "04",
-    title: "Contact & Quote",
-    summary: "Chennai head office, Avadi branch, rescue line and instant quote request.",
+    title: "Contact & Quotation",
+    summary: "Based in Chennai, Tamil Nadu, India. Pricing is by quotation on request.",
   },
 ];
 
@@ -95,7 +100,7 @@ function HomeDirectory() {
               className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/65 p-6 transition-colors hover:border-ink hover:bg-nil"
             >
               <div>
-                <span className="font-mono text-xs tabular-nums text-drive">{page.code}</span>
+                <span className="font-mono text-xs tabular-nums text-door">{page.code}</span>
                 <h2 className="mt-3 font-display text-xl leading-tight">{page.title}</h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink/75">{page.summary}</p>
               </div>
@@ -111,7 +116,7 @@ function HomeDirectory() {
 }
 
 export default function App() {
-  const [plan, setPlan] = useState(START);
+  const [use, setUse] = useState<UseId>("homes");
   const route = useRoute();
   useTone(route);
 
@@ -125,10 +130,18 @@ export default function App() {
             <HomeDirectory />
           </>
         )}
-        {route === "/planner" && <Planner plan={plan} onChange={setPlan} />}
-        {route === "/products" && <Catalog onSelectType={setPlan} />}
-        {route === "/process" && <Process />}
-        {route === "/contact" && <Contact plan={plan} />}
+        {route === "/planner" && <Planner use={use} onChange={setUse} />}
+        {route === "/products" && <Catalog />}
+        {route === "/process" && (
+          <>
+            <About overview={HERO.still} />
+            <Services items={SERVICES} />
+            <Process />
+            <ProjectsGallery projects={PROJECTS} />
+            <Certifications certifications={CERTIFICATIONS} />
+          </>
+        )}
+        {route === "/contact" && <Contact />}
       </main>
       <Footer activeRoute={route} />
     </>

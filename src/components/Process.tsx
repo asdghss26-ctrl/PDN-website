@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { COMPANY, PROCESS } from "../content";
+import { withoutMaintenanceCaveat } from "../utils/copy";
 import { DotMatrix } from "./DotMatrix";
 import { SCENES } from "./scenes";
 
@@ -25,30 +26,21 @@ export function Process() {
   }, []);
 
   return (
-    <section id="process" data-tone="nil" className="min-h-[calc(100svh-10rem)] bg-nil px-5 pb-20 pt-28 md:px-12 md:pb-28 md:pt-36">
+    <section id="process" data-tone="nil" className="bg-nil px-5 pb-20 pt-16 md:px-12 md:pb-28 md:pt-20">
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
-              How we work
+            <p className="text-xs font-semibold tracking-[0.14em] text-door uppercase">
+              Engineering process
             </p>
             <h2 className="mt-3 max-w-[15ch] font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.015em]">
-              From site survey to running lift
+              New lifts, maintenance and modernisation
             </h2>
           </div>
           <p className="max-w-[44ch] pb-1 text-[0.98rem] text-ink/80">
-            In-house engineers handle every stage — laser audit, CAD shaft layout, fabrication in Chennai, installation, statutory testing and long-term AMC.
+            {COMPANY.fullName} is based in {COMPANY.location}. We manufacture passenger and goods lifts and work with homeowners and operators of hotels, hospitals, offices, shops, factories and warehouses.
           </p>
         </div>
-
-        <dl className="mt-9 grid grid-cols-2 gap-6 border-y border-ink/20 py-5 sm:grid-cols-4">
-          {COMPANY.stats.map((s) => (
-            <div key={s.label}>
-              <dt className="text-xs font-medium tracking-wider text-ink/60 uppercase">{s.label}</dt>
-              <dd className="mt-1 font-display text-2xl tabular-nums text-drive md:text-3xl">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
 
         <ol
           ref={list}
@@ -71,7 +63,7 @@ export function Process() {
                       {step.title}
                     </h3>
                     <p className="mb-5 mt-2.5 text-[0.88rem] leading-snug text-ink/80">
-                      {step.text}
+                      {withoutMaintenanceCaveat(step.text)}
                     </p>
                     {Scene && <Scene />}
                   </div>
