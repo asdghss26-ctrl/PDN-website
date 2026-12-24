@@ -31,26 +31,32 @@ export function Catalog() {
 
         <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {LIFT_USES.map((item) => {
-            const cover = PRODUCTS.find(
-              (p) => p.categories.includes(item.id) && p.photos.length > 0,
-            )?.photos[0];
+            const matching = PRODUCTS.filter((p) => p.categories.includes(item.id));
+            const cover = matching.find((p) => p.photos.length > 0)?.photos[0];
             return (
               <li
                 key={item.id}
-                className="flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-6"
+                className="group flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-6 transition-all hover:-translate-y-0.5 hover:border-turn/60 hover:bg-ink/55"
               >
                 {cover && (
-                  <img
-                    src={cover.src}
-                    alt={item.name}
-                    width={cover.width}
-                    height={cover.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="mb-5 aspect-[4/3] w-full rounded-[3px] object-cover"
-                  />
+                  <div className="mb-5 overflow-hidden rounded-[3px] bg-night/40">
+                    <img
+                      src={cover.src}
+                      alt={item.name}
+                      width={cover.width}
+                      height={cover.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
                 )}
-                <h3 className="font-display text-xl leading-tight">{item.name}</h3>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-display text-xl leading-tight">{item.name}</h3>
+                  <span className="shrink-0 text-xs tabular-nums text-turn/85">
+                    {matching.length} {matching.length === 1 ? "model" : "models"}
+                  </span>
+                </div>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-pale/85">
                   {item.summary}
                 </p>
@@ -60,7 +66,7 @@ export function Catalog() {
                   onClick={() => setSelected(item)}
                   className="mt-6 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
                 >
-                  View details
+                  View details →
                 </button>
               </li>
             );

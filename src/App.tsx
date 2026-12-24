@@ -130,7 +130,12 @@ export default function App() {
             <HomeDirectory />
           </>
         )}
-        {route === "/planner" && <Planner use={use} onChange={setUse} />}
+        {route === "/planner" && (
+          <>
+            <Planner use={use} onChange={setUse} />
+            <About overview={HERO.still} tone="nil" />
+          </>
+        )}
         {route === "/products" && <Catalog />}
         {route === "/process" && (
           <>
