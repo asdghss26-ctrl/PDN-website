@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { LIFT_USES, SYSTEM_OPTIONS, type LiftUse } from "../content";
+import { ProductGrid } from "../features/products/ProductGrid";
 import { ProductDetails } from "./ProductDetails";
 
 export function Catalog() {
@@ -48,6 +49,8 @@ export function Catalog() {
             </li>
           ))}
         </ul>
+
+        <ProductGrid />
 
         <div className="mt-16 border-t border-pale/20 pt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
