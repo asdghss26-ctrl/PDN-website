@@ -37,7 +37,7 @@ void main() {
     float w = a * 43.98 + spin;
     vec3 V = place(at + vec2(cos(w), sin(w)) * a * R * texel) - P;
     float vv = dot(V, V);
-    float vn = dot(V, N) + P.z * 0.0011;
+    float vn = dot(V, N) + P.z * 0.00065;
     float f = max(radius * radius - vv, 0.0);
     sum += f * f * f * max(vn / (vv + 0.0008), 0.0);
   }
@@ -63,8 +63,8 @@ void main() {
   for (int i = 1; i <= 3; i++) {
     float g = 0.24 - float(i) * 0.055;
     for (int s = -1; s <= 1; s += 2) {
-      vec2 uv = at + stride * float(i * s) * 1.4;
-      float w = g * max(0.0, 1.0 - abs(z(uv) - here) * 7.0);
+      vec2 uv = at + stride * float(i * s);
+      float w = g * max(0.0, 1.0 - abs(z(uv) - here) * 12.0);
       sum += texture2D(source, uv).r * w;
       all += w;
     }
@@ -109,7 +109,7 @@ export function createContactShading(renderer: THREE.WebGLRenderer, taps: number
       unproject,
       texel: { value: texel },
       reach: { value: 1 },
-      radius: { value: 0.24 },
+      radius: { value: 0.18 },
     },
     { defines: { TAPS: taps } },
   );

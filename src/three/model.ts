@@ -508,7 +508,7 @@ export function createLift(m: Materials) {
   }
   platform.add(m.steel, box(1.24, 0.02, 1.4), [0, -0.02, 0]);
   platform.add(m.floor, box(1.18, 0.012, 1.34, 0.002), [0, -0.004, 0]);
-  platform.add(m.steel, box(1.22, 0.03, 0.05), [0, -0.012, 0.745]);
+  platform.add(m.aluminium, box(1.22, 0.03, 0.05), [0, -0.012, 0.745]);
   for (const z of [0.738, 0.752]) platform.add(m.rubber, box(1.1, 0.004, 0.005, 0.001), [0, 0.0025, z]);
   platform.add(m.sheet, box(0.96, 0.6, 0.006), [0, -0.33, 0.764]);
   put(platform, "platform", car);
@@ -603,7 +603,7 @@ export function createLift(m: Materials) {
       e.add(m.turn, cylZ(0.022, 0.014, 24), [s * 0.5, y + 2.25, 0.815]);
     }
     e.add(m.sheet, box(1.124, 0.21, 0.07, 0.006), [0, y + 2.2, 0.9]);
-    e.add(m.steel, box(1.22, 0.03, 0.08), [0, y - 0.012, 0.836]);
+    e.add(m.aluminium, box(1.22, 0.03, 0.08), [0, y - 0.012, 0.836]);
     e.add(m.steel, box(1.86, 0.17, 0.01), [0, y + 2.24, 0.8]);
     e.add(m.steel, box(1.84, 0.016, 0.018), [0, y + 2.18, 0.814]);
     e.add(m.rubber, box(0.2, 0.132, 0.008), [0, y + 2.2, 0.936]);
@@ -676,7 +676,8 @@ export function createLift(m: Materials) {
   const lamp = new THREE.PointLight("#ffe0b5", 0, 6.5, 1.6);
   lamp.position.set(0, 1.95, 0.05);
   const spill = new THREE.PointLight("#ffd29a", 0, 4.2, 1.9);
-  spill.position.set(0, 1.35, 1.25);
+  // Keep the reflection of the warm bounce inside the opening as the leaves part.
+  spill.position.set(-0.18, 1.4, 1.35);
   car.add(lamp, spill);
 
   /* ---------- motion ---------- */
@@ -769,8 +770,8 @@ export function createLift(m: Materials) {
     m.cop.emissiveIntensity = 0.15 + cabin * 1.6;
     m.glow.opacity = cabin * (0.3 + doorsOpen * 0.12);
     m.haze.opacity = cabin * 0.075;
-    lamp.intensity = cabin * 6;
-    spill.intensity = cabin * doorsOpen * 4.6;
+    lamp.intensity = cabin * 5.2;
+    spill.intensity = cabin * doorsOpen * 2.35;
   }
 
   function setIndicator(label: string, arrow: Arrow) {

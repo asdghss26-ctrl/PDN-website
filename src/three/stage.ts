@@ -101,8 +101,8 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
   key.shadow.mapSize.setScalar(small ? 1536 : 2048);
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 34 });
   key.shadow.bias = -0.0004;
-  key.shadow.normalBias = 0.012;
-  key.shadow.radius = 2.6;
+  key.shadow.normalBias = 0.005;
+  key.shadow.radius = 2.1;
   rig.add(key, key.target);
   scene.add(rig);
   const day = new THREE.Color("#fff6e6");
@@ -203,7 +203,7 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
     const turn = rad(view.az) - 0.6;
     rig.position.set(0, view.y, 0);
     rig.rotation.y = turn * 0.7;
-    scene.environmentRotation.y = turn;
+    scene.environmentRotation.y = turn * 0.45;
     const reach = Math.min(7.4, Math.max(3.2, view.h * 0.62));
     const cam = key.shadow.camera;
     if (Math.abs(cam.top - reach) > 0.02) {

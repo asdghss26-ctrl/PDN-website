@@ -32,18 +32,50 @@ function texture(canvas: HTMLCanvasElement, srgb: boolean, repeat = false) {
   return t;
 }
 
-function brushed() {
-  const { canvas, ctx } = surface(256, 256);
-  const r = random(7);
-  ctx.fillStyle = "#cfcfcf";
-  ctx.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 1500; i++) {
-    const v = r() > 0.5 ? 255 : 110;
-    ctx.fillStyle = `rgba(${v},${v},${v},${0.03 + r() * 0.1})`;
-    const len = 60 + r() * 220;
-    ctx.fillRect(r() * 256, r() * 256 - len / 2, 0.6 + r() * 0.9, len);
+/** Linear surface data. Mipmaps average the fine relief away on distant parts. */
+function microTexture(size: number, pixel: (x: number, y: number) => [number, number, number]) {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0, i = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const [r, g, b] = pixel(x, y);
+      data[i++] = r;
+      data[i++] = g;
+      data[i++] = b;
+      data[i++] = 255;
+    }
   }
-  return texture(canvas, false, true);
+  const t = new THREE.DataTexture(data, size, size);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.anisotropy = 4;
+  t.needsUpdate = true;
+  return t;
+}
+
+/** Vertical polishing lines. R encodes the slope across the grain, G the roughness.
+ * The slope along the grain is zero (normalScale.y). No lighting in the colour map. */
+function brushed() {
+  const size = 512;
+  const r = random(7);
+  const noise = (n: number) => Float32Array.from({ length: n }, () => r() * 2 - 1);
+  const lines = noise(size);
+  const passes = noise(size * 8);
+  return microTexture(size, (x, y) => {
+    const row = y / 64;
+    const i = Math.floor(row);
+    const t = row - i;
+    const grain = THREE.MathUtils.lerp(passes[i * size + x], passes[((i + 1) % 8) * size + x], t);
+    const slope = 0.44 * lines[x] + 0.46 * grain + 0.1 * (r() * 2 - 1);
+    return [128 + slope * 120, 202 + 13 * lines[x] - 14 * grain, 255];
+  });
+}
+
+/** Fine, isotropic orange peel in powder coat and moulded surfaces. */
+function stipple() {
+  const r = random(117);
+  return microTexture(256, () => [64 + r() * 128, 64 + r() * 128, 255]);
 }
 
 /** Handling marks: soft smudges and hairline scratches. Used as a roughness map. */
@@ -295,6 +327,7 @@ export function createTextures(doorPaint: string, figurePaint: string) {
   const cop = panel();
   return {
     brushed: brushed(),
+    stipple: stipple(),
     rope: rope(),
     smudges: smudges(),
     terrazzo: terrazzo(),

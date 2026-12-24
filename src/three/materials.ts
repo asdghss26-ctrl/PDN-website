@@ -67,34 +67,59 @@ function worn<T extends THREE.MeshStandardMaterial>(material: T) {
 
 export function createMaterials(assets: Assets) {
   const tex = createTextures(PAINT.door, PAINT.figure);
+  const grain = {
+    roughnessMap: tex.brushed,
+    normalMap: tex.brushed,
+    normalScale: new THREE.Vector2(0.016, 0),
+  };
+  const enamel = {
+    roughnessMap: tex.smudges,
+    normalMap: tex.stipple,
+    normalScale: new THREE.Vector2(0.034, 0.034),
+    metalness: 0,
+    clearcoat: 0.2,
+    clearcoatRoughness: 0.24,
+  };
 
   const paint = (color: string, roughness = 0.4) =>
     sized(
       new THREE.MeshPhysicalMaterial({
+        ...enamel,
         color,
-        roughness: roughness * 1.3,
-        roughnessMap: tex.smudges,
-        metalness: 0,
-        clearcoat: 0.35,
-        clearcoatRoughness: 0.3,
+        roughness: roughness * 1.08,
       }),
-      0.8,
+      0.54,
     );
 
-  const matte = (color: string, roughness = 0.8) =>
-    new THREE.MeshStandardMaterial({ color, roughness, metalness: 0 });
-
-  const metal = (color: string, roughness: number, metalness = 1) =>
+  const metal = (color: string, roughness: number) =>
     sized(
       new THREE.MeshStandardMaterial({
         color,
-        roughness: roughness * 1.35,
+        roughness: roughness * 1.3,
         roughnessMap: tex.smudges,
-        metalness,
-        envMapIntensity: 1.75,
+        metalness: 1,
       }),
       0.55,
     );
+
+  // The panes are closed boxes. Shade the near interface once, without a refraction pass.
+  const glass = new THREE.MeshStandardMaterial({
+    color: "#77998f",
+    roughness: 0.085,
+    transparent: true,
+    opacity: 0.12,
+    depthWrite: false,
+  });
+  glass.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `float grazing = 1.0 - saturate(dot(normal, geometryViewDir));
+       float fresnel = 0.04 + 0.96 * pow(grazing, 5.0);
+       diffuseColor.a = mix(opacity, 1.0, fresnel);
+       outgoingLight = (totalDiffuse * opacity + totalSpecular) / diffuseColor.a;
+       #include <opaque_fragment>`,
+    );
+  };
 
   const oak = FINISHES[0];
 
@@ -115,27 +140,32 @@ export function createMaterials(assets: Assets) {
     ),
     cabinet: paint("#cfdad1", 0.5),
 
-    rail: metal("#e6ebe8", 0.24),
-    steel: metal("#dbe1de", 0.32),
+    rail: sized(
+      new THREE.MeshStandardMaterial({ ...grain, color: "#e6ebe8", metalness: 1, roughness: 0.29 }),
+      0.6,
+      false,
+    ),
+    steel: metal("#dbe1de", 0.26),
+    aluminium: metal("#e2e7e5", 0.43),
     sheet: sized(
       new THREE.MeshStandardMaterial({
+        ...grain,
         color: "#eef1ef",
         metalness: 1,
-        roughness: 0.4,
-        roughnessMap: tex.brushed,
-        bumpMap: tex.brushed,
-        bumpScale: 0.3,
-        envMapIntensity: 1.8,
+        roughness: 0.3,
       }),
       0.6,
+      false,
     ),
     cast: sized(
       new THREE.MeshStandardMaterial({
         color: "#8d9692",
-        metalness: 0.35,
-        roughness: 0.78,
+        metalness: 0.64,
+        roughness: 0.85,
         roughnessMap: tex.smudges,
         map: tex.speckle,
+        normalMap: tex.stipple,
+        normalScale: new THREE.Vector2(0.19, 0.19),
       }),
       0.5,
     ),
@@ -144,13 +174,22 @@ export function createMaterials(assets: Assets) {
       new THREE.MeshStandardMaterial({
         map: assets.concrete,
         normalMap: assets.concreteNormal,
-        normalScale: new THREE.Vector2(2.2, 2.2),
-        roughness: 0.93,
+        normalScale: new THREE.Vector2(1.65, 1.65),
+        roughness: 1,
+        roughnessMap: tex.smudges,
       }),
       2.5,
       false,
     ),
-    rubber: matte("#161d1b", 0.75),
+    rubber: sized(
+      new THREE.MeshStandardMaterial({
+        color: "#161d1b",
+        roughness: 0.81,
+        normalMap: tex.stipple,
+        normalScale: new THREE.Vector2(0.12, 0.12),
+      }),
+      0.38,
+    ),
     line: new THREE.MeshStandardMaterial({
       color: "#fff4c8",
       roughness: 0.6,
@@ -168,16 +207,7 @@ export function createMaterials(assets: Assets) {
       }),
       0.62,
     ),
-    glass: new THREE.MeshPhysicalMaterial({
-      color: "#dff3ea",
-      metalness: 0,
-      roughness: 0.04,
-      transparent: true,
-      opacity: 0.16,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-      envMapIntensity: 1.6,
-    }),
+    glass,
     light: new THREE.MeshStandardMaterial({
       color: "#f3f4ec",
       emissive: "#ffe6bf",
@@ -208,10 +238,10 @@ export function createMaterials(assets: Assets) {
     doors: tex.numerals.map(
       (n) =>
         new THREE.MeshPhysicalMaterial({
+          ...enamel,
           map: n.texture,
-          roughness: 0.42,
-          clearcoat: 0.45,
-          clearcoatRoughness: 0.3,
+          roughness: 0.52,
+          clearcoatRoughness: 0.33,
         }),
     ),
     doorEdge: paint(PAINT.door, 0.42),
@@ -240,6 +270,10 @@ export function createMaterials(assets: Assets) {
     m.wall.metalness = f.metalness;
     m.wall.roughness = f.roughness;
     m.wall.map = f.id === "oak" ? assets.oak : null;
+    const brushed = f.id === "steel" || f.id === "bronze";
+    m.wall.normalMap = brushed ? grain.normalMap : null;
+    m.wall.normalScale.copy(grain.normalScale);
+    m.wall.roughnessMap = brushed ? grain.roughnessMap : null;
     m.wall.needsUpdate = true;
   }
 
