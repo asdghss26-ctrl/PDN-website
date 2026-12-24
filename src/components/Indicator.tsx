@@ -40,12 +40,12 @@ export function Indicator({ active, refs }: { active: number; refs: IndicatorRef
                 type="button"
                 onClick={() => goToStep(i)}
                 aria-current={active === i ? "step" : undefined}
-                className="group relative grid h-7 w-6 place-items-center"
+                className="group relative grid h-11 w-11 place-items-center"
               >
-                <span className="h-0.5 w-2.5 translate-x-0.5 bg-current opacity-55 transition-all group-hover:w-4 group-hover:opacity-100" />
+                <span className="h-0.5 w-2.5 translate-x-3 bg-current opacity-55 transition-all group-hover:w-4 group-hover:opacity-100" />
                 <span
                   className={cn(
-                    "pointer-events-none absolute right-full mr-4 hidden whitespace-nowrap rounded-[3px] bg-ink px-2 py-1 text-sm font-medium text-paper opacity-0 transition-opacity",
+                    "pointer-events-none absolute right-full hidden whitespace-nowrap rounded-[3px] bg-ink px-2 py-1 text-sm font-medium text-paper opacity-0 transition-opacity",
                     "group-hover:opacity-100 group-focus-visible:opacity-100 wide:block",
                   )}
                 >

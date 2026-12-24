@@ -9,7 +9,7 @@ export function Footer({ activeRoute }: { activeRoute: RoutePath }) {
       <div className="mx-auto max-w-[1500px]">
         <div className="grid gap-10 border-b border-pale/15 pb-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <a href={routeHref("/")} aria-label={`${COMPANY.name}, home`} className="inline-block">
+            <a href={routeHref("/")} aria-label={`${COMPANY.name}, home`} className="inline-flex min-h-[44px] items-center">
               <Logo />
             </a>
             <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-pale/75">
@@ -53,7 +53,7 @@ export function Footer({ activeRoute }: { activeRoute: RoutePath }) {
                     href={item.href}
                     aria-current={activeRoute === item.path ? "page" : undefined}
                     className={cn(
-                      "underline underline-offset-4 transition-colors",
+                      "inline-flex min-h-[44px] min-w-[44px] items-center justify-center underline underline-offset-4 transition-colors",
                       activeRoute === item.path
                         ? "text-turn decoration-turn"
                         : "decoration-transparent hover:decoration-current",
@@ -69,7 +69,7 @@ export function Footer({ activeRoute }: { activeRoute: RoutePath }) {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="group flex items-center gap-3 text-sm font-semibold hover:text-turn"
+            className="group inline-flex min-h-[44px] items-center gap-3 text-sm font-semibold hover:text-turn"
           >
             Top
             <span className="call size-10 group-hover:border-turn group-hover:bg-turn group-hover:text-ink">

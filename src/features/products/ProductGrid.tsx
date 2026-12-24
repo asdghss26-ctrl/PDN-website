@@ -37,8 +37,6 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
       if (!q) return true;
       const haystack = [
         product.name,
-        product.description ?? "",
-        ...(product.applications ?? []),
         ...product.specs.map((s) => `${s.label} ${s.value}`),
       ]
         .join(" ")
@@ -73,7 +71,7 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search lifts, finishes, uses..."
-                className="min-h-[42px] w-full min-w-[240px] rounded-[3px] border border-pale/25 bg-ink/50 px-3.5 text-sm text-pale placeholder:text-pale/50 focus:border-turn focus:outline-none sm:w-72"
+                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-pale/25 bg-ink/50 px-3.5 text-sm text-pale placeholder:text-pale/65 focus:border-turn focus:outline-none sm:w-72"
               />
             </label>
           )}
@@ -92,7 +90,7 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
           <button
             type="button"
             onClick={() => setActiveFilter("all")}
-            className={`min-h-[38px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
+            className={`min-h-[44px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
               activeFilter === "all"
                 ? "border-turn bg-turn text-night"
                 : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
@@ -107,7 +105,7 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
                 key={u.id}
                 type="button"
                 onClick={() => setActiveFilter(u.id)}
-                className={`min-h-[38px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
+                className={`min-h-[44px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
                   activeFilter === u.id
                     ? "border-turn bg-turn text-night"
                     : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
@@ -131,7 +129,7 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
               setQuery("");
               setActiveFilter("all");
             }}
-            className="mt-4 inline-flex min-h-[40px] items-center rounded-[3px] border border-turn px-4 text-sm font-semibold text-turn hover:bg-turn hover:text-night"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-[3px] border border-turn px-4 text-sm font-semibold text-turn hover:bg-turn hover:text-night"
           >
             Reset filters
           </button>
@@ -143,7 +141,7 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
             return (
               <li
                 key={product.id}
-                className="group flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-5 transition-all hover:-translate-y-0.5 hover:border-turn/60 hover:bg-ink/55"
+                className="group flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-5 transition-colors hover:border-turn/60 hover:bg-ink/55"
               >
                 {product.photos[0] && (
                   <button
@@ -179,18 +177,13 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
                     ))}
                   </div>
                 )}
-                {product.description && (
-                  <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-pale/80">
-                    {product.description}
-                  </p>
-                )}
                 <button
                   type="button"
                   aria-haspopup="dialog"
                   onClick={() => setSelected(product)}
                   className="mt-5 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
                 >
-                  View details &amp; specs →
+                  View details &amp; specs
                 </button>
               </li>
             );

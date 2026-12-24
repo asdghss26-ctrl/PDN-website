@@ -65,7 +65,7 @@ const HOME_PAGES: { path: RoutePath; code: string; title: string; summary: strin
     path: "/products",
     code: "02",
     title: "Products & Specifications",
-    summary: "Browse all 50 passenger, home, hospital, goods, industrial and panoramic lifts with full specifications.",
+    summary: "Browse passenger, home, hospital, goods, industrial and panoramic lifts with specifications.",
   },
   {
     path: "/process",
@@ -77,7 +77,7 @@ const HOME_PAGES: { path: RoutePath; code: string; title: string; summary: strin
     path: "/about",
     code: "04",
     title: "About PDN Elevators",
-    summary: "Chennai-based manufacturer with 7+ years of experience, led by Prabhu Selvam.",
+    summary: "Chennai-based manufacturer of passenger and goods lifts, led by Prabhu Selvam.",
   },
 ];
 
@@ -105,7 +105,7 @@ function HomeDirectory() {
                 <p className="mt-2.5 text-sm leading-relaxed text-ink/75">{page.summary}</p>
               </div>
               <span className="mt-6 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
-                Open page →
+                Open page
               </span>
             </a>
           ))}

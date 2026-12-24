@@ -70,7 +70,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
                   onClick={() => setSelected(item)}
                   className="mt-6 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
                 >
-                  View details →
+                  View details
                 </button>
               </li>
             );

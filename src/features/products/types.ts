@@ -16,9 +16,6 @@ export interface ProductSpec {
 export interface Product {
   id: string;
   name: string;
-  description?: string;
-  descriptions?: readonly string[];
-  applications?: readonly string[];
   /** A product can appear in more than one category. */
   categories: readonly UseId[];
   photos: readonly ProductPhoto[];

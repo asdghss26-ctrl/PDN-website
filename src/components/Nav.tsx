@@ -30,13 +30,18 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
     >
       <a
         href={routeHref("/planner")}
-        className="absolute left-4 top-3 z-10 -translate-y-20 rounded-[2px] bg-ink px-4 py-2 text-sm font-semibold text-paper focus:translate-y-0"
+        className="absolute left-4 top-2 z-10 inline-flex min-h-[44px] -translate-y-20 items-center rounded-[2px] bg-ink px-4 text-sm font-semibold text-paper focus:translate-y-0"
       >
         Skip to lift options
       </a>
 
       <div className="flex h-16 items-center justify-between gap-6 px-5 md:h-[72px] md:px-12">
-        <a href={routeHref("/")} aria-label={`${COMPANY.name}, home`} onClick={() => setOpen(false)}>
+        <a
+          href={routeHref("/")}
+          aria-label={`${COMPANY.name}, home`}
+          onClick={() => setOpen(false)}
+          className="inline-flex min-h-[44px] items-center"
+        >
           <Logo />
         </a>
 
@@ -49,7 +54,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "text-[0.95rem] underline decoration-2 underline-offset-[6px] transition-[text-decoration-color]",
+                  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[0.95rem] underline decoration-2 underline-offset-[6px] transition-[text-decoration-color]",
                   active ? "decoration-turn" : "decoration-transparent hover:decoration-current",
                 )}
               >
@@ -61,7 +66,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
             href={routeHref("/contact")}
             aria-current={activeRoute === "/contact" ? "page" : undefined}
             className={cn(
-              "rounded-[3px] border-2 px-4 py-1.5 text-sm font-semibold transition-colors",
+              "inline-flex min-h-[44px] items-center rounded-[3px] border-2 px-4 text-sm font-semibold transition-colors",
               activeRoute === "/contact"
                 ? "border-turn bg-turn text-ink"
                 : "border-current hover:border-turn hover:bg-turn hover:text-ink",
@@ -73,7 +78,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
 
         <button
           type="button"
-          className="-mr-2 px-2 py-2 text-sm font-semibold tracking-wide uppercase md:hidden"
+          className="-mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-sm font-semibold tracking-wide uppercase md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -91,7 +96,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
                   href={item.href}
                   aria-current={activeRoute === item.path ? "page" : undefined}
                   className={cn(
-                    "block py-4 font-display text-2xl",
+                    "flex min-h-[44px] items-center py-3 font-display text-2xl",
                     activeRoute === item.path && "text-turn",
                   )}
                   onClick={() => setOpen(false)}

@@ -10,8 +10,8 @@ interface Props {
 }
 
 /**
- * Same-page product details: two-column layout with interactive photo gallery + description
- * on the left, and key attributes, applications, and quote CTA on the right.
+ * Same-page product details: two-column layout with interactive photo gallery
+ * on the left, and the specification table with a quote CTA on the right.
  */
 export function ProductSpecDialog({ product, onClose }: Props) {
   const dialog = useRef<HTMLDivElement>(null);
@@ -42,12 +42,6 @@ export function ProductSpecDialog({ product, onClose }: Props) {
   if (!product) return null;
 
   const specs = visibleSpecs(product);
-  const paragraphs =
-    product.descriptions && product.descriptions.length > 0
-      ? product.descriptions
-      : product.description
-        ? [product.description]
-        : [];
   const activePhoto = product.photos[activePhotoIndex] ?? product.photos[0];
 
   return (
@@ -108,7 +102,7 @@ export function ProductSpecDialog({ product, onClose }: Props) {
                           setActivePhotoIndex((i) => (i - 1 + photoCount) % photoCount)
                         }
                         aria-label="Previous photo"
-                        className="absolute left-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-pale transition-colors hover:bg-night"
+                        className="absolute left-2.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-[3px] bg-night/80 text-pale transition-colors hover:bg-night"
                       >
                         ‹
                       </button>
@@ -116,7 +110,7 @@ export function ProductSpecDialog({ product, onClose }: Props) {
                         type="button"
                         onClick={() => setActivePhotoIndex((i) => (i + 1) % photoCount)}
                         aria-label="Next photo"
-                        className="absolute right-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-pale transition-colors hover:bg-night"
+                        className="absolute right-2.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-[3px] bg-night/80 text-pale transition-colors hover:bg-night"
                       >
                         ›
                       </button>
@@ -158,25 +152,13 @@ export function ProductSpecDialog({ product, onClose }: Props) {
               </div>
             )}
 
-            {paragraphs.length > 0 && (
-              <div className={activePhoto ? "mt-7" : ""}>
-                <h3 className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
-                  Product Description
-                </h3>
-                <div className="mt-3 space-y-3 text-[0.95rem] leading-relaxed text-ink/85">
-                  {paragraphs.map((para, idx) => (
-                    <p key={idx}>{para}</p>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
-          {/* Right column: Key Attributes + Applications + Quote CTA */}
+          {/* Right column: specification table + quote CTA */}
           <div className="rounded-[3px] border border-ink/15 bg-nil/45 p-5 md:p-6">
-            {specs.length > 0 && (
+            {specs.length > 0 ? (
               <div>
-                <h3 className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
+                <h3 className="text-xs font-semibold tracking-[0.12em] text-door uppercase">
                   Key Attributes &amp; Specifications
                 </h3>
                 <dl className="mt-3 border-t border-ink/20">
@@ -190,25 +172,14 @@ export function ProductSpecDialog({ product, onClose }: Props) {
                     </div>
                   ))}
                 </dl>
+                <p className="mt-3 text-xs leading-relaxed text-ink/80">
+                  Please confirm specifications when requesting a quote.
+                </p>
               </div>
-            )}
-
-            {product.applications && product.applications.length > 0 && (
-              <div className="mt-6">
-                <h3 className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
-                  Applications
-                </h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {product.applications.map((app) => (
-                    <li
-                      key={app}
-                      className="rounded-[3px] border border-ink/20 bg-paper px-3 py-1 text-xs font-medium text-ink/85"
-                    >
-                      {app}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            ) : (
+              <p className="text-sm leading-relaxed text-ink/80">
+                Please confirm specifications when requesting a quote.
+              </p>
             )}
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-5">
@@ -216,7 +187,7 @@ export function ProductSpecDialog({ product, onClose }: Props) {
                 Pricing is by quotation on request.
               </p>
               <a href={routeHref("/contact")} className="doors w-full justify-center text-center sm:w-auto" onClick={onClose}>
-                Request for Quotation →
+                Request for Quotation
               </a>
             </div>
           </div>

@@ -39,7 +39,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
             Plan a lift for your building
           </h2>
           <p className="mt-4 max-w-[38ch] text-base leading-relaxed text-ink/80 md:text-lg">
-            Select your building type to see recommended lift configurations, drive systems, and sample installations.
+            Select your building type to see lift configurations, drive systems, and available models.
           </p>
 
           <fieldset className="mt-8">
@@ -71,7 +71,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                         <span
                           className={cn(
                             "text-xs tabular-nums",
-                            active ? "text-paper/75" : "text-ink/55",
+                            active ? "text-paper/75" : "text-ink/70",
                           )}
                         >
                           {count} {count === 1 ? "model" : "models"}
@@ -161,7 +161,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                 <div className="mt-8 border-t border-ink/15 pt-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-4">
                     <h4 className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
-                      Sample models ({sampleModels.length} of {matchingProducts.length})
+                      Models shown ({sampleModels.length} of {matchingProducts.length})
                     </h4>
                     <button
                       type="button"
@@ -169,9 +169,9 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                         onBrowseCategory(current.id);
                         navigate("/products");
                       }}
-                      className="text-xs font-semibold text-door underline decoration-door/40 underline-offset-4 hover:text-ink"
+                      className="inline-flex min-h-[44px] items-center text-xs font-semibold text-door underline decoration-door/40 underline-offset-4 hover:text-ink"
                     >
-                      Browse all {matchingProducts.length} in Products →
+                      Browse all {matchingProducts.length} in Products
                     </button>
                   </div>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -212,7 +212,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                   }}
                   className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
-                  Browse {matchingProducts.length} matching products →
+                  Browse {matchingProducts.length} matching products
                 </button>
                 <a href={routeHref("/contact")} className="doors shrink-0">
                   Request a quote

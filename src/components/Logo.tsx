@@ -56,7 +56,7 @@ export function Mark({ className }: { className?: string }) {
         </text>
       </g>
 
-      {/* Top diamond: D (crimson) — overlaps slightly in front */}
+      {/* Top diamond: D (crimson), overlaps slightly in front */}
       <g>
         <polygon
           points="60,6 91,37 60,68 29,37"
