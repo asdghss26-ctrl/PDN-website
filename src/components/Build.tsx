@@ -259,7 +259,7 @@ export function Build() {
               {HERO.title}
             </h1>
             <p className="mt-6 max-w-[40ch] text-lg">{HERO.still}</p>
-            <a href="#plan" className="doors mt-8">
+            <a href="#/planner" className="doors mt-8">
               Plan your lift
             </a>
           </div>
@@ -350,7 +350,7 @@ export function Build() {
                 {HERO.text}
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 wide:mt-8 short:mt-4 short:gap-x-4">
-                <a href="#plan" className="doors">
+                <a href="#/planner" className="doors">
                   Plan your lift
                 </a>
                 <button

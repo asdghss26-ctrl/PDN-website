@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Build } from "./components/Build";
+import { Catalog } from "./components/Catalog";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
 import { Planner } from "./components/Planner";
 import { Process } from "./components/Process";
 import { START } from "./lib/plan";
+import { routeHref, useRoute, type RoutePath } from "./lib/router";
 
 const BROWSER_BAR: Record<string, string> = {
   day: "#c6d6c9",
@@ -16,7 +18,7 @@ const BROWSER_BAR: Record<string, string> = {
 };
 
 /** Tell the top bar which section it is lying over, so its colours always match. */
-function useTone() {
+function useTone(route: RoutePath) {
   useEffect(() => {
     let queued = 0;
     const read = () => {
@@ -44,23 +46,91 @@ function useTone() {
       window.removeEventListener("resize", queue);
       window.removeEventListener("tonechange", queue);
     };
-  }, []);
+  }, [route]);
+}
+
+const HOME_PAGES: { path: RoutePath; code: string; title: string; summary: string }[] = [
+  {
+    path: "/planner",
+    code: "01",
+    title: "Lift Planner",
+    summary: "Scaled shaft plan, section drawing, pit depth and headroom calculator.",
+  },
+  {
+    path: "/products",
+    code: "02",
+    title: "Products & Services",
+    summary: "Passenger, MRL, villa, glass capsule, hospital, goods lifts and AMC.",
+  },
+  {
+    path: "/process",
+    code: "03",
+    title: "Engineering Process",
+    summary: "Six stages from laser site survey to load testing and 24/7 aftercare.",
+  },
+  {
+    path: "/contact",
+    code: "04",
+    title: "Contact & Quote",
+    summary: "Chennai head office, Avadi branch, rescue line and instant quote request.",
+  },
+];
+
+function HomeDirectory() {
+  return (
+    <section
+      data-tone="paper"
+      aria-label="Explore PDN Elevators"
+      className="bg-paper px-5 py-20 md:px-12 md:py-24"
+    >
+      <div className="mx-auto max-w-[1500px]">
+        <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+          Explore the site
+        </p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {HOME_PAGES.map((page) => (
+            <a
+              key={page.path}
+              href={routeHref(page.path)}
+              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/65 p-6 transition-colors hover:border-ink hover:bg-nil"
+            >
+              <div>
+                <span className="font-mono text-xs tabular-nums text-drive">{page.code}</span>
+                <h2 className="mt-3 font-display text-xl leading-tight">{page.title}</h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink/75">{page.summary}</p>
+              </div>
+              <span className="mt-6 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
+                Open page →
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function App() {
   const [plan, setPlan] = useState(START);
-  useTone();
+  const route = useRoute();
+  useTone(route);
 
   return (
     <>
-      <Nav />
+      <Nav activeRoute={route} />
       <main>
-        <Build />
-        <Planner plan={plan} onChange={setPlan} />
-        <Process />
-        <Contact plan={plan} />
+        {route === "/" && (
+          <>
+            <Build />
+            <HomeDirectory />
+          </>
+        )}
+        {route === "/planner" && <Planner plan={plan} onChange={setPlan} />}
+        {route === "/products" && <Catalog onSelectType={setPlan} />}
+        {route === "/process" && <Process />}
+        {route === "/contact" && <Contact plan={plan} />}
       </main>
-      <Footer />
+      <Footer activeRoute={route} />
     </>
   );
 }

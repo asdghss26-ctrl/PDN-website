@@ -1,34 +1,96 @@
 import { COMPANY } from "../content";
 
-/** PDN Elevators logo badge with lift track bars */
+/** Official PDN Elevators three-diamond mark (P green, D crimson, N navy) with gold-coral border. */
 export function Mark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 36 36" className={className} aria-hidden="true" fill="currentColor">
-      <rect x="2" y="2" width="32" height="32" rx="4" fill="#10231e" />
-      {/* Lift guide rail track */}
-      <rect x="5.5" y="6" width="2" height="24" fill="#f5b417" />
-      <rect x="28.5" y="6" width="2" height="24" fill="#f5b417" />
-      {/* Stylized PDN monogram */}
-      <path
-        d="M10 11h4.8c2.1 0 3.4 1.1 3.4 2.8s-1.3 2.8-3.4 2.8h-2.2V25H10V11zm2.6 1.9v2h2c.8 0 1.3-.4 1.3-1s-.5-1-1.3-1h-2z"
-        fill="#ffffff"
-      />
-      <path
-        d="M19.5 11h2.2l3.8 8.4V11H28v14h-2.1L22.1 16.6V25h-2.6V11z"
-        fill="#f5b417"
-      />
+    <svg viewBox="0 0 120 96" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="pdn-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f5c518" />
+          <stop offset="55%" stopColor="#e58d26" />
+          <stop offset="100%" stopColor="#d94e34" />
+        </linearGradient>
+      </defs>
+
+      {/* Left diamond: P (green) */}
+      <g>
+        <polygon
+          points="32,33 58,59 32,85 6,59"
+          fill="#156b3a"
+          stroke="url(#pdn-rim)"
+          strokeWidth="2.8"
+          strokeLinejoin="miter"
+        />
+        <text
+          x="32"
+          y="69"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          fontSize="30"
+          fontWeight="700"
+        >
+          P
+        </text>
+      </g>
+
+      {/* Right diamond: N (navy) */}
+      <g>
+        <polygon
+          points="88,33 114,59 88,85 62,59"
+          fill="#0d1b44"
+          stroke="url(#pdn-rim)"
+          strokeWidth="2.8"
+          strokeLinejoin="miter"
+        />
+        <text
+          x="88"
+          y="69"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          fontSize="30"
+          fontWeight="700"
+        >
+          N
+        </text>
+      </g>
+
+      {/* Top diamond: D (crimson) — overlaps slightly in front */}
+      <g>
+        <polygon
+          points="60,6 91,37 60,68 29,37"
+          fill="#8c1818"
+          stroke="url(#pdn-rim)"
+          strokeWidth="3"
+          strokeLinejoin="miter"
+        />
+        <text
+          x="60"
+          y="48"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          fontSize="34"
+          fontWeight="700"
+        >
+          D
+        </text>
+      </g>
     </svg>
   );
 }
 
 export function Logo() {
   return (
-    <span className="flex items-center gap-3">
-      <Mark className="h-9 w-9 shrink-0 shadow-sm" />
+    <span className="flex items-center gap-2.5">
+      <Mark className="h-9 w-auto shrink-0" />
       <span className="flex flex-col">
-        <span className="font-display text-xl leading-none tracking-tight">{COMPANY.name}</span>
-        <span className="text-[0.68rem] font-semibold tracking-wider text-current/70 uppercase">
-          Engineering Services
+        <span className="font-display text-[1.1rem] leading-none tracking-[-0.02em]">
+          {COMPANY.name}
+        </span>
+        <span className="mt-0.5 text-[0.6rem] font-semibold tracking-[0.14em] uppercase opacity-70">
+          Elevators &amp; Engineering
         </span>
       </span>
     </span>

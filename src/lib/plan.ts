@@ -6,7 +6,7 @@ export interface Plan {
   floors: number;
 }
 
-export const START: Plan = { type: "people", size: 2, floors: 5 };
+export const START: Plan = { type: "people", size: 2, floors: 6 };
 
 /** Bottom to top without stopping: cruise time plus the time lost speeding up and slowing down. */
 function rideSeconds(travel: number, speed: number) {
@@ -24,12 +24,14 @@ export function resolvePlan(plan: Plan) {
   return { type, size, duty, travel, title, seconds: rideSeconds(travel, duty.speed) };
 }
 
-/** Plain-text version for the enquiry email. */
+/** Plain-text summary for the quote email and clipboard copy. */
 export function planText(plan: Plan) {
-  const { size, duty, title } = resolvePlan(plan);
+  const { size, duty, travel, title } = resolvePlan(plan);
   return [
-    `${title}, ${plan.floors} floors`,
-    `Shaft inside: ${size.shaft[0]} x ${size.shaft[1]} mm`,
-    `Pit: ${duty.pit} mm, headroom: ${duty.headroom} mm`,
+    `${title[0].toUpperCase() + title.slice(1)} (${plan.floors} stops, G+${plan.floors - 1})`,
+    `Rated load: ${size.kg} kg · Speed: ${duty.speed.toFixed(2)} m/s`,
+    `Car inside: ${size.car[0]} × ${size.car[1]} mm · Door: ${size.door} mm`,
+    `Shaft inside: ${size.shaft[0]} × ${size.shaft[1]} mm`,
+    `Pit: ${duty.pit} mm · Headroom: ${duty.headroom} mm · Travel: ${(travel / 1000).toFixed(1)} m`,
   ].join("\n");
 }

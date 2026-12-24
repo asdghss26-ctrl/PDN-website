@@ -261,7 +261,7 @@
     background: color-mix(in srgb, var(--color-night) 34%, transparent);
     padding: 0.8rem 0.9rem;
     color: var(--color-pale);
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s;
   }
   .field:hover {
     border-color: color-mix(in srgb, var(--color-pale) 70%, transparent);
@@ -271,7 +271,7 @@
     outline: 2px solid var(--color-turn);
     outline-offset: 0;
   }
-  .field[aria-invalid="true"] {
+  .field:is([aria-invalid="true"], :user-invalid) {
     border-color: #ff9c86;
   }
 
