@@ -71,7 +71,7 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search lifts, finishes, uses..."
-                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-pale/25 bg-ink/50 px-3.5 text-sm text-pale placeholder:text-pale/65 focus:border-turn focus:outline-none sm:w-72"
+                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-pale/25 bg-ink/50 px-3.5 text-sm text-pale placeholder:text-pale/65 focus:border-turn focus-visible:outline-3 focus-visible:outline-turn sm:w-72"
               />
             </label>
           )}
