@@ -7,7 +7,6 @@ import { COLOUR_KEY, HERO, STEPS, type Callout } from "../content";
 import { goToStep } from "../lib/scroll";
 import still from "../assets/lift-apart.webp";
 import { FinishPicker } from "./FinishPicker";
-import { Indicator } from "./Indicator";
 import { RidePanel } from "./RidePanel";
 
 export const WIDE = "(min-width: 1024px) or ((min-width: 640px) and (min-aspect-ratio: 13/10))";
@@ -53,15 +52,8 @@ export function Build() {
   const blocks = useRef<(HTMLDivElement | null)[]>([]);
   const labels = useRef<(HTMLSpanElement | null)[]>([]);
   const lines = useRef<(SVGGElement | null)[]>([]);
-  const lift = {
-    car: useRef<HTMLDivElement>(null),
-    weight: useRef<HTMLDivElement>(null),
-    carRope: useRef<HTMLDivElement>(null),
-    weightRope: useRef<HTMLDivElement>(null),
-  };
   const colourKey = useRef<HTMLUListElement>(null);
   const veil = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
   const [ride, setRide] = useState<RideStatus>(PARKED);
   const [finish, setFinish] = useState<FinishId>("oak");
   const [supported, setSupported] = useState(true);
@@ -73,7 +65,6 @@ export function Build() {
     let widths: number[] = NOTES.map(() => 120);
     let tops: number[] = [];
     let dark = -1;
-    let shown = 0;
 
     /** Room for the model: beside the text on wide screens, above the current step's text on narrow ones. */
     const safeAt = (s: number): Box => {
@@ -112,18 +103,6 @@ export function Build() {
         const { come, go } = presence(POWER, s);
         colourKey.current.style.opacity = (1 - come * (1 - go)).toFixed(3);
       }
-
-      const step = Math.max(0, Math.min(END, Math.round(s)));
-      if (step !== shown) {
-        shown = step;
-        setActive(step);
-      }
-
-      const k = Math.min(1, s / END);
-      if (lift.car.current) lift.car.current.style.transform = `translateY(${k * 100}%)`;
-      if (lift.carRope.current) lift.carRope.current.style.transform = `scaleY(${k})`;
-      if (lift.weight.current) lift.weight.current.style.transform = `translateY(${(1 - k) * 100}%)`;
-      if (lift.weightRope.current) lift.weightRope.current.style.transform = `scaleY(${1 - k})`;
 
       if (veil.current) veil.current.style.opacity = focus.toFixed(3);
 
@@ -403,8 +382,6 @@ export function Build() {
             </li>
           ))}
         </ul>
-
-        <Indicator active={active} refs={lift} />
       </div>
     </section>
   );
