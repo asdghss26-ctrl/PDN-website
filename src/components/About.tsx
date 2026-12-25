@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { COMPANY } from "../content";
 import { routeHref } from "../lib/router";
 import { cn } from "../utils/cn";
@@ -87,6 +87,8 @@ const INDUSTRIES = [
 const OLD_OVERVIEW =
   "PDN Elevators & Engineering Services is an established elevator solutions provider offering a comprehensive range of passenger, residential, commercial, hospital, industrial, goods, hydraulic, capsule, and automatic elevator systems. Established in 2016, the company focuses on delivering quality elevator products and services tailored to diverse building requirements. Its portfolio includes stainless steel elevators, glass passenger elevators, residential lifts, MRL elevators, hydraulic lifts, goods-cum-passenger elevators, dumbwaiters, and specialized vertical transportation solutions. With a strong emphasis on customer satisfaction, quality products, professional installation, modernization, and maintenance support, PDN Elevators aims to provide dependable vertical mobility solutions for residential, commercial, healthcare, hospitality, and industrial environments.";
 
+const staggerStyle = (index: number) => ({ "--i": index }) as CSSProperties;
+
 export function About({ overview, tone = "paper" }: Props) {
   const [activeTab, setActiveTab] = useState<AboutTabId>("overview");
 
@@ -100,7 +102,7 @@ export function About({ overview, tone = "paper" }: Props) {
       )}
     >
       <div className="mx-auto max-w-[1500px]">
-        {/* Interactive tab bar — switch sections in place with zero scrolling */}
+        {/* Interactive tab bar — switch sections in place with smooth transitions */}
         <div
           className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5"
           role="tablist"
@@ -117,10 +119,10 @@ export function About({ overview, tone = "paper" }: Props) {
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "min-h-[38px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors",
+                    "min-h-[38px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-all duration-200 active:scale-[0.97]",
                     selected
-                      ? "border-ink bg-ink text-paper"
-                      : "border-ink/20 bg-paper/70 text-ink/80 hover:border-ink hover:text-ink",
+                      ? "border-ink bg-ink text-paper shadow-sm"
+                      : "border-ink/20 bg-paper/70 text-ink/80 hover:-translate-y-0.5 hover:border-ink hover:text-ink",
                   )}
                 >
                   {tab.label}
@@ -130,14 +132,14 @@ export function About({ overview, tone = "paper" }: Props) {
           </div>
           <a
             href={routeHref("/contact")}
-            className="text-xs font-semibold text-door underline decoration-door/40 underline-offset-4 hover:text-ink"
+            className="text-xs font-semibold text-door underline decoration-door/40 underline-offset-4 transition-colors hover:text-ink"
           >
             Request a quote →
           </a>
         </div>
 
-        {/* Tab panels */}
-        <div className="pt-8" role="tabpanel">
+        {/* Animated tab panel */}
+        <div key={activeTab} className="about-panel-in pt-8" role="tabpanel">
           {activeTab === "overview" && (
             <div>
               <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
@@ -172,8 +174,12 @@ export function About({ overview, tone = "paper" }: Props) {
               </div>
 
               <dl className="mt-8 grid gap-4 rounded-[3px] border border-ink/20 bg-paper/80 p-5 sm:grid-cols-2 lg:grid-cols-4">
-                {COMPANY_FACTS.map((fact) => (
-                  <div key={fact.label}>
+                {COMPANY_FACTS.map((fact, idx) => (
+                  <div
+                    key={fact.label}
+                    style={staggerStyle(idx)}
+                    className="about-stagger-in rounded-[2px] p-2 transition-colors hover:bg-nil/45"
+                  >
                     <dt className="text-xs font-medium text-ink/65">{fact.label}</dt>
                     <dd className="mt-1 font-display text-base leading-snug text-ink">
                       {fact.value}
@@ -190,13 +196,19 @@ export function About({ overview, tone = "paper" }: Props) {
                 Vision &amp; Mission
               </p>
               <div className="mt-5 grid gap-6 md:grid-cols-2">
-                <div className="rounded-[3px] border border-ink/20 bg-paper/80 p-6 md:p-8">
+                <div
+                  style={staggerStyle(0)}
+                  className="about-stagger-in rounded-[3px] border border-ink/20 border-t-2 border-t-turn bg-paper/80 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink hover:shadow-md md:p-8"
+                >
                   <h3 className="font-display text-2xl leading-tight">Vision</h3>
                   <p className="mt-3 text-base leading-relaxed text-ink/85">
                     To become a trusted name in vertical transportation by delivering innovative, safe, and reliable.
                   </p>
                 </div>
-                <div className="rounded-[3px] border border-ink/20 bg-paper/80 p-6 md:p-8">
+                <div
+                  style={staggerStyle(1)}
+                  className="about-stagger-in rounded-[3px] border border-ink/20 border-t-2 border-t-door bg-paper/80 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink hover:shadow-md md:p-8"
+                >
                   <h3 className="font-display text-2xl leading-tight">Mission</h3>
                   <p className="mt-3 text-base leading-relaxed text-ink/85">
                     To provide dependable elevator products, installation, modernization, and maintenance services.
@@ -217,12 +229,14 @@ export function About({ overview, tone = "paper" }: Props) {
                 </h2>
               </div>
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {WHY_US.map((item) => (
+                {WHY_US.map((item, idx) => (
                   <li
                     key={item.title}
-                    className="rounded-[3px] border border-ink/20 border-t-2 border-t-door bg-paper/80 p-5"
+                    style={staggerStyle(idx)}
+                    className="about-stagger-in rounded-[3px] border border-ink/20 border-t-2 border-t-door bg-paper/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-md"
                   >
-                    <h3 className="font-display text-lg leading-tight">{item.title}</h3>
+                    <span className="font-mono text-xs text-door/80">0{idx + 1}</span>
+                    <h3 className="mt-2 font-display text-lg leading-tight">{item.title}</h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
                       {item.description}
                     </p>
@@ -234,17 +248,17 @@ export function About({ overview, tone = "paper" }: Props) {
 
           {activeTab === "quality" && (
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-              <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+              <div className="group overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
                 <img
                   src="/images/showcase/03w4YLJsA9WMiPf5cUjPw.webp"
                   alt="PDN Elevators Quality Assurance"
                   width={1920}
                   height={1280}
                   decoding="async"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <div>
+              <div style={staggerStyle(1)} className="about-stagger-in">
                 <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
                   Quality Assurance
                 </p>
@@ -269,12 +283,14 @@ export function About({ overview, tone = "paper" }: Props) {
                 </h2>
               </div>
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {INDUSTRIES.map((ind) => (
+                {INDUSTRIES.map((ind, idx) => (
                   <li
                     key={ind.name}
-                    className="rounded-[3px] border border-ink/20 bg-paper/80 p-5"
+                    style={staggerStyle(idx)}
+                    className="about-stagger-in rounded-[3px] border border-ink/20 bg-paper/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-md"
                   >
-                    <h3 className="font-display text-lg leading-tight">{ind.name}</h3>
+                    <span className="font-mono text-xs text-drive">0{idx + 1}</span>
+                    <h3 className="mt-2 font-display text-lg leading-tight">{ind.name}</h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
                       {ind.description}
                     </p>
@@ -286,7 +302,7 @@ export function About({ overview, tone = "paper" }: Props) {
 
           {activeTab === "infra" && (
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-              <div>
+              <div style={staggerStyle(0)} className="about-stagger-in">
                 <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
                   Infrastructure
                 </p>
@@ -307,14 +323,14 @@ export function About({ overview, tone = "paper" }: Props) {
                   </div>
                 </dl>
               </div>
-              <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+              <div className="group overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
                 <img
                   src="/images/showcase/6kdd8nkl_MWr1bjbr_Oqk.webp"
                   alt="PDN Elevators office and infrastructure"
                   width={1200}
                   height={540}
                   decoding="async"
-                  className="aspect-[16/9] w-full object-cover"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
             </div>
@@ -322,17 +338,17 @@ export function About({ overview, tone = "paper" }: Props) {
 
           {activeTab === "rd" && (
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-              <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+              <div className="group overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
                 <img
                   src="/images/showcase/cxFgAAArz10HYOCrDr2Mt.webp"
                   alt="PDN Elevators Research and Development"
                   width={1200}
                   height={540}
                   decoding="async"
-                  className="aspect-[16/9] w-full object-cover"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <div>
+              <div style={staggerStyle(1)} className="about-stagger-in">
                 <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
                   R&amp;D
                 </p>
