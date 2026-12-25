@@ -9,6 +9,8 @@ interface Props {
   category?: UseId;
   /** Optional controlled initial/external filter from Lift Options. */
   initialFilter?: UseId | "all";
+  /** Removes extra top margin/border when rendered directly at the top of Products. */
+  compactTop?: boolean;
 }
 
 const CATEGORY_NAMES: Record<UseId, string> = Object.fromEntries(
@@ -16,7 +18,7 @@ const CATEGORY_NAMES: Record<UseId, string> = Object.fromEntries(
 ) as Record<UseId, string>;
 
 /** Reusable product card grid: 3 columns on desktop, 2 on tablet, 1 on mobile. */
-export function ProductGrid({ category, initialFilter = "all" }: Props) {
+export function ProductGrid({ category, initialFilter = "all", compactTop = false }: Props) {
   const [selected, setSelected] = useState<Product | null>(null);
   const [activeFilter, setActiveFilter] = useState<UseId | "all">(initialFilter);
   const [query, setQuery] = useState("");
@@ -52,16 +54,18 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
   );
 
   return (
-    <div className="mt-16 border-t border-pale/15 pt-12">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
-            Full catalog
-          </p>
-          <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
-            Products &amp; specifications
-          </h3>
-        </div>
+    <div className={compactTop ? "mt-6" : "mt-16 border-t border-pale/15 pt-12"}>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        {!compactTop && (
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
+              Full catalog
+            </p>
+            <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
+              Products &amp; specifications
+            </h3>
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-3">
           {!category && (
             <label className="relative block">
@@ -71,7 +75,7 @@ export function ProductGrid({ category, initialFilter = "all" }: Props) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search lifts, finishes, uses..."
-                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-pale/25 bg-ink/50 px-3.5 text-sm text-pale placeholder:text-pale/65 focus:border-turn focus-visible:outline-3 focus-visible:outline-turn sm:w-72"
+                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-pale/25 bg-ink/50 px-3.5 text-sm text-pale placeholder:text-pale/65 focus:border-turn focus-visible:outline-3 focus-visible:outline-turn sm:w-80"
               />
             </label>
           )}
