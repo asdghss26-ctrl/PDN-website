@@ -1,89 +1,46 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { COMPANY, PROCESS } from "../content";
 import { withoutMaintenanceCaveat } from "../utils/copy";
-import { DotMatrix } from "./DotMatrix";
-import { SCENES } from "./scenes";
 
-/** Six landings in a row. The doors open as you arrive. */
+/** Clean, professional six-step engineering and delivery overview. */
 export function Process() {
-  const list = useRef<HTMLOListElement>(null);
-  const [open, setOpen] = useState<boolean[]>(() => PROCESS.map(() => false));
-
-  useEffect(() => {
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const i = Number((entry.target as HTMLElement).dataset.index);
-          setOpen((now) => now.map((v, n) => v || n === i));
-          watcher.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.4 },
-    );
-    list.current?.querySelectorAll("li").forEach((li) => watcher.observe(li));
-    return () => watcher.disconnect();
-  }, []);
-
   return (
-    <section id="process" data-tone="nil" className="bg-nil px-5 pb-20 pt-16 md:px-12 md:pb-28 md:pt-20">
+    <section
+      id="process"
+      data-tone="nil"
+      className="border-t border-ink/15 bg-nil px-5 pb-16 pt-14 md:px-12 md:pb-24 md:pt-16"
+    >
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-door uppercase">
               Engineering process
             </p>
-            <h2 className="mt-3 max-w-[15ch] font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.015em]">
-              New lifts, maintenance and modernisation
+            <h2 className="mt-2.5 max-w-[18ch] font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.04] tracking-[-0.015em]">
+              From enquiry to installation and support
             </h2>
           </div>
-          <p className="max-w-[44ch] pb-1 text-[0.98rem] text-ink/80">
+          <p className="max-w-[46ch] pb-1 text-sm leading-relaxed text-ink/80 md:text-[0.98rem]">
             {COMPANY.fullName} is based in {COMPANY.location}. We manufacture passenger and goods lifts and work with homeowners and operators of hotels, hospitals, offices, shops, factories and warehouses.
           </p>
         </div>
 
-        <ol
-          ref={list}
-          className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-14 md:grid-cols-3 md:gap-x-4 xl:grid-cols-6"
-        >
-          {PROCESS.map((step, i) => {
-            const Scene = SCENES[i];
-            return (
-              <li key={step.title} data-index={i} className="flex flex-col">
-                <div className="flex justify-center rounded-t-[3px] bg-ink pb-2.5 pt-3">
-                  <DotMatrix glyphs={[String(i + 1)]} className="h-9" />
-                </div>
-                <div
-                  className="landing relative min-h-[20rem] grow overflow-hidden border-x-[7px] border-ink md:min-h-[24rem]"
-                  data-open={open[i]}
-                  style={{ "--wait": `${(i % 6) * 90}ms` } as CSSProperties}
-                >
-                  <div className="flex h-full min-h-[inherit] flex-col bg-[linear-gradient(to_bottom,#fffaf0,#ffe9c2)] px-4 pt-5 md:px-4 md:pt-6">
-                    <h3 className="font-display text-base leading-tight md:text-[1.05rem]">
-                      {step.title}
-                    </h3>
-                    <p className="mb-5 mt-2.5 text-[0.88rem] leading-snug text-ink/80">
-                      {withoutMaintenanceCaveat(step.text)}
-                    </p>
-                    {Scene && <Scene />}
-                  </div>
-                  <div aria-hidden="true">
-                    <div className="panel panel-left absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-ink bg-door">
-                      <span className="absolute inset-y-0 left-0 grid w-[200%] place-items-center font-display text-[8.5rem] leading-none text-nil md:text-[11rem]">
-                        {i + 1}
-                      </span>
-                    </div>
-                    <div className="panel panel-right absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-door">
-                      <span className="absolute inset-y-0 right-0 grid w-[200%] place-items-center font-display text-[8.5rem] leading-none text-nil md:text-[11rem]">
-                        {i + 1}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="h-2 bg-ink" />
-              </li>
-            );
-          })}
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {PROCESS.map((step, i) => (
+            <li
+              key={step.title}
+              className="flex flex-col rounded-[3px] border border-ink/20 border-t-2 border-t-door bg-paper p-6 transition-colors hover:border-ink"
+            >
+              <span className="font-mono text-xs font-semibold tracking-wider text-door">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 font-display text-xl leading-tight text-ink">
+                {step.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+                {withoutMaintenanceCaveat(step.text)}
+              </p>
+            </li>
+          ))}
         </ol>
       </div>
     </section>
