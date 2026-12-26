@@ -14,7 +14,6 @@ Follows global image optimization rules:
 import hashlib
 import json
 from pathlib import Path
-from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "pdnelevators-assets" / "images"
@@ -46,9 +45,9 @@ def file_hash(path: Path) -> str:
     return h.hexdigest()
 
 
-def encode_webp(img: Image.Image, dest: Path, max_width: int, target_bytes: int) -> tuple[int, int, int]:
+def encode_webp(img, ImageOpsModule, ImageModule, dest: Path, max_width: int, target_bytes: int) -> tuple[int, int, int]:
     """Resize if wider than max_width and save as WebP aiming for target_bytes."""
-    img = ImageOps.exif_transpose(img)
+    img = ImageOpsModule.exif_transpose(img)
     if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
         img = img.convert("RGBA")
     else:
@@ -57,7 +56,7 @@ def encode_webp(img: Image.Image, dest: Path, max_width: int, target_bytes: int)
     w, h = img.size
     if w > max_width:
         new_h = max(1, round(h * (max_width / w)))
-        img = img.resize((max_width, new_h), Image.Resampling.LANCZOS)
+        img = img.resize((max_width, new_h), ImageModule.Resampling.LANCZOS)
         w, h = img.size
 
     # Start at quality 84 (within 82-85 rule), step down gently only if above target
@@ -71,7 +70,13 @@ def encode_webp(img: Image.Image, dest: Path, max_width: int, target_bytes: int)
 
 def main() -> None:
     if not SRC_DIR.exists():
-        print(f"Source directory not found: {SRC_DIR}")
+        print("No source images directory found; using pre-optimized assets in public/images/.")
+        return
+
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        print("Pillow not installed in this environment; using pre-optimized assets in public/images/.")
         return
 
     OUT_PRODUCTS.mkdir(parents=True, exist_ok=True)
@@ -137,7 +142,7 @@ def main() -> None:
             else:
                 max_w, target_b = SECTION_MAX_WIDTH, SECTION_TARGET_BYTES
 
-            out_w, out_h, out_size = encode_webp(im, dest_path, max_w, target_b)
+            out_w, out_h, out_size = encode_webp(im, ImageOps, Image, dest_path, max_w, target_b)
 
         manifest[name] = {
             "sha256": src_sha,

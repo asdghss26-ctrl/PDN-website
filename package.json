@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "optimize-images": "python3 scripts/optimize-images.py",
+    "optimize-images": "command -v python3 >/dev/null 2>&1 && python3 scripts/optimize-images.py || echo 'Skipping image optimization; using pre-optimized assets.'",
     "predev": "npm run optimize-images",
     "dev": "vite",
     "prebuild": "npm run optimize-images",
