@@ -286,25 +286,29 @@ export const SERVICES = [
 
 export const FAQS = [
   {
+    question: "How much does a lift cost and how is pricing calculated?",
+    answer:
+      "Pricing is by quotation on request. Cost depends on the number of floors, passenger or load capacity, drive type (hydraulic or AC traction/MRL), door style and cabin finish.",
+  },
+  {
+    question: "What safety approvals and inspections are required?",
+    answer:
+      "New installations are tested for load, braking, door interlocks and emergency safety circuits, and prepared to meet applicable state lift inspectorate and electrical safety approvals prior to handover.",
+  },
+  {
+    question: "What are the typical manufacturing and installation timelines?",
+    answer:
+      "Standard production lead time is 4–7 days for stocked or standard configurations. Complete site installation and commissioning timelines are confirmed in your quotation based on shaft readiness and floor count.",
+  },
+  {
+    question: "What does AMC (maintenance) coverage include and where is it available?",
+    answer:
+      `Annual Maintenance Contracts (AMC) cover scheduled preventive inspections, lubrication, safety checks and breakdown support across ${COMPANY.maintenanceStates}.`,
+  },
+  {
     question: "What types of lifts does PDN supply?",
     answer:
-      "Passenger, home, hospital, goods, industrial and panoramic lifts, plus platforms, dumbwaiters and lift doors.",
-  },
-  {
-    question: "Which options are available for homes?",
-    answer: "Single-phase, automatic, hydraulic and glass lifts, including outdoor and villa models.",
-  },
-  {
-    question: "Can one lift carry people and goods?",
-    answer: "Yes, PDN offers a combined goods and passenger lift. The dumbwaiter is for food and small goods.",
-  },
-  {
-    question: "Which lift technologies are offered?",
-    answer: "Hydraulic, AC traction and gearless traction systems, MRL configurations and automatic operation.",
-  },
-  {
-    question: "Where is PDN based?",
-    answer: "Chennai, Tamil Nadu, India.",
+      "Passenger, home (including single-phase), hospital, goods, industrial and panoramic glass capsule lifts, plus platforms, dumbwaiters and automatic lift doors.",
   },
 ];
 

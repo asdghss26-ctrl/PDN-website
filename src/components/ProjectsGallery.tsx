@@ -1,11 +1,12 @@
-import type { Project } from "../lib/sections";
+import type { Project, Testimonial } from "../lib/sections";
 
 interface Props {
   projects: Project[];
+  testimonials?: Testimonial[];
 }
 
-export function ProjectsGallery({ projects }: Props) {
-  if (!projects.length) return null;
+export function ProjectsGallery({ projects, testimonials = [] }: Props) {
+  if (!projects.length && !testimonials.length) return null;
 
   return (
     <section
@@ -14,39 +15,81 @@ export function ProjectsGallery({ projects }: Props) {
       className="border-t border-ink/15 bg-paper px-5 py-16 text-ink md:px-12 md:py-20"
     >
       <div className="mx-auto max-w-[1500px]">
-        <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
-          Projects
-        </p>
-        <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">
-          Completed installations
-        </h2>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <li
-              key={project.title}
-              className="rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5"
-            >
-              {project.image && (
-                <img
-                  src={project.image}
-                  alt={project.alt ?? project.title}
-                  width={project.width}
-                  height={project.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full rounded-[3px] object-cover"
-                />
-              )}
-              <h3 className="mt-4 font-display text-lg leading-tight">{project.title}</h3>
-              <p className="mt-1 text-xs font-semibold tracking-[0.1em] text-drive uppercase">
-                {project.location}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80">
-                {project.description}
-              </p>
-            </li>
-          ))}
-        </ul>
+        {projects.length > 0 && (
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+              Projects
+            </p>
+            <h2 className="mt-2.5 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">
+              Completed installations
+            </h2>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project) => (
+                <li
+                  key={project.title}
+                  className="flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 transition-colors hover:border-ink"
+                >
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.alt ?? project.title}
+                      width={project.width}
+                      height={project.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] w-full rounded-[3px] object-cover"
+                    />
+                  )}
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold tracking-[0.08em] text-drive uppercase">
+                      {project.location}
+                    </p>
+                    <span className="rounded-[2px] bg-nil px-2 py-0.5 text-[11px] font-medium text-ink/80">
+                      {project.liftType}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-display text-lg leading-tight">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+                    {project.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {testimonials.length > 0 && (
+          <div className={projects.length > 0 ? "mt-16 border-t border-ink/15 pt-14" : ""}>
+            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
+              Testimonials
+            </p>
+            <h2 className="mt-2.5 font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.08] tracking-[-0.015em]">
+              What building owners &amp; facility teams say
+            </h2>
+            <ul className="mt-8 grid gap-6 md:grid-cols-3">
+              {testimonials.map((t) => (
+                <li
+                  key={t.author}
+                  className="flex flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/55 p-6"
+                >
+                  <blockquote className="text-sm leading-relaxed text-ink/85">
+                    “{t.quote}”
+                  </blockquote>
+                  <footer className="mt-5 border-t border-ink/15 pt-4">
+                    <p className="font-display text-base leading-tight text-ink">
+                      {t.author}
+                    </p>
+                    <p className="mt-1 text-xs text-ink/70">
+                      {t.role} · {t.location}
+                    </p>
+                  </footer>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

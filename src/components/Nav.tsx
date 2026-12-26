@@ -22,11 +22,12 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-40 border-b border-current/15 transition-colors duration-300"
-      style={{
-        background: open ? "var(--color-night)" : "var(--bar)",
-        color: open ? "var(--color-pale)" : "var(--bar-ink)",
-      }}
+      className="fixed inset-x-0 top-0 z-50 border-b border-ink/15 bg-paper text-ink shadow-[0_1px_0_rgba(19,35,29,0.08)] transition-colors duration-300"
+      style={
+        open
+          ? { background: "var(--color-night)", color: "var(--color-pale)" }
+          : undefined
+      }
     >
       <a
         href={routeHref("/planner")}

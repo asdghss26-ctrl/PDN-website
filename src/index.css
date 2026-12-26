@@ -355,3 +355,25 @@
     animation-delay: calc(var(--i, 0) * 55ms);
   }
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #13231d !important;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  section {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+}

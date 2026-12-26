@@ -27,7 +27,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
     <section
       id="range"
       data-tone="paper"
-      className="min-h-[calc(100svh-10rem)] bg-paper px-5 pb-16 pt-24 text-ink md:px-12 md:pb-24 md:pt-28"
+      className="relative z-0 min-h-[calc(100svh-10rem)] bg-paper px-5 pb-16 pt-24 text-ink md:px-12 md:pb-24 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-6">

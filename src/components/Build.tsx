@@ -57,8 +57,14 @@ export function Build() {
   const [ride, setRide] = useState<RideStatus>(PARKED);
   const [finish, setFinish] = useState<FinishId>("oak");
   const [supported, setSupported] = useState(true);
+  const [staticView, setStaticView] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false,
+  );
 
   useEffect(() => {
+    if (staticView) return;
     const root = section.current!;
     const box = pin.current!;
     const view = { w: 1, h: 1, wide: true };
@@ -216,37 +222,56 @@ export function Build() {
       stage.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [staticView]);
 
   const title =
     "font-display text-[clamp(1.6rem,7.4vw,3rem)] leading-[1.02] tracking-[-0.015em] wide:text-[clamp(1.6rem,min(3.5vw,7.4vh),3.5rem)]";
   const text =
     "mt-4 max-w-[42ch] text-base wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] short:mt-3 short:text-[0.95rem] short:leading-snug";
 
-  if (!supported) {
+  if (!supported || staticView) {
     return (
-      <section id="build" data-tone="nil" className="bg-nil px-5 pb-20 pt-28 md:px-12">
+      <section id="build" data-tone="paper" className="bg-paper px-5 pb-20 pt-28 text-ink md:px-12">
         <div className="mx-auto grid max-w-[1500px] items-center gap-10 lg:grid-cols-2">
           <div>
             <h1 className="font-display text-[clamp(2.2rem,5vw,5rem)] leading-[0.98] tracking-[-0.02em]">
               {HERO.title}
             </h1>
-            <p className="mt-6 max-w-[40ch] text-lg">{HERO.still}</p>
-            <a href="#/planner" className="doors mt-8">
-              Explore lift options
-            </a>
+            <p className="mt-6 max-w-[40ch] text-lg text-ink/85">{HERO.still}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#/planner" className="doors">
+                Explore lift options
+              </a>
+              {supported && (
+                <button
+                  type="button"
+                  onClick={() => setStaticView(false)}
+                  className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink/25 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                >
+                  Interactive 3D view
+                </button>
+              )}
+            </div>
           </div>
           <img
             src={still}
             alt="The parts of a lift, pulled apart: machine, car frame, cabin, doors, counterweight and rails."
-            className="w-full"
+            className="w-full rounded-[3px] border border-ink/15 bg-nil/40"
           />
         </div>
-        <ol className="mx-auto mt-16 grid max-w-[1500px] gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {STEPS.slice(0, 6).map((step) => (
-            <li key={step.name}>
-              <h2 className="font-display text-2xl leading-tight">{step.title}</h2>
-              <p className="mt-3 max-w-[42ch]">{step.text}</p>
+        <ol className="mx-auto mt-16 grid max-w-[1500px] gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {STEPS.slice(0, 6).map((step, idx) => (
+            <li
+              key={step.name}
+              className="rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-6"
+            >
+              <span className="font-mono text-xs font-semibold text-drive">
+                0{idx + 1}
+              </span>
+              <h2 className="mt-2 font-display text-2xl leading-tight">{step.title}</h2>
+              <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-ink/80">
+                {step.text}
+              </p>
             </li>
           ))}
         </ol>
@@ -322,7 +347,7 @@ export function Build() {
               <p className="mt-4 max-w-[36ch] text-base wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] short:mt-3 short:text-[0.95rem] short:leading-snug">
                 {HERO.text}
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 wide:mt-8 short:mt-4 short:gap-x-4">
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 wide:mt-8 short:mt-4 short:gap-x-4">
                 <a href="#/planner" className="doors">
                   Explore lift options
                 </a>
@@ -337,6 +362,13 @@ export function Build() {
                     </svg>
                   </span>
                   Start the build
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStaticView(true)}
+                  className="text-xs font-semibold text-ink/75 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+                >
+                  Static view
                 </button>
               </div>
             </div>

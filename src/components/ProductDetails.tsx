@@ -24,7 +24,7 @@ export function ProductDetails({ item, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-night/80 p-4 sm:p-6"
+      className="fixed inset-0 z-[60] grid place-items-center bg-night/80 p-4 sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

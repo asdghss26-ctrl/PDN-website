@@ -11,7 +11,7 @@ import { Planner } from "./components/Planner";
 import { Process } from "./components/Process";
 import { ProjectsGallery } from "./components/ProjectsGallery";
 import { Services } from "./components/Services";
-import { CERTIFICATIONS, PROJECTS } from "./lib/sections";
+import { CERTIFICATIONS, PROJECTS, TESTIMONIALS } from "./lib/sections";
 import { routeHref, useRoute, type RoutePath } from "./lib/router";
 
 const BROWSER_BAR: Record<string, string> = {
@@ -139,11 +139,16 @@ export default function App() {
           <>
             <Services items={SERVICES} />
             <Process />
-            <ProjectsGallery projects={PROJECTS} />
+            <ProjectsGallery projects={PROJECTS} testimonials={TESTIMONIALS} />
             <Certifications certifications={CERTIFICATIONS} />
           </>
         )}
-        {route === "/about" && <About overview={HERO.still} />}
+        {route === "/about" && (
+          <>
+            <About overview={HERO.still} />
+            <ProjectsGallery projects={PROJECTS} testimonials={TESTIMONIALS} />
+          </>
+        )}
         {route === "/contact" && <Contact />}
       </main>
       <Footer activeRoute={route} />
