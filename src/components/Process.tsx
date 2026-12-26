@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { COMPANY, PROCESS } from "../content";
+import { routeHref } from "../lib/router";
 import { withoutMaintenanceCaveat } from "../utils/copy";
 import { DotMatrix } from "./DotMatrix";
 import { SCENES } from "./scenes";
+import { SectionHeading } from "./SectionHeading";
 
 /** Six landings in a row. The doors open as you arrive. */
 export function Process() {
@@ -26,61 +28,62 @@ export function Process() {
   }, []);
 
   return (
-    <section id="process" data-tone="nil" className="bg-nil px-5 pb-20 pt-16 md:px-12 md:pb-28 md:pt-20">
-      <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-door uppercase">
-              Engineering process
-            </p>
-            <h2 className="mt-3 max-w-[15ch] font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.015em]">
-              New lifts, maintenance and modernisation
-            </h2>
-          </div>
-          <p className="max-w-[44ch] pb-1 text-[0.98rem] text-ink/80">
-            {COMPANY.fullName} is based in {COMPANY.location}. We manufacture passenger and goods lifts and work with homeowners and operators of hotels, hospitals, offices, shops, factories and warehouses.
-          </p>
-        </div>
+    <section id="process" className="bg-surface py-12 md:py-16">
+      <div className="container-page">
+        <SectionHeading
+          label="Engineering process"
+          title="New lifts, maintenance and modernisation"
+          line={`${COMPANY.fullName} is based in ${COMPANY.location}.`}
+          action={
+            <a href={routeHref("/contact")} className="doors">
+              Request a quote
+            </a>
+          }
+        />
 
         <ol
           ref={list}
-          className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-14 md:grid-cols-3 md:gap-x-4 xl:grid-cols-6"
+          className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {PROCESS.map((step, i) => {
             const Scene = SCENES[i];
             return (
-              <li key={step.title} data-index={i} className="flex flex-col">
-                <div className="flex justify-center rounded-t-[3px] bg-ink pb-2.5 pt-3">
+              <li
+                key={step.title}
+                data-index={i}
+                className="flex flex-col overflow-hidden rounded-[3px] border border-ink/15 bg-card"
+              >
+                <div className="flex justify-center bg-primary pb-2 pt-3">
                   <DotMatrix glyphs={[String(i + 1)]} className="h-9" />
                 </div>
                 <div
-                  className="landing relative min-h-[20rem] grow overflow-hidden border-x-[7px] border-ink md:min-h-[24rem]"
+                  className="landing relative min-h-[15rem] grow overflow-hidden border-x-[4px] border-ink/15 bg-page px-4 pt-4"
                   data-open={open[i]}
-                  style={{ "--wait": `${(i % 6) * 90}ms` } as CSSProperties}
+                  style={{ "--wait": `${(i % 3) * 90}ms` } as CSSProperties}
                 >
-                  <div className="flex h-full min-h-[inherit] flex-col bg-[linear-gradient(to_bottom,#fffaf0,#ffe9c2)] px-4 pt-5 md:px-4 md:pt-6">
-                    <h3 className="font-display text-base leading-tight md:text-[1.05rem]">
+                  <div className="flex h-full min-h-[inherit] flex-col">
+                    <h3 className="font-display text-base leading-tight md:text-lg">
                       {step.title}
                     </h3>
-                    <p className="mb-5 mt-2.5 text-[0.88rem] leading-snug text-ink/80">
+                    <p className="mb-4 mt-2 text-sm leading-relaxed text-ink/80">
                       {withoutMaintenanceCaveat(step.text)}
                     </p>
                     {Scene && <Scene />}
                   </div>
                   <div aria-hidden="true">
-                    <div className="panel panel-left absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-ink bg-door">
-                      <span className="absolute inset-y-0 left-0 grid w-[200%] place-items-center font-display text-[8.5rem] leading-none text-nil md:text-[11rem]">
+                    <div className="panel panel-left absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-ink/15 bg-surface">
+                      <span className="absolute inset-y-0 left-0 grid w-[200%] place-items-center font-display text-[7rem] leading-none text-ink/70">
                         {i + 1}
                       </span>
                     </div>
-                    <div className="panel panel-right absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-door">
-                      <span className="absolute inset-y-0 right-0 grid w-[200%] place-items-center font-display text-[8.5rem] leading-none text-nil md:text-[11rem]">
+                    <div className="panel panel-right absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-surface">
+                      <span className="absolute inset-y-0 right-0 grid w-[200%] place-items-center font-display text-[7rem] leading-none text-ink/70">
                         {i + 1}
                       </span>
                     </div>
                   </div>
                 </div>
-                <div className="h-2 bg-ink" />
+                <div className="h-2 bg-primary" />
               </li>
             );
           })}

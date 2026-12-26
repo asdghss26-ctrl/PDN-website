@@ -88,7 +88,7 @@ export function ContactForm({ config }: { config: ContactFormConfig | null }) {
           aria-describedby={errors.name ? "enquiry-name-error" : undefined}
         />
         {errors.name && (
-          <p id="enquiry-name-error" className="mt-1.5 text-sm text-lamp">
+          <p id="enquiry-name-error" className="mt-1.5 text-sm text-[#8c1818]">
             {errors.name}
           </p>
         )}
@@ -108,7 +108,7 @@ export function ContactForm({ config }: { config: ContactFormConfig | null }) {
           aria-describedby={errors.contact ? "enquiry-contact-error" : undefined}
         />
         {errors.contact && (
-          <p id="enquiry-contact-error" className="mt-1.5 text-sm text-lamp">
+          <p id="enquiry-contact-error" className="mt-1.5 text-sm text-[#8c1818]">
             {errors.contact}
           </p>
         )}
@@ -129,19 +129,19 @@ export function ContactForm({ config }: { config: ContactFormConfig | null }) {
           aria-describedby={errors.message ? "enquiry-message-error" : undefined}
         />
         {errors.message && (
-          <p id="enquiry-message-error" className="mt-1.5 text-sm text-lamp">
+          <p id="enquiry-message-error" className="mt-1.5 text-sm text-[#8c1818]">
             {errors.message}
           </p>
         )}
       </div>
 
       {status === "error" && (
-        <p role="alert" className="border border-lamp/60 p-3 text-sm text-lamp">
+        <p role="alert" className="border border-[#8c1818]/40 p-3 text-sm text-[#8c1818]">
           The enquiry could not be sent. Check your connection and try again.
         </p>
       )}
       {status === "sent" && (
-        <p role="status" className="border border-pale/40 p-3 text-sm text-pale">
+        <p role="status" className="border border-primary/40 bg-surface p-3 text-sm text-ink">
           Your enquiry was sent.
         </p>
       )}

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { HERO, SERVICES, type UseId } from "./content";
+import { useState } from "react";
+import { COMPANY, HERO, SERVICES, type UseId } from "./content";
 import { About } from "./components/About";
 import { Build } from "./components/Build";
 import { Catalog } from "./components/Catalog";
@@ -13,46 +13,7 @@ import { ProjectsGallery } from "./components/ProjectsGallery";
 import { Services } from "./components/Services";
 import { CERTIFICATIONS, PROJECTS } from "./lib/sections";
 import { routeHref, useRoute, type RoutePath } from "./lib/router";
-
-const BROWSER_BAR: Record<string, string> = {
-  day: "#c6d6c9",
-  nil: "#c6d6c9",
-  night: "#0c1916",
-  paper: "#eef3ec",
-  door: "#1d4d3f",
-};
-
-/** Tell the top bar which section it is lying over, so its colours always match. */
-function useTone(route: RoutePath) {
-  useEffect(() => {
-    let queued = 0;
-    const read = () => {
-      queued = 0;
-      for (const el of document.querySelectorAll<HTMLElement>("main [data-tone], footer")) {
-        const r = el.getBoundingClientRect();
-        if (r.top <= 36 && r.bottom > 36) {
-          const tone = el.dataset.tone ?? "day";
-          document.documentElement.setAttribute("data-tone", tone);
-          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BROWSER_BAR[tone]);
-          return;
-        }
-      }
-    };
-    const queue = () => {
-      if (!queued) queued = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
-    window.addEventListener("tonechange", queue);
-    return () => {
-      cancelAnimationFrame(queued);
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
-      window.removeEventListener("tonechange", queue);
-    };
-  }, [route]);
-}
+import { SectionHeading } from "./components/SectionHeading";
 
 const HOME_PAGES: { path: RoutePath; code: string; title: string; summary: string }[] = [
   {
@@ -86,26 +47,33 @@ function HomeDirectory() {
     <section
       data-tone="paper"
       aria-label="Explore PDN Elevators"
-      className="bg-paper px-5 py-20 md:px-12 md:py-24"
+      className="bg-surface py-12 md:py-16"
     >
-      <div className="mx-auto max-w-[1500px]">
-        <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
-          Explore the site
-        </p>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-page">
+        <SectionHeading
+          label="Explore the site"
+          title={COMPANY.name}
+          line={COMPANY.location}
+          action={
+            <a href={routeHref("/contact")} className="doors">
+              Request a quote
+            </a>
+          }
+        />
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {HOME_PAGES.map((page) => (
             <a
               key={page.path}
               href={routeHref(page.path)}
-              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/65 p-6 transition-colors hover:border-ink hover:bg-nil"
+              className="card group flex min-h-[176px] flex-col justify-between transition-colors hover:border-primary focus-visible:border-primary"
             >
               <div>
-                <span className="font-mono text-xs tabular-nums text-door">{page.code}</span>
-                <h2 className="mt-3 font-display text-xl leading-tight">{page.title}</h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink/75">{page.summary}</p>
+                <span className="text-xs font-semibold tabular-nums text-primary">{page.code}</span>
+                <h3 className="mt-2 font-display text-lg leading-tight">{page.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/80">{page.summary}</p>
               </div>
-              <span className="mt-6 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
-                Open page →
+              <span className="mt-6 text-sm font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors group-hover:decoration-primary">
+                Open page
               </span>
             </a>
           ))}
@@ -118,7 +86,6 @@ function HomeDirectory() {
 export default function App() {
   const [use, setUse] = useState<UseId>("homes");
   const route = useRoute();
-  useTone(route);
 
   return (
     <>
