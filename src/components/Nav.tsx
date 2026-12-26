@@ -55,7 +55,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[0.95rem] underline decoration-2 underline-offset-[6px] transition-[text-decoration-color]",
-                  active ? "decoration-turn" : "decoration-transparent hover:decoration-current",
+                  active ? "decoration-drive text-drive" : "decoration-transparent hover:decoration-current",
                 )}
               >
                 {item.label}
@@ -65,12 +65,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
           <a
             href={routeHref("/contact")}
             aria-current={activeRoute === "/contact" ? "page" : undefined}
-            className={cn(
-              "inline-flex min-h-[44px] items-center rounded-[3px] border-2 px-4 text-sm font-semibold transition-colors",
-              activeRoute === "/contact"
-                ? "border-turn bg-turn text-ink"
-                : "border-current hover:border-turn hover:bg-turn hover:text-ink",
-            )}
+            className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-drive bg-drive px-4 text-sm font-semibold text-white transition-colors hover:border-ink hover:bg-ink"
           >
             Request a quote
           </a>

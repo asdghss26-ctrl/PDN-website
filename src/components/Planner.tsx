@@ -36,13 +36,13 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
       <div className="mx-auto grid max-w-[1500px] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,7.4fr)] lg:items-start">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
-            Lift options configurator
+            Lift options
           </p>
-          <h2 className="mt-2 max-w-[16ch] font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.03] tracking-[-0.015em]">
+          <h2 className="mt-2 max-w-[16ch] font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
             Plan a lift for your building
           </h2>
           <p className="mt-2.5 max-w-[38ch] text-sm leading-relaxed text-ink/80 md:text-base">
-            Select your building type to view suitable lift types, systems, and sample models in one view.
+            Select your building type to view suitable lift types, systems and sample models.
           </p>
 
           <fieldset className="mt-5">
@@ -51,7 +51,6 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
             </legend>
             <div className="mt-2.5 divide-y divide-ink/15 border-y border-ink/15">
               {LIFT_USES.map((item) => {
-                const count = PRODUCTS.filter((p) => p.categories.includes(item.id)).length;
                 const active = use === item.id;
                 return (
                   <label key={item.id} className="relative block cursor-pointer">
@@ -65,28 +64,18 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                     <span
                       className={cn(
                         "flex min-h-[46px] items-center justify-between gap-4 px-3 py-2 text-sm font-medium leading-snug transition-colors",
-                        "hover:bg-nil/90 peer-checked:bg-ink peer-checked:text-paper",
+                        "hover:bg-nil peer-checked:bg-drive peer-checked:text-white",
                         "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-[-3px] peer-focus-visible:outline-drive",
                       )}
                     >
                       <span>{item.name}</span>
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className={cn(
-                            "text-xs tabular-nums",
-                            active ? "text-paper/75" : "text-ink/55",
-                          )}
-                        >
-                          {count} {count === 1 ? "model" : "models"}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "size-2.5 shrink-0 border-2 border-current transition-colors",
-                            active && "border-turn bg-turn",
-                          )}
-                        />
-                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "size-2.5 shrink-0 border-2 border-current transition-colors",
+                          active && "border-turn bg-turn",
+                        )}
+                      />
                     </span>
                   </label>
                 );
@@ -96,11 +85,11 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
         </div>
 
         <div aria-live="polite">
-          <div className="overflow-hidden rounded-[3px] border-2 border-ink bg-nil/65 shadow-sm">
+          <div className="overflow-hidden rounded-[3px] border border-ink/20 bg-white shadow-sm">
             {/* Compact header with side thumbnail + title + summary */}
             <div className="grid gap-5 border-b border-ink/15 p-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center md:p-6">
               {heroPhoto && (
-                <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+                <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-nil/40">
                   <img
                     src={heroPhoto.src}
                     alt={current.name}
@@ -112,26 +101,31 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                 </div>
               )}
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold tracking-[0.12em] text-door uppercase">
-                    Selected use
-                  </p>
-                  <span className="rounded-[2px] bg-ink/10 px-2.5 py-0.5 text-xs font-semibold text-ink/80">
-                    {current.layout === "back" ? "Rear/Standard Shaft" : "Side-Counterweight Shaft"}
-                  </span>
-                </div>
+                <p className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
+                  Selected use
+                </p>
                 <h3 className="mt-1.5 font-display text-2xl leading-tight">
                   {current.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/85">
                   {current.summary}
                 </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onBrowseCategory(current.id);
+                    navigate("/products");
+                  }}
+                  className="mt-3 inline-flex min-h-[36px] items-center border-b-2 border-drive text-sm font-semibold text-drive transition-colors hover:text-ink"
+                >
+                  View matching products →
+                </button>
               </div>
             </div>
 
-            {/* Inner tabs: zero scrolling inside the configurator */}
+            {/* Inner tabs */}
             <div
-              className="flex flex-wrap gap-2 border-b border-ink/15 bg-paper/60 px-5 py-3 md:px-6"
+              className="flex flex-wrap gap-2 border-b border-ink/15 bg-nil/45 px-5 py-3 md:px-6"
               role="tablist"
               aria-label="Lift option details"
             >
@@ -143,11 +137,11 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                 className={cn(
                   "min-h-[36px] rounded-full border px-3.5 text-xs font-semibold transition-colors",
                   tab === "types"
-                    ? "border-ink bg-ink text-paper"
-                    : "border-ink/20 bg-paper text-ink/80 hover:border-ink",
+                    ? "border-drive bg-drive text-white"
+                    : "border-ink/20 bg-white text-ink/80 hover:border-ink",
                 )}
               >
-                Suitable Lift Types ({types.length})
+                Suitable Lift Types
               </button>
               <button
                 type="button"
@@ -157,8 +151,8 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                 className={cn(
                   "min-h-[36px] rounded-full border px-3.5 text-xs font-semibold transition-colors",
                   tab === "systems"
-                    ? "border-ink bg-ink text-paper"
-                    : "border-ink/20 bg-paper text-ink/80 hover:border-ink",
+                    ? "border-drive bg-drive text-white"
+                    : "border-ink/20 bg-white text-ink/80 hover:border-ink",
                 )}
               >
                 Systems &amp; Finishes
@@ -172,11 +166,11 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                   className={cn(
                     "min-h-[36px] rounded-full border px-3.5 text-xs font-semibold transition-colors",
                     tab === "samples"
-                      ? "border-ink bg-ink text-paper"
-                      : "border-ink/20 bg-paper text-ink/80 hover:border-ink",
+                      ? "border-drive bg-drive text-white"
+                      : "border-ink/20 bg-white text-ink/80 hover:border-ink",
                   )}
                 >
-                  Sample Models ({sampleModels.length})
+                  Sample Models
                 </button>
               )}
             </div>
@@ -200,9 +194,9 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                   {SYSTEM_OPTIONS.map((opt) => (
                     <div
                       key={opt.name}
-                      className="rounded-[3px] border border-ink/15 bg-paper/85 p-3.5"
+                      className="rounded-[3px] border border-ink/15 bg-paper p-3.5"
                     >
-                      <p className="text-xs font-semibold text-door uppercase">{opt.name}</p>
+                      <p className="text-xs font-semibold text-drive uppercase">{opt.name}</p>
                       <p className="mt-1 text-xs leading-relaxed text-ink/80">{opt.detail}</p>
                     </div>
                   ))}
@@ -216,7 +210,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                       <button
                         type="button"
                         onClick={() => setSelectedProduct(product)}
-                        className="group block w-full overflow-hidden rounded-[3px] border border-ink/20 bg-paper text-left transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-sm"
+                        className="group block w-full overflow-hidden rounded-[3px] border border-ink/15 bg-paper text-left transition-colors hover:border-ink"
                       >
                         {product.photos[0] && (
                           <img
@@ -245,9 +239,9 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                     onBrowseCategory(current.id);
                     navigate("/products");
                   }}
-                  className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+                  className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink/25 bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
                 >
-                  Browse {matchingProducts.length} matching products →
+                  Browse matching products →
                 </button>
                 <a href={routeHref("/contact")} className="doors shrink-0">
                   Request a quote

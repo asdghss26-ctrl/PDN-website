@@ -62,20 +62,20 @@ export function Services({ items }: Props) {
   return (
     <section
       id="services"
-      data-tone="nil"
-      className="bg-nil px-5 pb-16 pt-28 text-ink md:px-12 md:pb-20 md:pt-36"
+      data-tone="paper"
+      className="bg-paper px-5 pb-16 pt-24 text-ink md:px-12 md:pb-20 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-ink/15 pb-8">
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-door uppercase">
+            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Services &amp; Support
             </p>
-            <h2 className="mt-2.5 max-w-[20ch] font-display text-[clamp(1.9rem,3.8vw,3.25rem)] leading-[1.03] tracking-[-0.015em]">
+            <h2 className="mt-2.5 max-w-[20ch] font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
               Installation, maintenance and modernisation
             </h2>
             <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80">
-              End-to-end vertical mobility engineering from our Chennai manufacturing unit—supporting residential, commercial, hospital, and industrial buildings.
+              New lift installations, regular maintenance and upgrades for residential, commercial, hospital and industrial buildings from our Chennai workshop.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -84,7 +84,7 @@ export function Services({ items }: Props) {
             </a>
             <a
               href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
-              className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink/25 bg-paper/70 px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+              className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink/25 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
             >
               Call {COMPANY.phone}
             </a>
@@ -97,17 +97,16 @@ export function Services({ items }: Props) {
             return (
               <li
                 key={service.name}
-                className="group flex flex-col overflow-hidden rounded-[3px] border border-ink/20 bg-paper transition-colors hover:border-ink"
+                className="group flex flex-col overflow-hidden rounded-[3px] border border-ink/15 bg-white transition-colors hover:border-ink"
               >
-                {meta && (
-                  <div className="overflow-hidden border-b border-ink/15 bg-ink/5">
+                {meta?.image && (
+                  <div className="overflow-hidden border-b border-ink/15 bg-nil/40">
                     <img
                       src={meta.image}
                       alt={meta.alt}
                       width={800}
                       height={600}
-                      loading="lazy"
-                      decoding="async"
+                      decoding="sync"
                       className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
@@ -116,7 +115,7 @@ export function Services({ items }: Props) {
                 <div className="flex flex-1 flex-col p-6">
                   {meta && (
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-door">
+                      <span className="font-mono text-xs font-semibold text-drive">
                         {meta.code}
                       </span>
                       <span className="rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-ink/80 uppercase">
@@ -138,7 +137,7 @@ export function Services({ items }: Props) {
                         <li key={pt} className="flex items-start gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="mt-2 size-1.5 shrink-0 rounded-full bg-door"
+                            className="mt-2 size-1.5 shrink-0 rounded-full bg-drive"
                           />
                           <span>{pt}</span>
                         </li>
@@ -149,7 +148,7 @@ export function Services({ items }: Props) {
                   <div className="mt-6 pt-2">
                     <a
                       href={routeHref("/contact")}
-                      className="inline-flex min-h-[40px] items-center border-b-2 border-door text-sm font-semibold text-door transition-colors hover:text-ink"
+                      className="inline-flex min-h-[40px] items-center border-b-2 border-drive text-sm font-semibold text-drive transition-colors hover:text-ink"
                     >
                       Enquire about {service.name.toLowerCase()} →
                     </a>
@@ -161,9 +160,9 @@ export function Services({ items }: Props) {
         </ul>
 
         {/* Service coverage & engineering support strip */}
-        <dl className="mt-10 grid gap-5 rounded-[3px] border border-ink/20 bg-paper/75 p-6 sm:grid-cols-3">
+        <dl className="mt-10 grid gap-5 rounded-[3px] border border-ink/15 bg-nil p-6 sm:grid-cols-3">
           <div>
-            <dt className="text-xs font-semibold tracking-[0.12em] text-door uppercase">
+            <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
               Manufacturing Hub
             </dt>
             <dd className="mt-1.5 font-display text-lg">Chennai, Tamil Nadu</dd>
@@ -172,7 +171,7 @@ export function Services({ items }: Props) {
             </p>
           </div>
           <div>
-            <dt className="text-xs font-semibold tracking-[0.12em] text-door uppercase">
+            <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
               Maintenance Coverage
             </dt>
             <dd className="mt-1.5 font-display text-lg">4 Southern States</dd>
@@ -181,7 +180,7 @@ export function Services({ items }: Props) {
             </p>
           </div>
           <div>
-            <dt className="text-xs font-semibold tracking-[0.12em] text-door uppercase">
+            <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
               Direct Engineering Desk
             </dt>
             <dd className="mt-1.5 font-display text-lg">{COMPANY.phone}</dd>

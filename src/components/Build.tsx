@@ -15,8 +15,8 @@ const POWER = 7;
 const RIDE = 8;
 
 type Rgb = [number, number, number];
-const DAY: { scene: Rgb; ink: Rgb } = { scene: [198, 214, 201], ink: [16, 35, 30] };
-const NIGHT: { scene: Rgb; ink: Rgb } = { scene: [12, 25, 22], ink: [223, 234, 224] };
+const DAY: { scene: Rgb; ink: Rgb } = { scene: [238, 244, 238], ink: [19, 35, 29] };
+const NIGHT: { scene: Rgb; ink: Rgb } = { scene: [224, 234, 226], ink: [19, 35, 29] };
 const mix = (a: Rgb, b: Rgb, k: number) =>
   `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(" ")})`;
 

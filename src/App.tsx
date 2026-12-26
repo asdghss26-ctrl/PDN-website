@@ -15,11 +15,11 @@ import { CERTIFICATIONS, PROJECTS } from "./lib/sections";
 import { routeHref, useRoute, type RoutePath } from "./lib/router";
 
 const BROWSER_BAR: Record<string, string> = {
-  day: "#c6d6c9",
-  nil: "#c6d6c9",
+  day: "#eef4ee",
+  nil: "#eef4ee",
   night: "#0c1916",
-  paper: "#eef3ec",
-  door: "#1d4d3f",
+  paper: "#eef4ee",
+  door: "#eef4ee",
 };
 
 /** Tell the top bar which section it is lying over, so its colours always match. */
@@ -84,9 +84,9 @@ const HOME_PAGES: { path: RoutePath; code: string; title: string; summary: strin
 function HomeDirectory() {
   return (
     <section
-      data-tone="paper"
+      data-tone="nil"
       aria-label="Explore PDN Elevators"
-      className="bg-paper px-5 py-20 md:px-12 md:py-24"
+      className="border-t border-ink/15 bg-nil px-5 py-20 md:px-12 md:py-24"
     >
       <div className="mx-auto max-w-[1500px]">
         <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
@@ -97,7 +97,7 @@ function HomeDirectory() {
             <a
               key={page.path}
               href={routeHref(page.path)}
-              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/65 p-6 transition-colors hover:border-ink hover:bg-nil"
+              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-white p-6 transition-colors hover:border-ink"
             >
               <div>
                 <span className="font-mono text-xs tabular-nums text-door">{page.code}</span>

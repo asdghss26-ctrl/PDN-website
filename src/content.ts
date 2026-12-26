@@ -56,7 +56,7 @@ export const HERO = {
   text: "PDN Elevators manufactures passenger and goods lifts, installs new lifts and maintains and modernises existing ones. Scroll to see how the main parts of a lift fit together.",
   /** Used instead when the device cannot show 3D. */
   still:
-    "PDN Elevators & Engineering Services is based in Chennai, Tamil Nadu, India. We manufacture passenger and goods lifts for homeowners and operators of hotels, hospitals, offices, shops, factories and warehouses. New installations, maintenance and modernisation are available. Options vary by model and pricing is by quotation on request.",
+    "PDN Elevators manufactures passenger and goods lifts in Chennai for homes, hospitals, offices, hotels and factories. New installations, maintenance and modernisation are available on request.",
 };
 
 export const COLOUR_KEY = [

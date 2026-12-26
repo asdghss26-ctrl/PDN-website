@@ -26,16 +26,16 @@ export function Catalog({ initialFilter = "all" }: Props) {
   return (
     <section
       id="range"
-      data-tone="night"
-      className="min-h-[calc(100svh-10rem)] bg-night px-5 pb-16 pt-24 text-pale md:px-12 md:pb-24 md:pt-28"
+      data-tone="paper"
+      className="min-h-[calc(100svh-10rem)] bg-paper px-5 pb-16 pt-24 text-ink md:px-12 md:pb-24 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-pale/15 pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-6">
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
+            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Products
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
+            <h2 className="mt-2 font-display text-[clamp(1.45rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
               Lifts for every building
             </h2>
           </div>
@@ -52,8 +52,8 @@ export function Catalog({ initialFilter = "all" }: Props) {
               onClick={() => setTab("catalog")}
               className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
                 tab === "catalog"
-                  ? "border-turn bg-turn text-night"
-                  : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
+                  ? "border-drive bg-drive text-white"
+                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
               }`}
             >
               All Products ({PRODUCTS.length})
@@ -65,8 +65,8 @@ export function Catalog({ initialFilter = "all" }: Props) {
               onClick={() => setTab("uses")}
               className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
                 tab === "uses"
-                  ? "border-turn bg-turn text-night"
-                  : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
+                  ? "border-drive bg-drive text-white"
+                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
               }`}
             >
               By Building Use ({LIFT_USES.length})
@@ -78,8 +78,8 @@ export function Catalog({ initialFilter = "all" }: Props) {
               onClick={() => setTab("systems")}
               className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
                 tab === "systems"
-                  ? "border-turn bg-turn text-night"
-                  : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
+                  ? "border-drive bg-drive text-white"
+                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
               }`}
             >
               Systems &amp; Finishes
@@ -99,10 +99,10 @@ export function Catalog({ initialFilter = "all" }: Props) {
               return (
                 <li
                   key={item.id}
-                  className="group flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-5 transition-all hover:-translate-y-0.5 hover:border-turn/60 hover:bg-ink/55"
+                  className="group flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 transition-colors hover:border-ink"
                 >
                   {cover && (
-                    <div className="mb-4 overflow-hidden rounded-[3px] bg-night/40">
+                    <div className="mb-4 overflow-hidden rounded-[3px] bg-nil/50">
                       <img
                         src={cover.src}
                         alt={item.name}
@@ -114,13 +114,8 @@ export function Catalog({ initialFilter = "all" }: Props) {
                       />
                     </div>
                   )}
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-xl leading-tight">{item.name}</h3>
-                    <span className="shrink-0 text-xs tabular-nums text-turn/85">
-                      {matching.length} {matching.length === 1 ? "model" : "models"}
-                    </span>
-                  </div>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-pale/85">
+                  <h3 className="font-display text-xl leading-tight">{item.name}</h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink/80">
                     {item.summary}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-5">
@@ -130,15 +125,15 @@ export function Catalog({ initialFilter = "all" }: Props) {
                         setFilter(item.id);
                         setTab("catalog");
                       }}
-                      className="inline-flex min-h-[40px] items-center border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
+                      className="inline-flex min-h-[40px] items-center border-b-2 border-drive text-sm font-semibold text-drive transition-colors hover:text-ink"
                     >
-                      Browse {matching.length} models →
+                      Browse models →
                     </button>
                     <button
                       type="button"
                       aria-haspopup="dialog"
                       onClick={() => setSelected(item)}
-                      className="inline-flex min-h-[40px] items-center text-xs font-semibold text-pale/75 underline underline-offset-4 hover:text-pale"
+                      className="inline-flex min-h-[40px] items-center text-xs font-semibold text-ink/75 underline underline-offset-4 hover:text-ink"
                     >
                       Quick summary
                     </button>
@@ -155,16 +150,16 @@ export function Catalog({ initialFilter = "all" }: Props) {
               <h3 className="font-display text-2xl leading-tight md:text-3xl">
                 Systems and finishes
               </h3>
-              <p className="text-sm text-pale/75">Options vary by model.</p>
+              <p className="text-sm text-ink/75">Options vary by model.</p>
             </div>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {SYSTEM_OPTIONS.map((option) => (
                 <div
                   key={option.name}
-                  className="rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-5"
+                  className="rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5"
                 >
                   <h4 className="font-display text-lg">{option.name}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-pale/80">
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
                     {option.detail}
                   </p>
                 </div>

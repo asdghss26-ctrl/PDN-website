@@ -16,8 +16,8 @@ export function Process() {
   return (
     <section
       id="process"
-      data-tone="paper"
-      className="border-t border-ink/15 bg-paper px-5 pb-16 pt-14 md:px-12 md:pb-24 md:pt-16"
+      data-tone="nil"
+      className="border-t border-ink/15 bg-nil px-5 pb-16 pt-14 md:px-12 md:pb-24 md:pt-16"
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
@@ -38,7 +38,7 @@ export function Process() {
           {PROCESS.map((step, i) => (
             <li
               key={step.title}
-              className="flex flex-col rounded-[3px] border border-ink/20 border-t-2 border-t-drive bg-nil/45 p-6 transition-colors hover:border-ink"
+              className="flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-6 transition-colors hover:border-ink"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold tracking-wider text-drive">
@@ -58,7 +58,7 @@ export function Process() {
           ))}
         </ol>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[3px] border border-ink/20 bg-nil/65 p-6 md:px-8">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[3px] border border-ink/15 bg-white p-6 md:px-8">
           <div>
             <h3 className="font-display text-xl leading-tight">
               Need a site inspection or lift modernisation quote?

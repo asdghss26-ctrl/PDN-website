@@ -13,6 +13,8 @@ interface Props {
   compactTop?: boolean;
 }
 
+const PAGE_SIZE = 12;
+
 const CATEGORY_NAMES: Record<UseId, string> = Object.fromEntries(
   LIFT_USES.map((item) => [item.id, item.name]),
 ) as Record<UseId, string>;
@@ -22,11 +24,16 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
   const [selected, setSelected] = useState<Product | null>(null);
   const [activeFilter, setActiveFilter] = useState<UseId | "all">(initialFilter);
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const closeDetails = useCallback(() => setSelected(null), []);
 
   useEffect(() => {
     setActiveFilter(initialFilter);
   }, [initialFilter]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeFilter, query, category]);
 
   const effectiveCategory = category ?? (activeFilter === "all" ? undefined : activeFilter);
 
@@ -39,6 +46,8 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
       if (!q) return true;
       const haystack = [
         product.name,
+        product.description ?? "",
+        ...(product.applications ?? []),
         ...product.specs.map((s) => `${s.label} ${s.value}`),
       ]
         .join(" ")
@@ -52,13 +61,15 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
   const usedCategories = LIFT_USES.filter((u) =>
     PRODUCTS.some((p) => p.categories.includes(u.id)),
   );
+  const visibleItems = items.slice(0, visibleCount);
+  const remaining = items.length - visibleItems.length;
 
   return (
-    <div className={compactTop ? "mt-6" : "mt-16 border-t border-pale/15 pt-12"}>
+    <div className={compactTop ? "mt-6" : "mt-16 border-t border-ink/15 pt-12"}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         {!compactTop && (
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
+            <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Full catalog
             </p>
             <h3 className="mt-2 font-display text-2xl leading-tight md:text-3xl">
@@ -75,29 +86,29 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search lifts, finishes, uses..."
-                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-pale/25 bg-ink/50 px-3.5 text-sm text-pale placeholder:text-pale/65 focus:border-turn focus-visible:outline-3 focus-visible:outline-turn sm:w-80"
+                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-ink/25 bg-white px-3.5 text-sm text-ink placeholder:text-ink/55 focus:border-drive focus-visible:outline-3 focus-visible:outline-drive sm:w-80"
               />
             </label>
           )}
-          <p className="text-sm tabular-nums text-pale/75">
-            {items.length} of {PRODUCTS.length} models
+          <p className="text-sm tabular-nums text-ink/75">
+            Showing {visibleItems.length} of {items.length} models
           </p>
         </div>
       </div>
 
       {!category && usedCategories.length > 1 && (
         <div
-          className="mt-6 flex flex-wrap gap-2"
+          className="mt-5 flex flex-nowrap items-center gap-2 overflow-x-auto pb-2"
           role="group"
           aria-label="Filter products by lift use"
         >
           <button
             type="button"
             onClick={() => setActiveFilter("all")}
-            className={`min-h-[44px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
+            className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
               activeFilter === "all"
-                ? "border-turn bg-turn text-night"
-                : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
+                ? "border-drive bg-drive text-white"
+                : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
             }`}
           >
             All ({PRODUCTS.length})
@@ -109,10 +120,10 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                 key={u.id}
                 type="button"
                 onClick={() => setActiveFilter(u.id)}
-                className={`min-h-[44px] rounded-[3px] border px-3.5 text-xs font-semibold tracking-wide transition-colors ${
+                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
                   activeFilter === u.id
-                    ? "border-turn bg-turn text-night"
-                    : "border-pale/25 text-pale/80 hover:border-pale/60 hover:text-pale"
+                    ? "border-drive bg-drive text-white"
+                    : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
                 }`}
               >
                 {u.name} ({count})
@@ -123,8 +134,8 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
       )}
 
       {items.length === 0 ? (
-        <div className="mt-10 rounded-[3px] border border-pale/20 bg-ink/35 p-8 text-center">
-          <p className="text-base text-pale/85">
+        <div className="mt-10 rounded-[3px] border border-ink/15 bg-white p-8 text-center">
+          <p className="text-base text-ink/85">
             No products matched your search or filter.
           </p>
           <button
@@ -133,66 +144,89 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
               setQuery("");
               setActiveFilter("all");
             }}
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-[3px] border border-turn px-4 text-sm font-semibold text-turn hover:bg-turn hover:text-night"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-drive bg-drive px-5 text-sm font-semibold text-white hover:border-ink hover:bg-ink"
           >
             Reset filters
           </button>
         </div>
       ) : (
-        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((product) => {
-            const highlights = visibleSpecs(product).slice(0, 2);
-            return (
-              <li
-                key={product.id}
-                className="group flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-5 transition-colors hover:border-turn/60 hover:bg-ink/55"
-              >
-                {product.photos[0] && (
+        <>
+          <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleItems.map((product) => {
+              const highlights = visibleSpecs(product)
+                .filter((s) => s.value.length <= 28)
+                .slice(0, 2);
+              return (
+                <li
+                  key={product.id}
+                  className="group flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 transition-colors hover:border-ink"
+                >
+                  {product.photos[0] && (
+                    <button
+                      type="button"
+                      onClick={() => setSelected(product)}
+                      aria-label={`View ${product.name} photos and specifications`}
+                      className="mb-5 block w-full overflow-hidden rounded-[3px] bg-nil/40 text-left"
+                    >
+                      <img
+                        src={product.photos[0].src}
+                        alt={product.photos[0].alt}
+                        width={product.photos[0].width}
+                        height={product.photos[0].height}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </button>
+                  )}
+                  <h3 className="font-display text-lg leading-tight text-ink">
+                    {product.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-semibold tracking-wide text-drive">
+                    {product.categories.map((id) => CATEGORY_NAMES[id]).join(" / ")}
+                  </p>
+                  {highlights.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {highlights.map((h) => (
+                        <span
+                          key={h.label}
+                          className="rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-medium text-ink/85"
+                        >
+                          {h.value}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {product.description && (
+                    <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-ink/80">
+                      {product.description}
+                    </p>
+                  )}
                   <button
                     type="button"
+                    aria-haspopup="dialog"
                     onClick={() => setSelected(product)}
-                    aria-label={`View ${product.name} photos and specifications`}
-                    className="mb-5 block w-full overflow-hidden rounded-[3px] bg-night/40 text-left"
+                    className="mt-5 inline-flex min-h-[44px] items-center self-start border-b-2 border-drive text-sm font-semibold text-drive transition-colors hover:text-ink"
                   >
-                    <img
-                      src={product.photos[0].src}
-                      alt={product.photos[0].alt}
-                      width={product.photos[0].width}
-                      height={product.photos[0].height}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
+                    View details &amp; specs →
                   </button>
-                )}
-                <h3 className="font-display text-lg leading-tight">{product.name}</h3>
-                <p className="mt-1.5 text-xs font-semibold tracking-wide text-turn/90">
-                  {product.categories.map((id) => CATEGORY_NAMES[id]).join(" / ")}
-                </p>
-                {highlights.length > 0 && (
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {highlights.map((h) => (
-                      <span
-                        key={h.label}
-                        className="rounded-[2px] border border-pale/15 bg-night/40 px-2 py-0.5 text-[11px] text-pale/80"
-                      >
-                        {h.label}: {h.value}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onClick={() => setSelected(product)}
-                  className="mt-5 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
-                >
-                  View details &amp; specs
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
+
+          {remaining > 0 && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-drive bg-drive px-6 text-sm font-semibold text-white transition-colors hover:border-ink hover:bg-ink"
+              >
+                Load more ({remaining} remaining)
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       <ProductSpecDialog product={selected} onClose={closeDetails} />

@@ -19,15 +19,15 @@
   --font-display: "Special Gothic Expanded One", "Arial Black", sans-serif;
   --font-sans: "Special Gothic Variable", "Helvetica Neue", Arial, sans-serif;
 
-  /* Machine-room green, and the paint on the parts */
-  --color-nil: #c6d6c9;
-  --color-paper: #eef3ec;
-  --color-ink: #10231e;
+  /* Unified light theme palette */
+  --color-nil: #e0eae2;
+  --color-paper: #eef4ee;
+  --color-ink: #13231d;
   --color-night: #0c1916;
   --color-pale: #dfeae0;
-  --color-door: #1d4d3f;
+  --color-door: #2f5f4b;
   --color-lamp: #ffedc9;
-  --color-drive: #23735a;
+  --color-drive: #2f5f4b;
   --color-turn: #f5b417;
   --color-stop: #c23a22;
 
@@ -89,33 +89,24 @@
 }
 
 @layer components {
-  /* The top bar is always solid and takes both colours from the section under it. */
+  /* The top bar always uses the unified #EEF4EE light theme. */
   :root {
-    --bar: var(--color-nil);
-    --bar-ink: var(--color-ink);
+    --bar: #eef4ee;
+    --bar-ink: #13231d;
   }
-  :root[data-tone="day"] {
-    --bar: var(--color-nil);
-  }
-  :root[data-tone="night"] {
-    --bar: var(--color-night);
-    --bar-ink: var(--color-pale);
-  }
-  :root[data-tone="paper"] {
-    --bar: var(--color-paper);
-  }
-  :root[data-tone="nil"] {
-    --bar: var(--color-nil);
-  }
+  :root[data-tone="day"],
+  :root[data-tone="night"],
+  :root[data-tone="paper"],
+  :root[data-tone="nil"],
   :root[data-tone="door"] {
-    --bar: var(--color-door);
-    --bar-ink: var(--color-pale);
+    --bar: #eef4ee;
+    --bar-ink: #13231d;
   }
 
-  /* A button made of two lift doors. They slide apart and the light comes on behind. */
+  /* Primary button: solid #2F5F4B green without a center seam line. */
   .doors {
-    --panel: var(--color-ink);
-    --label: var(--color-paper);
+    --panel: var(--color-drive);
+    --label: #ffffff;
     position: relative;
     isolation: isolate;
     display: inline-flex;
@@ -124,13 +115,13 @@
     gap: 0.6rem;
     overflow: hidden;
     border-radius: 3px;
-    padding: 0.9rem 1.5rem;
-    background: var(--color-turn);
+    padding: 0.85rem 1.5rem;
+    background: var(--color-ink);
     color: var(--label);
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
-    transition: color 0.3s var(--ease-door);
+    transition: background-color 0.2s, color 0.2s;
   }
   .doors::before,
   .doors::after {
@@ -140,18 +131,17 @@
     z-index: -1;
     width: 50%;
     background: var(--panel);
-    transition: transform 0.42s var(--ease-door);
+    transition: transform 0.35s var(--ease-door);
   }
   .doors::before {
     left: 0;
-    border-right: 1px solid color-mix(in srgb, var(--label) 28%, transparent);
   }
   .doors::after {
     right: 0;
   }
   .doors:focus-visible,
   .doors:active {
-    color: var(--color-ink);
+    color: #ffffff;
   }
   .doors:focus-visible::before,
   .doors:active::before {
@@ -163,7 +153,7 @@
   }
   @media (hover: hover) {
     .doors:hover {
-      color: var(--color-ink);
+      color: #ffffff;
     }
     .doors:hover::before {
       transform: translateX(-101%);
