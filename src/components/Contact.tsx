@@ -1,119 +1,103 @@
 import { COMPANY, FAQS } from "../content";
 import { ENQUIRY_FORM } from "../lib/sections";
 import { ContactForm } from "./ContactForm";
+import { SectionHeading } from "./SectionHeading";
 
 export function Contact() {
   return (
-    <section
-      id="contact"
-      data-tone="door"
-      className="min-h-[calc(100svh-10rem)] bg-door px-5 pb-20 pt-28 text-pale md:px-12 md:pb-28 md:pt-36"
-    >
-      <div className="mx-auto max-w-[1500px]">
-        <p className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
-          Contact &amp; quotations
-        </p>
-        <h2 className="mt-3 max-w-[14ch] font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.015em]">
-          Quotation on request
-        </h2>
+    <section id="contact" className="bg-page pb-16 pt-24 md:pb-24 md:pt-28">
+      <div className="container-page">
+        <SectionHeading
+          label="Contact & quotations"
+          title="Quotation on request"
+          line={`${COMPANY.pricing}. Options vary by model.`}
+          action={
+            <a href="#request-quotation" className="doors">
+              Request a quote
+            </a>
+          }
+        />
 
-        <div className="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <dl className="space-y-6 border-t border-pale/25 pt-7">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <dl className="space-y-6 border-t border-ink/15 pt-6">
             <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                Based in
-              </dt>
-              <dd className="mt-1.5 font-display text-[clamp(1.35rem,2.2vw,1.9rem)] leading-none">
+              <dt className="section-label">Based in</dt>
+              <dd className="mt-2 font-display text-2xl leading-tight">
                 {COMPANY.city}
               </dd>
-              <p className="mt-2 text-sm text-pale/80">Tamil Nadu, India</p>
+              <p className="mt-2 text-sm text-ink/80">Tamil Nadu, India</p>
             </div>
 
             <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                Owner
-              </dt>
-              <dd className="mt-1 text-base font-medium">{COMPANY.proprietor}</dd>
+              <dt className="section-label">Owner</dt>
+              <dd className="mt-2 text-base font-medium">{COMPANY.proprietor}</dd>
             </div>
 
             <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                Maintenance
-              </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-pale/90">
+              <dt className="section-label">Maintenance</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink/85">
                 {COMPANY.maintenanceStates}
               </dd>
             </div>
 
             <div>
-              <dt className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                Pricing
-              </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-pale/90">
+              <dt className="section-label">Pricing</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink/85">
                 {COMPANY.pricing}. Options vary by model.
               </dd>
             </div>
           </dl>
 
-          <div className="border border-pale/25 bg-night/35 p-6 md:p-8">
+          <div
+            id="request-quotation"
+            className="card scroll-mt-24 p-6 md:p-8"
+          >
             {ENQUIRY_FORM ? (
               <>
-                <h3 className="font-display text-2xl leading-tight md:text-3xl">
-                  Request a quotation
-                </h3>
-                <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-pale/80">
+                <h3 className="section-title">Request a quotation</h3>
+                <p className="section-line">
                   Share the building type, the lift use and whether you need a new installation, maintenance or modernisation.
                 </p>
-                <div className="mt-7">
+                <div className="mt-8">
                   <ContactForm config={ENQUIRY_FORM} />
                 </div>
               </>
             ) : (
               <>
-                <p className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
-                  Before requesting a quote
-                </p>
-                <h3 className="mt-3 font-display text-2xl leading-tight md:text-3xl">
+                <p className="section-label">Before requesting a quote</p>
+                <h3 className="section-title mt-2">
                   What to tell us about your lift
                 </h3>
-                <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-pale/85">
+                <p className="section-line">
                   Pricing is by quotation on request. Share the building type, the lift use and whether you need a new installation, maintenance or modernisation.
                 </p>
-                <ul className="mt-6 grid gap-5 border-t border-pale/20 pt-6 sm:grid-cols-2">
+                <ul className="mt-8 grid gap-6 border-t border-ink/15 pt-6 sm:grid-cols-2">
                   <li>
-                    <h4 className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                      Building type
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-pale/80">
+                    <h4 className="section-label">Building type</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
                       Homes and villas, hotels, hospitals, offices, shops, factories and warehouses.
                     </p>
                   </li>
                   <li>
-                    <h4 className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                      Lift use
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-pale/80">
+                    <h4 className="section-label">Lift use</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
                       Passenger, home, hospital, goods, industrial and panoramic lifts, plus platforms, dumbwaiters and lift doors.
                     </p>
                   </li>
                   <li>
-                    <h4 className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                      Service
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-pale/80">
+                    <h4 className="section-label">Service</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
                       New installation, maintenance of existing systems, or modernisation of older lifts.
                     </p>
                   </li>
                   <li>
-                    <h4 className="text-xs font-semibold tracking-[0.12em] text-turn uppercase">
-                      Systems and finishes
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-pale/80">
+                    <h4 className="section-label">Systems and finishes</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
                       Hydraulic or AC traction drives, machine room or MRL, manual or automatic doors, and glass, stainless steel or mild steel. Options vary by model.
                     </p>
                   </li>
                 </ul>
-                <p className="mt-6 border-t border-pale/20 pt-5 text-sm text-pale/80">
+                <p className="mt-6 border-t border-ink/15 pt-6 text-sm text-ink/80">
                   Online enquiry submission is not available yet. Once PDN provides an approved enquiry destination, a form will be added here.
                 </p>
               </>
@@ -121,21 +105,16 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-pale/20 pt-10">
-          <h3 className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
-            Common questions
-          </h3>
-          <dl className="mt-5 divide-y divide-pale/15 border-y border-pale/15">
+        <div className="mt-16 border-t border-ink/15 pt-8">
+          <h3 className="section-label">Common questions</h3>
+          <div className="mt-4 border-t border-ink/15">
             {FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="grid gap-2 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-8"
-              >
-                <dt className="font-display text-base leading-tight">{faq.question}</dt>
-                <dd className="text-sm leading-relaxed text-pale/85">{faq.answer}</dd>
-              </div>
+              <details key={faq.question} className="faq-item">
+                <summary>{faq.question}</summary>
+                <p className="faq-answer">{faq.answer}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </div>
     </section>

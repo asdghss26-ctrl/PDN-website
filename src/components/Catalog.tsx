@@ -1,7 +1,9 @@
 import { useCallback, useState } from "react";
 import { LIFT_USES, SYSTEM_OPTIONS, type LiftUse } from "../content";
+import { routeHref } from "../lib/router";
 import { ProductGrid } from "../features/products/ProductGrid";
 import { ProductDetails } from "./ProductDetails";
+import { SectionHeading } from "./SectionHeading";
 
 export function Catalog() {
   const [selected, setSelected] = useState<LiftUse | null>(null);
@@ -10,39 +12,32 @@ export function Catalog() {
   return (
     <section
       id="range"
-      data-tone="night"
-      className="min-h-[calc(100svh-10rem)] bg-night px-5 pb-20 pt-28 text-pale md:px-12 md:pb-28 md:pt-36"
+      className="bg-page pb-16 pt-24 md:pb-24 md:pt-28"
     >
-      <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
-              Products
-            </p>
-            <h2 className="mt-3 max-w-[15ch] font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.015em]">
-              Lifts for every use
-            </h2>
-          </div>
-          <p className="max-w-[44ch] pb-1 text-[0.98rem] text-pale/80">
-            Passenger and goods lifts for homes, hotels, hospitals, offices, shops, factories and warehouses. Options vary by model and pricing is by quotation on request.
-          </p>
-        </div>
+      <div className="container-page">
+        <SectionHeading
+          label="Products"
+          title="Lifts for every use"
+          line="Passenger and goods lifts for homes, hotels, hospitals, offices, shops, factories and warehouses. Options vary by model and pricing is by quotation on request."
+          action={
+            <a href={routeHref("/contact")} className="doors">
+              Request a quote
+            </a>
+          }
+        />
 
-        <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {LIFT_USES.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-6"
-            >
-              <h3 className="font-display text-xl leading-tight">{item.name}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-pale/85">
+            <li key={item.id} className="card flex flex-col">
+              <h3 className="font-display text-lg leading-tight">{item.name}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">
                 {item.summary}
               </p>
               <button
                 type="button"
                 aria-haspopup="dialog"
                 onClick={() => setSelected(item)}
-                className="mt-6 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
+                className="text-link mt-6 self-start"
               >
                 View details
               </button>
@@ -52,18 +47,14 @@ export function Catalog() {
 
         <ProductGrid />
 
-        <div className="mt-16 border-t border-pale/20 pt-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
-            <h3 className="font-display text-2xl leading-tight md:text-3xl">
-              Systems and finishes
-            </h3>
-            <p className="text-sm text-pale/75">Options vary by model.</p>
-          </div>
-          <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 border-t border-ink/15 pt-8">
+          <h3 className="section-title">Systems and finishes</h3>
+          <p className="section-line">Options vary by model.</p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SYSTEM_OPTIONS.map((option) => (
-              <div key={option.name} className="border-t border-turn/70 pt-3">
+              <div key={option.name} className="border-t-2 border-primary pt-4">
                 <h4 className="text-sm font-semibold">{option.name}</h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-pale/75">
+                <p className="mt-2 text-sm leading-relaxed text-ink/80">
                   {option.detail}
                 </p>
               </div>
