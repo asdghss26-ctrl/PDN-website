@@ -363,13 +363,6 @@ export function Build() {
                   </span>
                   Start the build
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setStaticView(true)}
-                  className="text-xs font-semibold text-ink/75 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
-                >
-                  Static view
-                </button>
               </div>
             </div>
           </div>
