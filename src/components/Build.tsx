@@ -225,9 +225,9 @@ export function Build() {
   }, [staticView]);
 
   const title =
-    "font-display text-[clamp(1.6rem,7.4vw,3rem)] leading-[1.02] tracking-[-0.015em] wide:text-[clamp(1.6rem,min(3.5vw,7.4vh),3.5rem)]";
+    "font-display text-[clamp(1.35rem,6vw,2.5rem)] leading-[1.04] tracking-[-0.015em] wide:text-[clamp(1.6rem,min(3.5vw,7.4vh),3.5rem)]";
   const text =
-    "mt-4 max-w-[42ch] text-base wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] short:mt-3 short:text-[0.95rem] short:leading-snug";
+    "mt-3 max-w-[42ch] text-[0.95rem] leading-snug wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] short:mt-3 short:text-[0.95rem] short:leading-snug";
 
   if (!supported || staticView) {
     return (
@@ -340,11 +340,11 @@ export function Build() {
             }}
             className="absolute inset-0 flex flex-col justify-end px-5 pb-7 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-0 short:pt-14"
           >
-            <div className="words">
-              <h1 className="font-display text-[clamp(2rem,9.4vw,4.5rem)] leading-[0.98] tracking-[-0.02em] wide:text-[clamp(1.8rem,min(4.9vw,11vh),5.6rem)] short:text-[2.1rem]">
+            <div className="words max-w-full">
+              <h1 className="font-display text-[clamp(1.55rem,7.4vw,3rem)] leading-[1.02] tracking-[-0.02em] wide:text-[clamp(1.8rem,min(4.9vw,11vh),5.6rem)] wide:leading-[0.98] short:text-[2.1rem]">
                 {HERO.title}
               </h1>
-              <p className="mt-4 max-w-[36ch] text-base wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] short:mt-3 short:text-[0.95rem] short:leading-snug">
+              <p className="mt-3 max-w-[36ch] text-[0.95rem] leading-snug wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] wide:leading-normal short:mt-3 short:text-[0.95rem] short:leading-snug">
                 {HERO.text}
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 wide:mt-8 short:mt-4 short:gap-x-4">

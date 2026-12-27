@@ -35,13 +35,13 @@ export function Catalog({ initialFilter = "all" }: Props) {
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Products
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.45rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
+            <h2 className="mt-2 font-display text-[clamp(1.4rem,5.4vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
               Lifts for every building
             </h2>
           </div>
 
           <div
-            className="flex flex-wrap gap-2"
+            className="flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
             role="tablist"
             aria-label="Products view"
           >
@@ -50,7 +50,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               role="tab"
               aria-selected={tab === "catalog"}
               onClick={() => setTab("catalog")}
-              className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
                 tab === "catalog"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
@@ -63,7 +63,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               role="tab"
               aria-selected={tab === "uses"}
               onClick={() => setTab("uses")}
-              className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
                 tab === "uses"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
@@ -76,7 +76,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               role="tab"
               aria-selected={tab === "systems"}
               onClick={() => setTab("systems")}
-              className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
                 tab === "systems"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"

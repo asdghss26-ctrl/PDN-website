@@ -77,16 +77,16 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
             </h3>
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
           {!category && (
-            <label className="relative block">
+            <label className="relative block w-full min-w-0 sm:w-80">
               <span className="sr-only">Search products</span>
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search lifts, finishes, uses..."
-                className="min-h-[44px] w-full min-w-[240px] rounded-[3px] border border-ink/25 bg-white px-3.5 text-sm text-ink placeholder:text-ink/55 focus:border-drive focus-visible:outline-3 focus-visible:outline-drive sm:w-80"
+                className="min-h-[44px] w-full rounded-[3px] border border-ink/25 bg-white px-3.5 text-sm text-ink placeholder:text-ink/55 focus:border-drive focus-visible:outline-3 focus-visible:outline-drive"
               />
             </label>
           )}

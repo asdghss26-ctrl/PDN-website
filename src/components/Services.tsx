@@ -67,24 +67,24 @@ export function Services({ items }: Props) {
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-ink/15 pb-8">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Services &amp; Support
             </p>
-            <h2 className="mt-2.5 max-w-[20ch] font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
+            <h2 className="mt-2.5 max-w-[20ch] font-display text-[clamp(1.4rem,5.4vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
               Installation, maintenance and modernisation
             </h2>
-            <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80">
+            <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink/80 md:text-base">
               New lift installations, regular maintenance and upgrades for residential, commercial, hospital and industrial buildings from our Chennai workshop.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a href={routeHref("/contact")} className="doors">
+          <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:gap-4">
+            <a href={routeHref("/contact")} className="doors w-full sm:w-auto">
               Request a service quote
             </a>
             <a
               href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
-              className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink/25 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[3px] border-2 border-ink/25 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink sm:w-auto"
             >
               Call {COMPANY.phone}
             </a>

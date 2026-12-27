@@ -13,12 +13,12 @@ export function Contact() {
         <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
           Contact &amp; quotations
         </p>
-        <h2 className="mt-2 max-w-[14ch] font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
+        <h2 className="mt-2 max-w-[14ch] font-display text-[clamp(1.45rem,5.4vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
           Quotation on request
         </h2>
 
         <div className="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <dl className="space-y-6 border-t border-ink/20 pt-7">
+          <dl className="min-w-0 space-y-6 border-t border-ink/20 pt-7">
             <div>
               <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                 Based in
@@ -77,7 +77,7 @@ export function Contact() {
             </div>
           </dl>
 
-          <div className="rounded-[3px] border border-ink/15 bg-white p-6 md:p-8">
+          <div className="min-w-0 rounded-[3px] border border-ink/15 bg-white p-5 md:p-8">
             {ENQUIRY_FORM ? (
               <>
                 <h3 className="font-display text-2xl leading-tight md:text-3xl">
@@ -95,7 +95,7 @@ export function Contact() {
                 <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
                   Before requesting a quote
                 </p>
-                <h3 className="mt-3 font-display text-2xl leading-tight md:text-3xl">
+                <h3 className="mt-3 font-display text-xl leading-tight md:text-3xl">
                   What to tell us about your lift
                 </h3>
                 <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink/80">

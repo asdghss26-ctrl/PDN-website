@@ -100,17 +100,17 @@ export function About({ tone = "paper" }: Props) {
       <div className="mx-auto max-w-[1500px]">
         {/* Consistent page heading style */}
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-6">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               About
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
+            <h2 className="mt-2 font-display text-[clamp(1.35rem,5.2vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
               {COMPANY.fullName}
             </h2>
           </div>
 
           <div
-            className="flex flex-wrap gap-2"
+            className="flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
             role="tablist"
             aria-label="About sections"
           >
@@ -124,7 +124,7 @@ export function About({ tone = "paper" }: Props) {
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "min-h-[38px] rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors",
+                    "min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors",
                     selected
                       ? "border-drive bg-drive text-white"
                       : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink",
@@ -143,7 +143,7 @@ export function About({ tone = "paper" }: Props) {
             <div>
               <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
                 <div>
-                  <h3 className="max-w-[22ch] font-display text-2xl leading-tight md:text-3xl">
+                  <h3 className="max-w-[22ch] font-display text-xl leading-tight md:text-3xl">
                     Reliable, customized elevator solutions engineered for safety.
                   </h3>
                   <div className="mt-5 flex flex-wrap items-center gap-4">

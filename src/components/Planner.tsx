@@ -154,11 +154,11 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
       </div>
 
       <div className="no-print mx-auto grid max-w-[1500px] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:items-start">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
             Lift options
           </p>
-          <h2 className="mt-2 max-w-[16ch] font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] tracking-[-0.015em]">
+          <h2 className="mt-2 max-w-[16ch] font-display text-[clamp(1.45rem,5.5vw,3rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
             Plan a lift for your building
           </h2>
           <p className="mt-2.5 max-w-[38ch] text-sm leading-relaxed text-ink/80 md:text-base">
@@ -204,7 +204,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
           </fieldset>
         </div>
 
-        <div aria-live="polite">
+        <div className="min-w-0" aria-live="polite">
           <div className="overflow-hidden rounded-[3px] border border-ink/20 bg-white shadow-sm">
             {/* Compact header with side thumbnail + title + summary */}
             <div className="grid gap-5 border-b border-ink/15 p-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center md:p-6">
