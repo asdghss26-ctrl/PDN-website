@@ -7,13 +7,13 @@ export function Contact() {
     <section
       id="contact"
       data-tone="paper"
-      className="min-h-[calc(100svh-10rem)] bg-paper px-5 pb-20 pt-24 text-ink md:px-12 md:pb-28 md:pt-28"
+      className="min-h-[calc(100svh-10rem)] bg-paper px-4 pb-12 pt-24 text-ink sm:px-5 md:px-12 md:pb-28 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
         <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
           Contact &amp; quotations
         </p>
-        <h2 className="mt-2 max-w-[14ch] font-display text-[clamp(1.45rem,5.4vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
+        <h2 className="mt-2 max-w-[14ch] font-display text-[clamp(1.4rem,6vw,2rem)] leading-[1.06] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)] md:leading-[1.04]">
           Quotation on request
         </h2>
 
@@ -140,11 +140,28 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-ink/15 pt-10">
+        <div className="mt-10 border-t border-ink/15 pt-8 md:mt-16 md:pt-10">
           <h3 className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
             Common questions
           </h3>
-          <dl className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
+
+          {/* Mobile FAQ accordion */}
+          <div className="mt-4 divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+            {FAQS.map((faq, idx) => (
+              <details key={faq.question} open={idx === 0} className="group">
+                <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-base leading-snug text-ink">
+                  <span>{faq.question}</span>
+                  <span aria-hidden="true" className="shrink-0 text-drive group-open:rotate-180">
+                    ▾
+                  </span>
+                </summary>
+                <p className="pb-4 text-base leading-relaxed text-ink/80">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+
+          {/* Desktop FAQ list */}
+          <dl className="mt-5 hidden divide-y divide-ink/15 border-y border-ink/15 md:block">
             {FAQS.map((faq) => (
               <div
                 key={faq.question}
