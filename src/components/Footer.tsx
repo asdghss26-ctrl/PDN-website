@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 
 export function Footer({ activeRoute: _activeRoute }: { activeRoute: RoutePath }) {
   return (
-    <footer data-tone="night" className="bg-night px-4 py-8 text-pale sm:px-5 md:px-12 md:py-16">
+    <footer data-tone="night" className="bg-night px-4 pb-24 pt-8 text-pale sm:px-5 md:px-12 md:py-16">
       <div className="mx-auto max-w-[1500px]">
         <div className="grid gap-6 border-b border-pale/15 pb-8 md:grid-cols-2 md:gap-10 md:pb-12 lg:grid-cols-4">
           <div className="lg:col-span-2">

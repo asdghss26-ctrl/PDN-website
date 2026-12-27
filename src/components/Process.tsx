@@ -34,24 +34,24 @@ export function Process() {
           </p>
         </div>
 
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:mt-10 lg:grid-cols-3">
           {PROCESS.map((step, i) => (
             <li
               key={step.title}
-              className="flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-6 transition-colors hover:border-ink"
+              className="flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-3.5 transition-colors hover:border-ink sm:p-6"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold tracking-wider text-drive">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[11px] font-semibold tracking-wider text-ink/60 uppercase">
+                <span className="hidden text-[11px] font-semibold tracking-wider text-ink/60 uppercase sm:inline">
                   {STEP_PHASES[i] ?? "Phase"}
                 </span>
               </div>
-              <h3 className="mt-3 font-display text-xl leading-tight text-ink">
+              <h3 className="mt-2 font-display text-base leading-tight text-ink sm:mt-3 sm:text-xl">
                 {step.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+              <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-ink/80 sm:mt-2.5 sm:line-clamp-none sm:text-sm">
                 {withoutMaintenanceCaveat(step.text)}
               </p>
             </li>

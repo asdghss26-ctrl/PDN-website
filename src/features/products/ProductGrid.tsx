@@ -157,7 +157,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
         </div>
       ) : (
         <>
-          <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:mt-8 lg:grid-cols-3">
             {visibleItems.map((product) => {
               const highlights = visibleSpecs(product)
                 .filter((s) => s.value.length <= 28)
@@ -165,14 +165,14 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
               return (
                 <li
                   key={product.id}
-                  className="group flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 transition-colors hover:border-ink"
+                  className="group flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-2.5 transition-colors hover:border-ink sm:p-5"
                 >
                   {product.photos[0] && (
                     <button
                       type="button"
                       onClick={() => setSelected(product)}
                       aria-label={`View ${product.name} photos and specifications`}
-                      className="mb-5 block w-full overflow-hidden rounded-[3px] bg-nil/40 text-left"
+                      className="mb-2.5 block w-full overflow-hidden rounded-[3px] bg-nil/40 text-left sm:mb-5"
                     >
                       <img
                         src={product.photos[0].src}
@@ -181,30 +181,35 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                         height={product.photos[0].height}
                         loading="lazy"
                         decoding="async"
-                        className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] sm:h-auto sm:aspect-[4/3]"
+                        className="h-28 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] sm:h-auto sm:aspect-[4/3]"
                       />
                     </button>
                   )}
-                  <h3 className="font-display text-lg leading-tight text-ink">
+                  <h3 className="line-clamp-2 font-display text-sm leading-tight text-ink sm:text-lg">
                     {product.name}
                   </h3>
-                  <p className="mt-1.5 text-xs font-semibold tracking-wide text-drive">
+                  <p className="mt-1 hidden text-xs font-semibold tracking-wide text-drive sm:block">
                     {product.categories.map((id) => CATEGORY_NAMES[id]).join(" / ")}
                   </p>
                   {highlights.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {highlights.map((h) => (
+                    <div className="mt-2 flex flex-wrap gap-1 sm:gap-1.5">
+                      {highlights.slice(0, 1).map((h) => (
                         <span
                           key={h.label}
-                          className="rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-medium text-ink/85"
+                          className="rounded-[2px] bg-nil px-2 py-0.5 text-[10px] font-medium text-ink/85 sm:px-2.5 sm:text-[11px]"
                         >
                           {h.value}
                         </span>
                       ))}
+                      {highlights[1] && (
+                        <span className="hidden rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-medium text-ink/85 sm:inline-block">
+                          {highlights[1].value}
+                        </span>
+                      )}
                     </div>
                   )}
                   {product.description && (
-                    <p className="mt-2.5 line-clamp-2 flex-1 text-base leading-relaxed text-ink/80 md:line-clamp-3 md:text-sm">
+                    <p className="mt-2.5 hidden flex-1 text-sm leading-relaxed text-ink/80 sm:line-clamp-3 sm:block">
                       {product.description}
                     </p>
                   )}
@@ -212,9 +217,9 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                     type="button"
                     aria-haspopup="dialog"
                     onClick={() => setSelected(product)}
-                    className="mt-5 inline-flex min-h-[44px] items-center self-start border-b-2 border-drive text-sm font-semibold text-drive transition-colors hover:text-ink"
+                    className="mt-auto inline-flex min-h-[44px] items-center self-start border-b-2 border-drive pt-2 text-xs font-semibold text-drive transition-colors hover:text-ink sm:mt-5 sm:pt-0 sm:text-sm"
                   >
-                    View details &amp; specs →
+                    View details →
                   </button>
                 </li>
               );

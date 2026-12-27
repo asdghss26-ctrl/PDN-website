@@ -23,11 +23,11 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
             <h2 className="mt-2 font-display text-2xl leading-[1.08] tracking-[-0.015em] md:mt-2.5 md:text-[clamp(1.75rem,3.2vw,2.75rem)] md:leading-[1.05]">
               Completed installations
             </h2>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 md:mt-10 md:gap-6 lg:grid-cols-3">
+            <ul className="mt-6 flex snap-x gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 md:mt-10 md:gap-6 lg:grid-cols-3">
               {projects.map((project) => (
                 <li
                   key={project.title}
-                  className="flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 transition-colors hover:border-ink"
+                  className="flex w-[76vw] shrink-0 snap-start flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-3.5 transition-colors hover:border-ink sm:w-auto sm:p-5"
                 >
                   {project.image && (
                     <img
@@ -37,7 +37,7 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
                       height={project.height}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[4/3] w-full rounded-[3px] object-cover"
+                      className="h-36 w-full rounded-[3px] object-cover sm:h-auto sm:aspect-[4/3]"
                     />
                   )}
                   <div className="mt-4 flex items-center justify-between gap-2">
@@ -68,11 +68,11 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
             <h2 className="mt-2.5 font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.08] tracking-[-0.015em]">
               What building owners &amp; facility teams say
             </h2>
-            <ul className="mt-8 grid gap-6 md:grid-cols-3">
+            <ul className="mt-6 flex snap-x gap-3 overflow-x-auto pb-2 md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
               {testimonials.map((t) => (
                 <li
                   key={t.author}
-                  className="flex flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/55 p-6"
+                  className="flex w-[78vw] shrink-0 snap-start flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/55 p-4 md:w-auto md:p-6"
                 >
                   <blockquote className="text-sm leading-relaxed text-ink/85">
                     “{t.quote}”

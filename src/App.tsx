@@ -6,6 +6,7 @@ import { Catalog } from "./components/Catalog";
 import { Certifications } from "./components/Certifications";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
+import { MobileBottomNav } from "./components/MobileBottomNav";
 import { Nav } from "./components/Nav";
 import { Planner } from "./components/Planner";
 import { Process } from "./components/Process";
@@ -92,20 +93,20 @@ function HomeDirectory() {
         <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
           Explore the site
         </p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 md:mt-6 md:gap-6 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 md:mt-6 md:gap-6 lg:grid-cols-4">
           {HOME_PAGES.map((page) => (
             <a
               key={page.path}
               href={routeHref(page.path)}
-              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-white p-5 transition-colors hover:border-ink md:p-6"
+              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-white p-3.5 transition-colors hover:border-ink md:p-6"
             >
               <div>
                 <span className="font-mono text-xs tabular-nums text-door">{page.code}</span>
-                <h2 className="mt-2 font-display text-2xl leading-tight md:mt-3 md:text-xl">{page.title}</h2>
-                <p className="mt-2 text-base leading-relaxed text-ink/75 md:mt-2.5 md:text-sm">{page.summary}</p>
+                <h2 className="mt-1.5 font-display text-base leading-tight md:mt-3 md:text-xl">{page.title}</h2>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink/75 md:mt-2.5 md:line-clamp-none md:text-sm">{page.summary}</p>
               </div>
-              <span className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink md:mt-6">
-                Open page
+              <span className="mt-2 inline-flex min-h-[44px] items-center text-xs font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink md:mt-6 md:text-sm">
+                Open →
               </span>
             </a>
           ))}
@@ -152,6 +153,7 @@ export default function App() {
         {route === "/contact" && <Contact />}
       </main>
       <Footer activeRoute={route} />
+      <MobileBottomNav activeRoute={route} />
     </>
   );
 }
