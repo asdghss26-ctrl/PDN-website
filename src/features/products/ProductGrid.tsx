@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LIFT_USES, type UseId } from "../../content";
+import { useDialog } from "../../lib/useDialog";
 import { PRODUCTS, visibleSpecs } from "./data";
 import { ProductSpecDialog } from "./ProductSpecDialog";
 import type { Product } from "./types";
@@ -31,7 +32,13 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
   const [activeFilter, setActiveFilter] = useState<UseId | "all">(initialFilter);
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(getInitialPageSize);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const sheetCloseRef = useRef<HTMLButtonElement>(null);
   const closeDetails = useCallback(() => setSelected(null), []);
+  const closeFilter = useCallback(() => setFilterOpen(false), []);
+
+  useDialog(filterOpen, closeFilter, sheetRef, sheetCloseRef);
 
   useEffect(() => {
     setActiveFilter(initialFilter);
@@ -69,6 +76,10 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
   );
   const visibleItems = items.slice(0, visibleCount);
   const remaining = items.length - visibleItems.length;
+  const activeFilterLabel =
+    activeFilter === "all"
+      ? `All (${PRODUCTS.length})`
+      : `${CATEGORY_NAMES[activeFilter]} (${PRODUCTS.filter((p) => p.categories.includes(activeFilter)).length})`;
 
   return (
     <div className={compactTop ? "mt-6" : "mt-16 border-t border-ink/15 pt-12"}>
@@ -103,40 +114,153 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
       </div>
 
       {!category && usedCategories.length > 1 && (
-        <div
-          className="mt-5 flex flex-nowrap items-center gap-2 overflow-x-auto pb-2"
-          role="group"
-          aria-label="Filter products by lift use"
-        >
-          <button
-            type="button"
-            onClick={() => setActiveFilter("all")}
-            className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
-              activeFilter === "all"
-                ? "border-drive bg-drive text-white"
-                : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
-            }`}
-          >
-            All ({PRODUCTS.length})
-          </button>
-          {usedCategories.map((u) => {
-            const count = PRODUCTS.filter((p) => p.categories.includes(u.id)).length;
-            return (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => setActiveFilter(u.id)}
-                className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
-                  activeFilter === u.id
-                    ? "border-drive bg-drive text-white"
-                    : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
-                }`}
+        <>
+          <div className="mt-4 md:hidden">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={filterOpen}
+              aria-controls="product-filter-sheet"
+              onClick={() => setFilterOpen(true)}
+              className="inline-flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[3px] border border-ink/20 bg-white px-4 text-sm font-semibold text-ink"
+            >
+              <span className="min-w-0 truncate">
+                <span className="text-ink/65">Filter: </span>
+                {activeFilterLabel}
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                className="size-4 shrink-0 text-ink/70"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
               >
-                {u.name} ({count})
-              </button>
-            );
-          })}
-        </div>
+                <path d="M5 7.5 10 12.5 15 7.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            className="mt-5 hidden flex-nowrap items-center gap-2 overflow-x-auto pb-2 md:flex"
+            role="group"
+            aria-label="Filter products by lift use"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveFilter("all")}
+              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
+                activeFilter === "all"
+                  ? "border-drive bg-drive text-white"
+                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
+              }`}
+            >
+              All ({PRODUCTS.length})
+            </button>
+            {usedCategories.map((u) => {
+              const count = PRODUCTS.filter((p) => p.categories.includes(u.id)).length;
+              return (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => setActiveFilter(u.id)}
+                  className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
+                    activeFilter === u.id
+                      ? "border-drive bg-drive text-white"
+                      : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
+                  }`}
+                >
+                  {u.name} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          {filterOpen && (
+            <div className="fixed inset-0 z-[70] md:hidden">
+              <button
+                type="button"
+                aria-label="Close filter"
+                tabIndex={-1}
+                className="absolute inset-0 bg-night/55"
+                onClick={closeFilter}
+              />
+              <div
+                ref={sheetRef}
+                id="product-filter-sheet"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="product-filter-title"
+                className="absolute inset-x-0 bottom-0 flex max-h-[min(78svh,42rem)] flex-col rounded-t-[10px] border-t border-ink/15 bg-paper pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl"
+              >
+                <div className="flex items-center justify-between gap-4 border-b border-ink/15 px-4 py-3">
+                  <div>
+                    <p id="product-filter-title" className="text-sm font-semibold text-ink">
+                      Filter products
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink/65">Choose a category</p>
+                  </div>
+                  <button
+                    ref={sheetCloseRef}
+                    type="button"
+                    onClick={closeFilter}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[3px] border border-ink/20 px-3 text-sm font-semibold text-ink hover:border-ink"
+                  >
+                    Close
+                  </button>
+                </div>
+                <div className="overflow-y-auto overscroll-contain px-2 py-2">
+                  <ul role="listbox" aria-label="Product categories">
+                    <li>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={activeFilter === "all"}
+                        onClick={() => {
+                          setActiveFilter("all");
+                          closeFilter();
+                        }}
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-4 rounded-[3px] px-3 py-2 text-left text-sm transition-colors ${
+                          activeFilter === "all"
+                            ? "bg-drive/10 font-semibold text-drive"
+                            : "text-ink hover:bg-ink/[0.04]"
+                        }`}
+                      >
+                        <span>All</span>
+                        <span className="tabular-nums text-ink/65">{PRODUCTS.length}</span>
+                      </button>
+                    </li>
+                    {usedCategories.map((u) => {
+                      const count = PRODUCTS.filter((p) => p.categories.includes(u.id)).length;
+                      const selected = activeFilter === u.id;
+                      return (
+                        <li key={u.id}>
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            onClick={() => {
+                              setActiveFilter(u.id);
+                              closeFilter();
+                            }}
+                            className={`flex min-h-[44px] w-full items-center justify-between gap-4 rounded-[3px] px-3 py-2 text-left text-sm transition-colors ${
+                              selected
+                                ? "bg-drive/10 font-semibold text-drive"
+                                : "text-ink hover:bg-ink/[0.04]"
+                            }`}
+                          >
+                            <span>{u.name}</span>
+                            <span className="tabular-nums text-ink/65">{count}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       {items.length === 0 ? (

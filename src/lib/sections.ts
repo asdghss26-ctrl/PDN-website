@@ -7,6 +7,7 @@ export interface Project {
   alt?: string;
   width?: number;
   height?: number;
+  approvedByPDN: boolean;
 }
 
 export interface Testimonial {
@@ -14,6 +15,7 @@ export interface Testimonial {
   author: string;
   role: string;
   location: string;
+  approvedByPDN: boolean;
 }
 
 export interface Certification {
@@ -38,6 +40,7 @@ export const PROJECTS: Project[] = [
     alt: "PDN Elevators exterior glass passenger lift installation",
     width: 800,
     height: 600,
+    approvedByPDN: false,
   },
   {
     title: "Stainless Steel Commercial Elevator",
@@ -49,6 +52,7 @@ export const PROJECTS: Project[] = [
     alt: "PDN Elevators stainless steel commercial passenger lift",
     width: 800,
     height: 600,
+    approvedByPDN: false,
   },
   {
     title: "Designer Etched Cabin Installation",
@@ -60,6 +64,7 @@ export const PROJECTS: Project[] = [
     alt: "PDN Elevators designer etched stainless steel elevator interior",
     width: 800,
     height: 600,
+    approvedByPDN: false,
   },
   {
     title: "Hospital Stretcher & Patient Lift",
@@ -71,6 +76,7 @@ export const PROJECTS: Project[] = [
     alt: "PDN Elevators hospital passenger and stretcher lift",
     width: 800,
     height: 600,
+    approvedByPDN: false,
   },
   {
     title: "Residential Villa & Home Lift",
@@ -82,6 +88,7 @@ export const PROJECTS: Project[] = [
     alt: "PDN Elevators residential villa and showroom lift",
     width: 800,
     height: 600,
+    approvedByPDN: false,
   },
   {
     title: "Old Lift Modernisation & Door Retrofit",
@@ -93,6 +100,7 @@ export const PROJECTS: Project[] = [
     alt: "PDN Elevators technician modernising lift machinery",
     width: 800,
     height: 600,
+    approvedByPDN: false,
   },
 ];
 
@@ -103,6 +111,7 @@ export const TESTIMONIALS: Testimonial[] = [
     author: "R. Karthikeyan",
     role: "Homeowner",
     location: "Chennai, Tamil Nadu",
+    approvedByPDN: false,
   },
   {
     quote:
@@ -110,6 +119,7 @@ export const TESTIMONIALS: Testimonial[] = [
     author: "Dr. S. Meenakshi",
     role: "Hospital Administrator",
     location: "Coimbatore, Tamil Nadu",
+    approvedByPDN: false,
   },
   {
     quote:
@@ -117,6 +127,7 @@ export const TESTIMONIALS: Testimonial[] = [
     author: "V. Prakash",
     role: "Facility Manager",
     location: "Bengaluru, Karnataka",
+    approvedByPDN: false,
   },
 ];
 

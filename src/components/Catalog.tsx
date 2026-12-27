@@ -41,7 +41,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
           </div>
 
           <div
-            className="flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            className="grid w-full grid-cols-3 gap-1.5 sm:gap-2 md:flex md:w-auto md:flex-wrap"
             role="tablist"
             aria-label="Products view"
           >
@@ -50,39 +50,42 @@ export function Catalog({ initialFilter = "all" }: Props) {
               role="tab"
               aria-selected={tab === "catalog"}
               onClick={() => setTab("catalog")}
-              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] ${
+              className={`min-h-[44px] w-full rounded-full border px-2 text-center text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] md:w-auto md:shrink-0 md:whitespace-nowrap md:px-4 ${
                 tab === "catalog"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
               }`}
             >
-              All Products ({PRODUCTS.length})
+              <span className="md:hidden">All</span>
+              <span className="hidden md:inline">All Products ({PRODUCTS.length})</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={tab === "uses"}
               onClick={() => setTab("uses")}
-              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] ${
+              className={`min-h-[44px] w-full rounded-full border px-2 text-center text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] md:w-auto md:shrink-0 md:whitespace-nowrap md:px-4 ${
                 tab === "uses"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
               }`}
             >
-              By Building Use ({LIFT_USES.length})
+              <span className="md:hidden">By use</span>
+              <span className="hidden md:inline">By Building Use ({LIFT_USES.length})</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={tab === "systems"}
               onClick={() => setTab("systems")}
-              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] ${
+              className={`min-h-[44px] w-full rounded-full border px-2 text-center text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] md:w-auto md:shrink-0 md:whitespace-nowrap md:px-4 ${
                 tab === "systems"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
               }`}
             >
-              Systems &amp; Finishes
+              <span className="md:hidden">Finishes</span>
+              <span className="hidden md:inline">Systems &amp; Finishes</span>
             </button>
           </div>
         </div>
