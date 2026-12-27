@@ -27,15 +27,15 @@ export function Catalog({ initialFilter = "all" }: Props) {
     <section
       id="range"
       data-tone="paper"
-      className="relative z-0 min-h-[calc(100svh-10rem)] bg-paper px-5 pb-16 pt-24 text-ink md:px-12 md:pb-24 md:pt-28"
+      className="relative z-0 min-h-[calc(100svh-10rem)] bg-paper px-4 pb-12 pt-24 text-ink sm:px-5 md:px-12 md:pb-24 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-6">
-          <div>
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-5 md:pb-6">
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Products
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.4rem,5.4vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
+            <h2 className="mt-2 font-display text-[clamp(1.4rem,6vw,2rem)] leading-[1.06] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)] md:leading-[1.04]">
               Lifts for every building
             </h2>
           </div>
@@ -50,7 +50,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               role="tab"
               aria-selected={tab === "catalog"}
               onClick={() => setTab("catalog")}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] ${
                 tab === "catalog"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
@@ -63,7 +63,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               role="tab"
               aria-selected={tab === "uses"}
               onClick={() => setTab("uses")}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] ${
                 tab === "uses"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
@@ -76,7 +76,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               role="tab"
               aria-selected={tab === "systems"}
               onClick={() => setTab("systems")}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] ${
                 tab === "systems"
                   ? "border-drive bg-drive text-white"
                   : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
@@ -145,14 +145,27 @@ export function Catalog({ initialFilter = "all" }: Props) {
         )}
 
         {tab === "systems" && (
-          <div className="mt-8">
+          <div className="mt-6 md:mt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
               <h3 className="font-display text-2xl leading-tight md:text-3xl">
                 Systems and finishes
               </h3>
               <p className="text-sm text-ink/75">Options vary by model.</p>
             </div>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+              {SYSTEM_OPTIONS.map((option, idx) => (
+                <details key={option.name} open={idx === 0} className="group">
+                  <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between py-3 font-display text-lg text-ink">
+                    <span>{option.name}</span>
+                    <span aria-hidden="true" className="text-drive group-open:rotate-180">▾</span>
+                  </summary>
+                  <p className="pb-4 text-base leading-relaxed text-ink/80">
+                    {option.detail}
+                  </p>
+                </details>
+              ))}
+            </div>
+            <div className="mt-8 hidden gap-6 sm:grid-cols-2 md:grid lg:grid-cols-4">
               {SYSTEM_OPTIONS.map((option) => (
                 <div
                   key={option.name}

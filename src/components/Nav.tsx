@@ -22,7 +22,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b border-ink/15 bg-paper text-ink shadow-[0_1px_0_rgba(19,35,29,0.08)] transition-colors duration-300"
+      className="fixed inset-x-0 top-0 z-50 w-full max-w-[100vw] border-b border-ink/15 bg-paper text-ink shadow-[0_1px_0_rgba(19,35,29,0.08)] transition-colors duration-300"
       style={
         open
           ? { background: "var(--color-night)", color: "var(--color-pale)" }
@@ -36,7 +36,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
         Skip to lift options
       </a>
 
-      <div className="flex h-16 items-center justify-between gap-6 px-5 md:h-[72px] md:px-12">
+      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-5 md:h-[72px] md:gap-6 md:px-12">
         <a
           href={routeHref("/")}
           aria-label={`${COMPANY.name}, home`}

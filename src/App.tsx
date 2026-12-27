@@ -86,25 +86,25 @@ function HomeDirectory() {
     <section
       data-tone="nil"
       aria-label="Explore PDN Elevators"
-      className="border-t border-ink/15 bg-nil px-5 py-20 md:px-12 md:py-24"
+      className="border-t border-ink/15 bg-nil px-4 py-10 sm:px-5 md:px-12 md:py-24"
     >
       <div className="mx-auto max-w-[1500px]">
         <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
           Explore the site
         </p>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 md:mt-6 md:gap-6 lg:grid-cols-4">
           {HOME_PAGES.map((page) => (
             <a
               key={page.path}
               href={routeHref(page.path)}
-              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-white p-6 transition-colors hover:border-ink"
+              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-white p-5 transition-colors hover:border-ink md:p-6"
             >
               <div>
                 <span className="font-mono text-xs tabular-nums text-door">{page.code}</span>
-                <h2 className="mt-3 font-display text-xl leading-tight">{page.title}</h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink/75">{page.summary}</p>
+                <h2 className="mt-2 font-display text-2xl leading-tight md:mt-3 md:text-xl">{page.title}</h2>
+                <p className="mt-2 text-base leading-relaxed text-ink/75 md:mt-2.5 md:text-sm">{page.summary}</p>
               </div>
-              <span className="mt-6 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
+              <span className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink md:mt-6">
                 Open page
               </span>
             </a>

@@ -62,6 +62,17 @@ export function Build() {
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false,
   );
+  const [compactScroll, setCompactScroll] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 768 : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setCompactScroll(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     if (staticView) return;
@@ -72,15 +83,16 @@ export function Build() {
     let tops: number[] = [];
     let dark = -1;
 
-    /** Room for the model: beside the text on wide screens, above the current step's text on narrow ones. */
+    /** Room for the model: beside the text on wide screens, centred above the text on narrow ones. */
     const safeAt = (s: number): Box => {
       const { w, h, wide } = view;
       if (wide) return { x: w * 0.4, y: 84, w: w * 0.505, h: h - 84 - 30 };
       const i = Math.min(END, Math.floor(s));
-      const from = tops[i] ?? h * 0.6;
+      const from = tops[i] ?? h * 0.58;
       const to = tops[i + 1] ?? from;
       const top = from + (to - from) * smooth(ramp(s - i, 0.3, 0.7));
-      return { x: 6, y: 66, w: w - 40, h: Math.max(h * 0.3, top - 40 - 66) };
+      const padX = 16;
+      return { x: padX, y: 68, w: w - padX * 2, h: Math.max(h * 0.32, top - 24 - 68) };
     };
 
     const onFrame = ({ s, night, focus, locate }: Frame) => {
@@ -225,21 +237,23 @@ export function Build() {
   }, [staticView]);
 
   const title =
-    "font-display text-[clamp(1.35rem,6vw,2.5rem)] leading-[1.04] tracking-[-0.015em] wide:text-[clamp(1.6rem,min(3.5vw,7.4vh),3.5rem)]";
+    "font-display text-[clamp(1.25rem,5.5vw,1.65rem)] leading-[1.06] tracking-[-0.015em] wide:text-[clamp(1.6rem,min(3.5vw,7.4vh),3.5rem)]";
   const text =
-    "mt-3 max-w-[42ch] text-[0.95rem] leading-snug wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] short:mt-3 short:text-[0.95rem] short:leading-snug";
+    "mt-3 max-w-[42ch] text-base leading-snug wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] short:mt-3 short:text-[0.95rem] short:leading-snug";
 
   if (!supported || staticView) {
     return (
-      <section id="build" data-tone="paper" className="bg-paper px-5 pb-20 pt-28 text-ink md:px-12">
-        <div className="mx-auto grid max-w-[1500px] items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h1 className="font-display text-[clamp(2.2rem,5vw,5rem)] leading-[0.98] tracking-[-0.02em]">
+      <section id="build" data-tone="paper" className="bg-paper px-4 pb-12 pt-24 text-ink sm:px-5 md:px-12 md:pb-20 md:pt-28">
+        <div className="mx-auto grid max-w-[1500px] items-center gap-8 lg:grid-cols-2 lg:gap-10">
+          <div className="min-w-0">
+            <h1 className="font-display text-[clamp(1.45rem,6.5vw,2rem)] leading-[1.06] tracking-[-0.02em] md:text-[clamp(2.5rem,5vw,5rem)] md:leading-[0.98]">
               {HERO.title}
             </h1>
-            <p className="mt-6 max-w-[40ch] text-lg text-ink/85">{HERO.still}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#/planner" className="doors">
+            <p className="mt-4 max-w-[40ch] text-base leading-relaxed text-ink/85 md:mt-6 md:text-lg">
+              {HERO.still}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4 md:mt-8">
+              <a href="#/planner" className="doors min-h-[44px]">
                 Explore lift options
               </a>
               {supported && (
@@ -256,20 +270,20 @@ export function Build() {
           <img
             src={still}
             alt="The parts of a lift, pulled apart: machine, car frame, cabin, doors, counterweight and rails."
-            className="w-full rounded-[3px] border border-ink/15 bg-nil/40"
+            className="mx-auto w-full max-w-[540px] rounded-[3px] border border-ink/15 bg-nil/40 lg:max-w-none"
           />
         </div>
-        <ol className="mx-auto mt-16 grid max-w-[1500px] gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mx-auto mt-10 grid max-w-[1500px] gap-4 md:mt-16 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {STEPS.slice(0, 6).map((step, idx) => (
             <li
               key={step.name}
-              className="rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-6"
+              className="rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 md:p-6"
             >
               <span className="font-mono text-xs font-semibold text-drive">
                 0{idx + 1}
               </span>
               <h2 className="mt-2 font-display text-2xl leading-tight">{step.title}</h2>
-              <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-ink/80">
+              <p className="mt-2.5 max-w-[42ch] text-base leading-relaxed text-ink/80 md:text-sm">
                 {step.text}
               </p>
             </li>
@@ -286,7 +300,7 @@ export function Build() {
       data-tone="day"
       aria-label="How a lift goes together"
       className="scene relative"
-      style={{ height: `${SCREENS * 100 + 100}vh` }}
+      style={{ height: `${Math.round(SCREENS * (compactScroll ? 65 : 100) + 100)}vh` }}
     >
       <div ref={pin} className="sticky top-0 h-svh overflow-hidden">
         <canvas
@@ -338,16 +352,16 @@ export function Build() {
             ref={(el) => {
               blocks.current[0] = el;
             }}
-            className="absolute inset-0 flex flex-col justify-end px-5 pb-7 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-0 short:pt-14"
+            className="absolute inset-0 flex flex-col justify-end px-4 pb-6 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-0 short:pt-14"
           >
             <div className="words max-w-full">
-              <h1 className="font-display text-[clamp(1.55rem,7.4vw,3rem)] leading-[1.02] tracking-[-0.02em] wide:text-[clamp(1.8rem,min(4.9vw,11vh),5.6rem)] wide:leading-[0.98] short:text-[2.1rem]">
+              <h1 className="font-display text-[clamp(1.45rem,6.5vw,2rem)] leading-[1.06] tracking-[-0.02em] wide:text-[clamp(1.8rem,min(4.9vw,11vh),5.6rem)] wide:leading-[0.98] short:text-[1.7rem]">
                 {HERO.title}
               </h1>
-              <p className="mt-3 max-w-[36ch] text-[0.95rem] leading-snug wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] wide:leading-normal short:mt-3 short:text-[0.95rem] short:leading-snug">
+              <p className="mt-3 max-w-[36ch] text-base leading-snug wide:mt-6 wide:text-[clamp(1.0625rem,1.25vw,1.5rem)] wide:leading-normal short:mt-2 short:text-[0.875rem] short:leading-snug">
                 {HERO.text}
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 wide:mt-8 short:mt-4 short:gap-x-4">
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 wide:mt-8 short:mt-3 short:gap-x-4">
                 <a href="#/planner" className="doors">
                   Explore lift options
                 </a>
@@ -374,7 +388,7 @@ export function Build() {
                 blocks.current[i + 1] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute inset-0 flex flex-col justify-end px-5 pb-7 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-[4vw] short:pt-14"
+              className="absolute inset-0 flex flex-col justify-end px-4 pb-6 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-[4vw] short:pt-14"
             >
               <div className="words">
                 <h2 className={title}>{step.title}</h2>

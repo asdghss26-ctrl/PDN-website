@@ -97,7 +97,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
     <section
       id="plan"
       data-tone="paper"
-      className="min-h-[calc(100svh-10rem)] bg-paper px-5 pb-14 pt-24 text-ink md:px-12 md:pb-20 md:pt-28"
+      className="min-h-[calc(100svh-10rem)] bg-paper px-4 pb-10 pt-24 text-ink sm:px-5 md:px-12 md:pb-20 md:pt-28"
     >
       {/* Print-only specification sheet for Export PDF */}
       <div className="print-only hidden space-y-6 p-6">
@@ -153,15 +153,15 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
         </div>
       </div>
 
-      <div className="no-print mx-auto grid max-w-[1500px] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:items-start">
+      <div className="no-print mx-auto grid max-w-[1500px] gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:items-start">
         <div className="min-w-0">
           <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
             Lift options
           </p>
-          <h2 className="mt-2 max-w-[16ch] font-display text-[clamp(1.45rem,5.5vw,3rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
+          <h2 className="mt-2 max-w-[16ch] font-display text-[clamp(1.4rem,6vw,2rem)] leading-[1.06] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)] md:leading-[1.04]">
             Plan a lift for your building
           </h2>
-          <p className="mt-2.5 max-w-[38ch] text-sm leading-relaxed text-ink/80 md:text-base">
+          <p className="mt-2.5 max-w-[38ch] text-base leading-relaxed text-ink/80">
             Select your building type, compare lift options, enter shaft dimensions and export a specification PDF.
           </p>
 
@@ -169,11 +169,11 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
             <legend className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
               Where will the lift be used?
             </legend>
-            <div className="mt-2.5 divide-y divide-ink/15 border-y border-ink/15">
+            <div className="mt-2.5 grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-ink/15 lg:border-y lg:border-ink/15">
               {LIFT_USES.map((item) => {
                 const active = use === item.id;
                 return (
-                  <label key={item.id} className="relative block cursor-pointer">
+                  <label key={item.id} className="relative block min-w-0 cursor-pointer">
                     <input
                       type="radio"
                       name="lift-use"
@@ -183,12 +183,12 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                     />
                     <span
                       className={cn(
-                        "flex min-h-[46px] items-center justify-between gap-4 px-3 py-2 text-sm font-medium leading-snug transition-colors",
-                        "hover:bg-nil peer-checked:bg-drive peer-checked:text-white",
+                        "flex h-full min-h-[48px] items-center justify-between gap-2 rounded-[3px] border border-ink/15 bg-white px-2.5 py-2 text-xs font-medium leading-snug transition-colors sm:px-3 sm:text-sm lg:min-h-[46px] lg:rounded-none lg:border-0 lg:bg-transparent lg:gap-4",
+                        "hover:bg-nil peer-checked:border-drive peer-checked:bg-drive peer-checked:text-white",
                         "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-[-3px] peer-focus-visible:outline-drive",
                       )}
                     >
-                      <span>{item.name}</span>
+                      <span className="min-w-0 break-words">{item.name}</span>
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -267,7 +267,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                   aria-selected={tab === t.id}
                   onClick={() => setTab(t.id)}
                   className={cn(
-                    "min-h-[36px] rounded-full border px-3.5 text-xs font-semibold transition-colors",
+                    "min-h-[44px] rounded-full border px-3.5 text-xs font-semibold transition-colors md:min-h-[36px]",
                     tab === t.id
                       ? "border-drive bg-drive text-white"
                       : "border-ink/20 bg-white text-ink/80 hover:border-ink",
@@ -415,17 +415,30 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
               )}
 
               {tab === "systems" && (
-                <div className="grid gap-3.5 sm:grid-cols-2">
-                  {SYSTEM_OPTIONS.map((opt) => (
-                    <div
-                      key={opt.name}
-                      className="rounded-[3px] border border-ink/15 bg-paper p-3.5"
-                    >
-                      <p className="text-xs font-semibold text-drive uppercase">{opt.name}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-ink/80">{opt.detail}</p>
-                    </div>
-                  ))}
-                </div>
+                <>
+                  <div className="divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+                    {SYSTEM_OPTIONS.map((opt, idx) => (
+                      <details key={opt.name} open={idx === 0} className="group">
+                        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between py-3 text-sm font-semibold text-drive">
+                          <span>{opt.name}</span>
+                          <span aria-hidden="true" className="text-ink/60 group-open:rotate-180">▾</span>
+                        </summary>
+                        <p className="pb-3.5 text-base leading-relaxed text-ink/80">{opt.detail}</p>
+                      </details>
+                    ))}
+                  </div>
+                  <div className="hidden gap-3.5 sm:grid-cols-2 md:grid">
+                    {SYSTEM_OPTIONS.map((opt) => (
+                      <div
+                        key={opt.name}
+                        className="rounded-[3px] border border-ink/15 bg-paper p-3.5"
+                      >
+                        <p className="text-xs font-semibold text-drive uppercase">{opt.name}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-ink/80">{opt.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </>
               )}
 
               {tab === "samples" && sampleModels.length > 0 && (

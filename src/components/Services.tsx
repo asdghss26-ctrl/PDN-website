@@ -63,23 +63,23 @@ export function Services({ items }: Props) {
     <section
       id="services"
       data-tone="paper"
-      className="bg-paper px-5 pb-16 pt-24 text-ink md:px-12 md:pb-20 md:pt-28"
+      className="bg-paper px-4 pb-10 pt-24 text-ink sm:px-5 md:px-12 md:pb-20 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-ink/15 pb-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-ink/15 pb-6 md:pb-8">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Services &amp; Support
             </p>
-            <h2 className="mt-2.5 max-w-[20ch] font-display text-[clamp(1.4rem,5.4vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
+            <h2 className="mt-2 max-w-[20ch] font-display text-[clamp(1.35rem,5.8vw,2rem)] leading-[1.06] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)] md:leading-[1.04]">
               Installation, maintenance and modernisation
             </h2>
-            <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink/80 md:text-base">
+            <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80">
               New lift installations, regular maintenance and upgrades for residential, commercial, hospital and industrial buildings from our Chennai workshop.
             </p>
           </div>
           <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:gap-4">
-            <a href={routeHref("/contact")} className="doors w-full sm:w-auto">
+            <a href={routeHref("/contact")} className="doors min-h-[44px] w-full sm:w-auto">
               Request a service quote
             </a>
             <a
@@ -91,7 +91,63 @@ export function Services({ items }: Props) {
           </div>
         </div>
 
-        <ul className="mt-10 grid gap-6 lg:grid-cols-3">
+        {/* Mobile accordion for Services */}
+        <div className="mt-6 divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+          {items.map((service, idx) => {
+            const meta = SERVICE_META[service.name];
+            return (
+              <details key={service.name} open={idx === 0} className="group bg-white px-4">
+                <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 font-display text-lg text-ink">
+                  <span className="flex items-center gap-2.5">
+                    {meta && (
+                      <span className="font-mono text-xs font-semibold text-drive">
+                        {meta.code}
+                      </span>
+                    )}
+                    <span>{service.name}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-drive group-open:rotate-180">
+                    ▾
+                  </span>
+                </summary>
+                <div className="space-y-3 pb-5 pt-1">
+                  {meta?.image && (
+                    <img
+                      src={meta.image}
+                      alt={meta.alt}
+                      width={800}
+                      height={600}
+                      decoding="sync"
+                      className="h-44 w-full rounded-[3px] object-cover"
+                    />
+                  )}
+                  <p className="text-base leading-relaxed text-ink/80">
+                    {withoutMaintenanceCaveat(service.detail)}
+                  </p>
+                  {meta && (
+                    <ul className="space-y-1.5 border-t border-ink/15 pt-3 text-sm text-ink/85">
+                      {meta.highlights.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2">
+                          <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-drive" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <a
+                    href={routeHref("/contact")}
+                    className="inline-flex min-h-[44px] items-center border-b-2 border-drive text-sm font-semibold text-drive"
+                  >
+                    Enquire about {service.name.toLowerCase()} →
+                  </a>
+                </div>
+              </details>
+            );
+          })}
+        </div>
+
+        {/* Desktop 3-column Services grid */}
+        <ul className="mt-10 hidden gap-6 md:grid lg:grid-cols-3">
           {items.map((service) => {
             const meta = SERVICE_META[service.name];
             return (

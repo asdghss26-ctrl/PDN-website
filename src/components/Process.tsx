@@ -17,19 +17,19 @@ export function Process() {
     <section
       id="process"
       data-tone="nil"
-      className="border-t border-ink/15 bg-nil px-5 pb-16 pt-14 md:px-12 md:pb-24 md:pt-16"
+      className="border-t border-ink/15 bg-nil px-4 pb-10 pt-10 sm:px-5 md:px-12 md:pb-24 md:pt-16"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4 md:gap-y-5">
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Engineering workflow
             </p>
-            <h2 className="mt-2.5 max-w-[18ch] font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.04] tracking-[-0.015em]">
+            <h2 className="mt-2 max-w-[18ch] font-display text-2xl leading-[1.06] tracking-[-0.015em] md:mt-2.5 md:text-[clamp(1.75rem,3.4vw,2.75rem)] md:leading-[1.04]">
               From enquiry to installation and support
             </h2>
           </div>
-          <p className="max-w-[46ch] pb-1 text-sm leading-relaxed text-ink/80 md:text-[0.98rem]">
+          <p className="max-w-[46ch] pb-1 text-base leading-relaxed text-ink/80 md:text-[0.98rem]">
             {COMPANY.fullName} manufactures passenger and goods lifts in Chennai for homeowners and operators of hotels, hospitals, offices, shops, factories and warehouses.
           </p>
         </div>

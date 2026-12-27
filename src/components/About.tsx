@@ -93,18 +93,18 @@ export function About({ tone = "paper" }: Props) {
       id="about"
       data-tone={tone}
       className={cn(
-        "min-h-[calc(100svh-10rem)] px-5 pb-16 text-ink md:px-12 md:pb-24",
+        "min-h-[calc(100svh-10rem)] px-4 pb-10 text-ink sm:px-5 md:px-12 md:pb-24",
         tone === "nil" ? "bg-nil pt-20 md:pt-24" : "bg-paper pt-24 md:pt-28",
       )}
     >
       <div className="mx-auto max-w-[1500px]">
         {/* Consistent page heading style */}
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-5 md:pb-6">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               About
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.35rem,5.2vw,2.5rem)] leading-[1.04] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)]">
+            <h2 className="mt-2 font-display text-[clamp(1.35rem,5.8vw,2rem)] leading-[1.06] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)] md:leading-[1.04]">
               {COMPANY.fullName}
             </h2>
           </div>
@@ -124,7 +124,7 @@ export function About({ tone = "paper" }: Props) {
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors",
+                    "min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px]",
                     selected
                       ? "border-drive bg-drive text-white"
                       : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink",
@@ -143,7 +143,7 @@ export function About({ tone = "paper" }: Props) {
             <div>
               <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
                 <div>
-                  <h3 className="max-w-[22ch] font-display text-xl leading-tight md:text-3xl">
+                  <h3 className="max-w-[22ch] font-display text-2xl leading-tight md:text-3xl">
                     Reliable, customized elevator solutions engineered for safety.
                   </h3>
                   <div className="mt-5 flex flex-wrap items-center gap-4">
@@ -160,7 +160,7 @@ export function About({ tone = "paper" }: Props) {
                 </div>
 
                 <div>
-                  <p className="text-[0.98rem] leading-relaxed text-ink/85">
+                  <p className="text-base leading-relaxed text-ink/85">
                     {ABOUT_SUMMARY}
                   </p>
                 </div>

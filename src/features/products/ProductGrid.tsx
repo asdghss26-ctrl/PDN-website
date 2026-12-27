@@ -13,7 +13,13 @@ interface Props {
   compactTop?: boolean;
 }
 
-const PAGE_SIZE = 12;
+const DESKTOP_PAGE_SIZE = 12;
+const MOBILE_PAGE_SIZE = 6;
+
+const getInitialPageSize = () =>
+  typeof window !== "undefined" && window.innerWidth < 768
+    ? MOBILE_PAGE_SIZE
+    : DESKTOP_PAGE_SIZE;
 
 const CATEGORY_NAMES: Record<UseId, string> = Object.fromEntries(
   LIFT_USES.map((item) => [item.id, item.name]),
@@ -24,7 +30,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
   const [selected, setSelected] = useState<Product | null>(null);
   const [activeFilter, setActiveFilter] = useState<UseId | "all">(initialFilter);
   const [query, setQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(getInitialPageSize);
   const closeDetails = useCallback(() => setSelected(null), []);
 
   useEffect(() => {
@@ -32,7 +38,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
   }, [initialFilter]);
 
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(getInitialPageSize());
   }, [activeFilter, query, category]);
 
   const effectiveCategory = category ?? (activeFilter === "all" ? undefined : activeFilter);
@@ -105,7 +111,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
           <button
             type="button"
             onClick={() => setActiveFilter("all")}
-            className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+            className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
               activeFilter === "all"
                 ? "border-drive bg-drive text-white"
                 : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
@@ -120,7 +126,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                 key={u.id}
                 type="button"
                 onClick={() => setActiveFilter(u.id)}
-                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors ${
+                className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
                   activeFilter === u.id
                     ? "border-drive bg-drive text-white"
                     : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
@@ -175,7 +181,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                         height={product.photos[0].height}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] sm:h-auto sm:aspect-[4/3]"
                       />
                     </button>
                   )}
@@ -198,7 +204,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                     </div>
                   )}
                   {product.description && (
-                    <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-ink/80">
+                    <p className="mt-2.5 line-clamp-2 flex-1 text-base leading-relaxed text-ink/80 md:line-clamp-3 md:text-sm">
                       {product.description}
                     </p>
                   )}
@@ -219,7 +225,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
             <div className="mt-10 flex justify-center">
               <button
                 type="button"
-                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                onClick={() => setVisibleCount((c) => c + getInitialPageSize())}
                 className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-drive bg-drive px-6 text-sm font-semibold text-white transition-colors hover:border-ink hover:bg-ink"
               >
                 Load more ({remaining} remaining)

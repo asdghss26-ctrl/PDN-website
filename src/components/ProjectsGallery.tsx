@@ -12,7 +12,7 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
     <section
       id="projects"
       data-tone="paper"
-      className="border-t border-ink/15 bg-paper px-5 py-16 text-ink md:px-12 md:py-20"
+      className="border-t border-ink/15 bg-paper px-4 py-10 text-ink sm:px-5 md:px-12 md:py-20"
     >
       <div className="mx-auto max-w-[1500px]">
         {projects.length > 0 && (
@@ -20,10 +20,10 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Projects
             </p>
-            <h2 className="mt-2.5 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">
+            <h2 className="mt-2 font-display text-2xl leading-[1.08] tracking-[-0.015em] md:mt-2.5 md:text-[clamp(1.75rem,3.2vw,2.75rem)] md:leading-[1.05]">
               Completed installations
             </h2>
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 md:mt-10 md:gap-6 lg:grid-cols-3">
               {projects.map((project) => (
                 <li
                   key={project.title}
