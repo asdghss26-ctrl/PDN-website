@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { HERO, SERVICES, type UseId } from "./content";
 import { About } from "./components/About";
 import { Build } from "./components/Build";
@@ -94,19 +94,37 @@ function HomeDirectory() {
           Explore the site
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3 md:mt-6 md:gap-6 lg:grid-cols-4">
-          {HOME_PAGES.map((page) => (
+          {HOME_PAGES.map((page, idx) => (
             <a
               key={page.path}
               href={routeHref(page.path)}
-              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-white p-3.5 transition-colors hover:border-ink md:p-6"
+              style={{ "--i": idx } as CSSProperties}
+              className="about-stagger-in group flex flex-col justify-between rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-md active:scale-[0.98] md:p-6"
             >
               <div>
-                <span className="font-mono text-xs tabular-nums text-door">{page.code}</span>
-                <h2 className="mt-1.5 font-display text-base leading-tight md:mt-3 md:text-xl">{page.title}</h2>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink/75 md:mt-2.5 md:line-clamp-none md:text-sm">{page.summary}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-[2px] bg-nil px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-drive">
+                    {page.code}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-sm text-drive/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-drive"
+                  >
+                    →
+                  </span>
+                </div>
+                <h2 className="mt-2.5 font-display text-base leading-tight text-ink md:mt-3.5 md:text-xl">
+                  {page.title}
+                </h2>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink/75 md:mt-2.5 md:line-clamp-none md:text-sm">
+                  {page.summary}
+                </p>
               </div>
-              <span className="mt-2 inline-flex min-h-[44px] items-center text-xs font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink md:mt-6 md:text-sm">
-                Open →
+              <span className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-drive underline decoration-drive/30 underline-offset-4 transition-colors group-hover:text-ink group-hover:decoration-ink md:mt-5 md:text-sm">
+                Open page
+                <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
               </span>
             </a>
           ))}

@@ -44,15 +44,15 @@ export function MobileBottomNav({ activeRoute }: Props) {
         <a
           href={routeHref("/contact")}
           aria-current={activeRoute === "/contact" ? "page" : undefined}
-          className="flex min-h-[48px] flex-1 flex-col items-center justify-end pb-1.5 text-[11px] font-semibold text-drive"
+          className="flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-drive"
         >
           <span
             className={cn(
-              "-mt-6 mb-1 grid size-12 place-items-center rounded-full text-white ring-4 ring-paper shadow-md transition-colors",
+              "grid size-9 place-items-center rounded-full text-white shadow-sm transition-colors",
               activeRoute === "/contact" ? "bg-ink" : "bg-drive",
             )}
           >
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <rect x="4" y="5" width="16" height="15" rx="2" />
               <path d="M8 3v4M16 3v4M4 10h16M9 14h2M13 14h2M9 17h2" strokeLinecap="round" />
             </svg>

@@ -352,7 +352,7 @@ export function Build() {
             ref={(el) => {
               blocks.current[0] = el;
             }}
-            className="absolute inset-0 flex flex-col justify-end px-4 pb-6 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-0 short:pt-14"
+            className="absolute inset-0 flex flex-col justify-end px-4 pb-20 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-0 short:pt-14"
           >
             <div className="words max-w-full">
               <h1 className="font-display text-[clamp(1.45rem,6.5vw,2rem)] leading-[1.06] tracking-[-0.02em] wide:text-[clamp(1.8rem,min(4.9vw,11vh),5.6rem)] wide:leading-[0.98] short:text-[1.7rem]">
@@ -388,7 +388,7 @@ export function Build() {
                 blocks.current[i + 1] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute inset-0 flex flex-col justify-end px-4 pb-6 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-[4vw] short:pt-14"
+              className="absolute inset-0 flex flex-col justify-end px-4 pb-20 wide:justify-center wide:pb-0 wide:pl-12 wide:pr-[4vw] short:pt-14"
             >
               <div className="words">
                 <h2 className={title}>{step.title}</h2>
