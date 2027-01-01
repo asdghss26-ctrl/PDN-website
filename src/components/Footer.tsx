@@ -4,9 +4,9 @@ import { Logo } from "./Logo";
 
 export function Footer({ activeRoute: _activeRoute }: { activeRoute: RoutePath }) {
   return (
-    <footer data-tone="night" className="bg-night px-4 pb-20 pt-6 text-pale sm:px-5 md:px-12 md:py-16">
+    <footer data-tone="night" className="bg-night px-4 pb-20 pt-6 text-pale sm:px-5 md:px-12 md:py-8">
       <div className="mx-auto max-w-[1500px]">
-        <div className="grid grid-cols-2 gap-5 border-b border-pale/15 pb-5 md:gap-10 md:pb-12 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-5 border-b border-pale/15 pb-5 md:gap-8 md:pb-6 lg:grid-cols-4">
           <div className="col-span-2">
             <a href={routeHref("/")} aria-label={`${COMPANY.name}, home`} className="inline-flex min-h-[44px] items-center">
               <Logo />
@@ -37,7 +37,7 @@ export function Footer({ activeRoute: _activeRoute }: { activeRoute: RoutePath }
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-4 md:pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-4 md:pt-5">
           <p className="text-xs text-pale/80 md:text-sm">
             © {new Date().getFullYear()} {COMPANY.name}
           </p>
