@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { COMPANY, NAV } from "../content";
 import { routeHref, type RoutePath } from "../lib/router";
 import { cn } from "../utils/cn";
@@ -74,37 +74,92 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
 
         <button
           type="button"
-          className="-mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-sm font-semibold tracking-wide uppercase md:hidden"
+          className="-mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-2 text-xs font-semibold tracking-wider uppercase md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Close" : "Menu"}
+          <span>{open ? "Close" : "Menu"}</span>
+          <span aria-hidden="true" className="flex w-4 flex-col gap-1">
+            <span
+              className={cn(
+                "h-0.5 w-full bg-current transition-transform duration-200",
+                open && "translate-y-1.5 rotate-45",
+              )}
+            />
+            <span
+              className={cn(
+                "h-0.5 w-full bg-current transition-opacity duration-200",
+                open && "opacity-0",
+              )}
+            />
+            <span
+              className={cn(
+                "h-0.5 w-full bg-current transition-transform duration-200",
+                open && "-translate-y-1.5 -rotate-45",
+              )}
+            />
+          </span>
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-sand-border bg-card px-5 pb-8 pt-2 text-ink md:hidden">
-          <ul>
-            {NAV.map((item) => (
-              <li key={item.href} className="border-b border-sand-border">
-                <a
-                  href={item.href}
-                  aria-current={activeRoute === item.path ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-[44px] items-center py-3 font-display text-2xl",
-                    activeRoute === item.path && "text-drive",
-                  )}
-                  onClick={() => setOpen(false)}
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="about-panel-in flex min-h-[calc(100svh-4rem)] flex-col justify-between border-t border-sand-border bg-card px-5 pb-24 pt-4 text-ink md:hidden"
+        >
+          <ul className="divide-y divide-sand-border">
+            {NAV.map((item, idx) => {
+              const active = activeRoute === item.path;
+              return (
+                <li
+                  key={item.href}
+                  style={{ "--i": idx } as CSSProperties}
+                  className="about-stagger-in"
                 >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-            <li className="pt-5">
-              <p className="text-sm text-muted">{COMPANY.location}</p>
-            </li>
+                  <a
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-[52px] items-center justify-between py-3 font-display text-xl transition-colors",
+                      active ? "text-drive" : "text-ink hover:text-drive",
+                    )}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="font-mono text-xs font-semibold text-muted">
+                        0{idx + 1}
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-base text-drive">
+                      →
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
+
+          <div className="mt-6 space-y-3 border-t border-sand-border pt-5">
+            <a
+              href={routeHref("/contact")}
+              onClick={() => setOpen(false)}
+              className="doors w-full"
+            >
+              Request a quote
+            </a>
+            <div className="flex items-center justify-between text-xs text-muted">
+              <span>{COMPANY.location}</span>
+              <a
+                href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
+                className="font-semibold text-drive underline underline-offset-4"
+              >
+                {COMPANY.phone}
+              </a>
+            </div>
+          </div>
         </nav>
       )}
     </header>
