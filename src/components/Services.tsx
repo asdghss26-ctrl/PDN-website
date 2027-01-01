@@ -66,7 +66,7 @@ export function Services({ items }: Props) {
       className="bg-paper px-4 pb-10 pt-24 text-ink sm:px-5 md:px-12 md:pb-20 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-ink/15 pb-6 md:pb-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-sand-border pb-6 md:pb-8">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Services &amp; Support
@@ -74,7 +74,7 @@ export function Services({ items }: Props) {
             <h2 className="mt-2 max-w-[20ch] font-display text-[clamp(1.35rem,5.8vw,2rem)] leading-[1.06] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)] md:leading-[1.04]">
               Installation, maintenance and modernisation
             </h2>
-            <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80">
+            <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-muted">
               New lift installations, regular maintenance and upgrades for residential, commercial, hospital and industrial buildings from our Chennai workshop.
             </p>
           </div>
@@ -84,7 +84,7 @@ export function Services({ items }: Props) {
             </a>
             <a
               href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[3px] border-2 border-ink/25 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[3px] border-2 border-sand-border bg-card px-4 text-sm font-semibold text-ink transition-colors hover:border-ink sm:w-auto"
             >
               Call {COMPANY.phone}
             </a>
@@ -92,11 +92,11 @@ export function Services({ items }: Props) {
         </div>
 
         {/* Mobile accordion for Services */}
-        <div className="mt-6 divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+        <div className="mt-6 divide-y divide-sand-border border-y border-sand-border md:hidden">
           {items.map((service, idx) => {
             const meta = SERVICE_META[service.name];
             return (
-              <details key={service.name} open={idx === 0} className="group bg-white px-4">
+              <details key={service.name} open={idx === 0} className="group bg-card px-4">
                 <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 font-display text-lg text-ink">
                   <span className="flex items-center gap-2.5">
                     {meta && (
@@ -121,11 +121,11 @@ export function Services({ items }: Props) {
                       className="h-44 w-full rounded-[3px] object-cover"
                     />
                   )}
-                  <p className="text-base leading-relaxed text-ink/80">
+                  <p className="text-base leading-relaxed text-muted">
                     {withoutMaintenanceCaveat(service.detail)}
                   </p>
                   {meta && (
-                    <ul className="space-y-1.5 border-t border-ink/15 pt-3 text-sm text-ink/85">
+                    <ul className="space-y-1.5 border-t border-sand-border pt-3 text-sm text-muted">
                       {meta.highlights.map((pt) => (
                         <li key={pt} className="flex items-start gap-2">
                           <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-drive" />
@@ -153,10 +153,10 @@ export function Services({ items }: Props) {
             return (
               <li
                 key={service.name}
-                className="group flex flex-col overflow-hidden rounded-[3px] border border-ink/15 bg-white transition-colors hover:border-ink"
+                className="group flex flex-col overflow-hidden rounded-[3px] border border-sand-border bg-card transition-colors hover:border-ink"
               >
                 {meta?.image && (
-                  <div className="overflow-hidden border-b border-ink/15 bg-nil/40">
+                  <div className="overflow-hidden border-b border-sand-border bg-nil/40">
                     <img
                       src={meta.image}
                       alt={meta.alt}
@@ -174,7 +174,7 @@ export function Services({ items }: Props) {
                       <span className="font-mono text-xs font-semibold text-drive">
                         {meta.code}
                       </span>
-                      <span className="rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-ink/80 uppercase">
+                      <span className="rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-muted uppercase">
                         {meta.tag}
                       </span>
                     </div>
@@ -183,12 +183,12 @@ export function Services({ items }: Props) {
                   <h3 className="mt-3 font-display text-2xl leading-tight">
                     {service.name}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
                     {withoutMaintenanceCaveat(service.detail)}
                   </p>
 
                   {meta && (
-                    <ul className="mt-5 space-y-2 border-t border-ink/15 pt-4 text-sm text-ink/85">
+                    <ul className="mt-5 space-y-2 border-t border-sand-border pt-4 text-sm text-muted">
                       {meta.highlights.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
                           <span
@@ -216,13 +216,13 @@ export function Services({ items }: Props) {
         </ul>
 
         {/* Service coverage & engineering support strip */}
-        <dl className="mt-10 grid gap-5 rounded-[3px] border border-ink/15 bg-nil p-6 sm:grid-cols-3">
+        <dl className="mt-10 grid gap-5 rounded-[3px] border border-sand-border bg-nil p-6 sm:grid-cols-3">
           <div>
             <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
               Manufacturing Hub
             </dt>
             <dd className="mt-1.5 font-display text-lg">Chennai, Tamil Nadu</dd>
-            <p className="mt-1 text-xs text-ink/75">
+            <p className="mt-1 text-xs text-muted">
               Custom fabrication for residential, commercial &amp; industrial lifts.
             </p>
           </div>
@@ -231,7 +231,7 @@ export function Services({ items }: Props) {
               Maintenance Coverage
             </dt>
             <dd className="mt-1.5 font-display text-lg">4 Southern States</dd>
-            <p className="mt-1 text-xs text-ink/75">
+            <p className="mt-1 text-xs text-muted">
               {COMPANY.maintenanceStates}.
             </p>
           </div>
@@ -240,7 +240,7 @@ export function Services({ items }: Props) {
               Direct Engineering Desk
             </dt>
             <dd className="mt-1.5 font-display text-lg">{COMPANY.phone}</dd>
-            <p className="mt-1 text-xs text-ink/75">
+            <p className="mt-1 text-xs text-muted">
               {COMPANY.email} · {COMPANY.pricing}
             </p>
           </div>

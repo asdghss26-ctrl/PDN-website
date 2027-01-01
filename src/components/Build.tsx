@@ -15,8 +15,8 @@ const POWER = 7;
 const RIDE = 8;
 
 type Rgb = [number, number, number];
-const DAY: { scene: Rgb; ink: Rgb } = { scene: [238, 244, 238], ink: [19, 35, 29] };
-const NIGHT: { scene: Rgb; ink: Rgb } = { scene: [224, 234, 226], ink: [19, 35, 29] };
+const DAY: { scene: Rgb; ink: Rgb } = { scene: [237, 227, 209], ink: [29, 26, 21] };
+const NIGHT: { scene: Rgb; ink: Rgb } = { scene: [237, 227, 209], ink: [29, 26, 21] };
 const mix = (a: Rgb, b: Rgb, k: number) =>
   `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(" ")})`;
 
@@ -91,8 +91,7 @@ export function Build() {
       const from = tops[i] ?? h * 0.58;
       const to = tops[i + 1] ?? from;
       const top = from + (to - from) * smooth(ramp(s - i, 0.3, 0.7));
-      const padX = 16;
-      return { x: padX, y: 68, w: w - padX * 2, h: Math.max(h * 0.32, top - 24 - 68) };
+      return { x: 0, y: 64, w, h: Math.max(h * 0.34, top - 16 - 64) };
     };
 
     const onFrame = ({ s, night, focus, locate }: Frame) => {
@@ -260,7 +259,7 @@ export function Build() {
                 <button
                   type="button"
                   onClick={() => setStaticView(false)}
-                  className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink/25 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                  className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-sand-border bg-card px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
                 >
                   Interactive 3D view
                 </button>
@@ -270,14 +269,14 @@ export function Build() {
           <img
             src={still}
             alt="The parts of a lift, pulled apart: machine, car frame, cabin, doors, counterweight and rails."
-            className="mx-auto w-full max-w-[540px] rounded-[3px] border border-ink/15 bg-nil/40 lg:max-w-none"
+            className="mx-auto w-full max-w-[540px] rounded-[3px] border border-sand-border bg-nil/40 lg:max-w-none"
           />
         </div>
         <ol className="mx-auto mt-10 grid max-w-[1500px] gap-4 md:mt-16 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {STEPS.slice(0, 6).map((step, idx) => (
             <li
               key={step.name}
-              className="rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 md:p-6"
+              className="rounded-[3px] border border-sand-border border-t-2 border-t-drive bg-card p-5 md:p-6"
             >
               <span className="font-mono text-xs font-semibold text-drive">
                 0{idx + 1}

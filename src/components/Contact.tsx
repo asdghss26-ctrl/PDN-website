@@ -18,7 +18,7 @@ export function Contact() {
         </h2>
 
         <div className="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <dl className="min-w-0 space-y-6 border-t border-ink/20 pt-7">
+          <dl className="min-w-0 space-y-6 border-t border-sand-border pt-7">
             <div>
               <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                 Based in
@@ -26,7 +26,7 @@ export function Contact() {
               <dd className="mt-1.5 font-display text-[clamp(1.35rem,2.2vw,1.9rem)] leading-none">
                 {COMPANY.city}
               </dd>
-              <p className="mt-2 text-sm text-ink/75">
+              <p className="mt-2 text-sm text-muted">
                 Tamil Nadu {COMPANY.pincode}, India
               </p>
             </div>
@@ -62,7 +62,7 @@ export function Contact() {
               <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                 Maintenance
               </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-ink/85">
+              <dd className="mt-1 text-sm leading-relaxed text-muted">
                 {COMPANY.maintenanceStates}
               </dd>
             </div>
@@ -71,19 +71,19 @@ export function Contact() {
               <dt className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                 Pricing
               </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-ink/85">
+              <dd className="mt-1 text-sm leading-relaxed text-muted">
                 {COMPANY.pricing}. Options vary by model.
               </dd>
             </div>
           </dl>
 
-          <div className="min-w-0 rounded-[3px] border border-ink/15 bg-white p-5 md:p-8">
+          <div className="min-w-0 rounded-[3px] border border-sand-border bg-card p-5 md:p-8">
             {ENQUIRY_FORM ? (
               <>
                 <h3 className="font-display text-2xl leading-tight md:text-3xl">
                   Request a quotation
                 </h3>
-                <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-ink/80">
+                <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-muted">
                   Share the building type, the lift use and whether you need a new installation, maintenance or modernisation.
                 </p>
                 <div className="mt-7">
@@ -98,15 +98,15 @@ export function Contact() {
                 <h3 className="mt-3 font-display text-xl leading-tight md:text-3xl">
                   What to tell us about your lift
                 </h3>
-                <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink/80">
+                <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-muted">
                   Pricing is by quotation on request. Share the building type, the lift use and whether you need a new installation, maintenance or modernisation.
                 </p>
-                <ul className="mt-6 grid gap-5 border-t border-ink/15 pt-6 sm:grid-cols-2">
+                <ul className="mt-6 grid gap-5 border-t border-sand-border pt-6 sm:grid-cols-2">
                   <li>
                     <h4 className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                       Building type
                     </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       Homes and villas, hotels, hospitals, offices, shops, factories and warehouses.
                     </p>
                   </li>
@@ -114,7 +114,7 @@ export function Contact() {
                     <h4 className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                       Lift use
                     </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       Passenger, home, hospital, goods, industrial and panoramic lifts, plus platforms, dumbwaiters and lift doors.
                     </p>
                   </li>
@@ -122,7 +122,7 @@ export function Contact() {
                     <h4 className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                       Service
                     </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       New installation, maintenance of existing systems, or modernisation of older lifts.
                     </p>
                   </li>
@@ -130,7 +130,7 @@ export function Contact() {
                     <h4 className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
                       Systems and finishes
                     </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       Hydraulic or AC traction drives, machine room or MRL, manual or automatic doors, and glass, stainless steel or mild steel. Options vary by model.
                     </p>
                   </li>
@@ -140,13 +140,13 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-ink/15 pt-8 md:mt-16 md:pt-10">
+        <div className="mt-10 border-t border-sand-border pt-8 md:mt-16 md:pt-10">
           <h3 className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
             Common questions
           </h3>
 
           {/* Mobile FAQ accordion */}
-          <div className="mt-4 divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+          <div className="mt-4 divide-y divide-sand-border border-y border-sand-border md:hidden">
             {FAQS.map((faq, idx) => (
               <details key={faq.question} open={idx === 0} className="group">
                 <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-base leading-snug text-ink">
@@ -155,20 +155,20 @@ export function Contact() {
                     ▾
                   </span>
                 </summary>
-                <p className="pb-4 text-base leading-relaxed text-ink/80">{faq.answer}</p>
+                <p className="pb-4 text-base leading-relaxed text-muted">{faq.answer}</p>
               </details>
             ))}
           </div>
 
           {/* Desktop FAQ list */}
-          <dl className="mt-5 hidden divide-y divide-ink/15 border-y border-ink/15 md:block">
+          <dl className="mt-5 hidden divide-y divide-sand-border border-y border-sand-border md:block">
             {FAQS.map((faq) => (
               <div
                 key={faq.question}
                 className="grid gap-2 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-8"
               >
                 <dt className="font-display text-base leading-tight">{faq.question}</dt>
-                <dd className="text-sm leading-relaxed text-ink/80">{faq.answer}</dd>
+                <dd className="text-sm leading-relaxed text-muted">{faq.answer}</dd>
               </div>
             ))}
           </dl>

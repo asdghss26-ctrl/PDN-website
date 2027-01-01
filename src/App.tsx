@@ -16,11 +16,11 @@ import { CERTIFICATIONS, PROJECTS, TESTIMONIALS } from "./lib/sections";
 import { routeHref, useRoute, type RoutePath } from "./lib/router";
 
 const BROWSER_BAR: Record<string, string> = {
-  day: "#eef4ee",
-  nil: "#eef4ee",
-  night: "#0c1916",
-  paper: "#eef4ee",
-  door: "#eef4ee",
+  day: "#ede3d1",
+  nil: "#ede3d1",
+  night: "#10221a",
+  paper: "#ede3d1",
+  door: "#ede3d1",
 };
 
 /** Tell the top bar which section it is lying over, so its colours always match. */
@@ -87,7 +87,7 @@ function HomeDirectory() {
     <section
       data-tone="nil"
       aria-label="Explore PDN Elevators"
-      className="border-t border-ink/15 bg-nil px-4 py-10 sm:px-5 md:px-12 md:py-24"
+      className="border-t border-sand-border bg-nil px-4 py-10 sm:px-5 md:px-12 md:py-24"
     >
       <div className="mx-auto max-w-[1500px]">
         <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
@@ -99,7 +99,7 @@ function HomeDirectory() {
               key={page.path}
               href={routeHref(page.path)}
               style={{ "--i": idx } as CSSProperties}
-              className="about-stagger-in group flex flex-col justify-between rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-md active:scale-[0.98] md:p-6"
+              className="about-stagger-in group flex flex-col justify-between rounded-[3px] border border-sand-border border-t-2 border-t-drive bg-card p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-md active:scale-[0.98] md:p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -108,7 +108,7 @@ function HomeDirectory() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="text-sm text-drive/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-drive"
+                    className="text-sm text-drive transition-transform duration-300 group-hover:translate-x-1"
                   >
                     →
                   </span>
@@ -116,7 +116,7 @@ function HomeDirectory() {
                 <h2 className="mt-2.5 font-display text-base leading-tight text-ink md:mt-3.5 md:text-xl">
                   {page.title}
                 </h2>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink/75 md:mt-2.5 md:line-clamp-none md:text-sm">
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted md:mt-2.5 md:line-clamp-none md:text-sm">
                   {page.summary}
                 </p>
               </div>

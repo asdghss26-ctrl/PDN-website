@@ -4,43 +4,41 @@ import { Logo } from "./Logo";
 
 export function Footer({ activeRoute: _activeRoute }: { activeRoute: RoutePath }) {
   return (
-    <footer data-tone="night" className="bg-night px-4 pb-24 pt-8 text-pale sm:px-5 md:px-12 md:py-16">
+    <footer data-tone="night" className="bg-night px-4 pb-20 pt-6 text-pale sm:px-5 md:px-12 md:py-16">
       <div className="mx-auto max-w-[1500px]">
-        <div className="grid gap-6 border-b border-pale/15 pb-8 md:grid-cols-2 md:gap-10 md:pb-12 lg:grid-cols-4">
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-2 gap-5 border-b border-pale/15 pb-5 md:gap-10 md:pb-12 lg:grid-cols-4">
+          <div className="col-span-2">
             <a href={routeHref("/")} aria-label={`${COMPANY.name}, home`} className="inline-flex min-h-[44px] items-center">
               <Logo />
             </a>
-            <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-pale/75 md:mt-4">
+            <p className="mt-2 max-w-[40ch] text-xs leading-relaxed text-pale/85 md:mt-4 md:text-sm">
               {COMPANY.fullName}. Manufacturer of passenger and goods lifts based in Chennai, Tamil Nadu, India. New installations, maintenance and modernisation of lifts.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
+            <h2 className="text-[11px] font-semibold tracking-[0.14em] text-turn uppercase md:text-xs">
               Based in
             </h2>
-            <address className="mt-2 space-y-1 text-sm leading-relaxed not-italic text-pale/75 md:mt-3">
-              <p>{COMPANY.city}</p>
-              <p>Tamil Nadu, India</p>
-              <p className="pt-1 text-xs text-pale/60 md:pt-2">Owner: {COMPANY.proprietor}</p>
+            <address className="mt-1.5 space-y-0.5 text-xs leading-relaxed not-italic text-pale/85 md:mt-3 md:space-y-1 md:text-sm">
+              <p>{COMPANY.city}, Tamil Nadu</p>
+              <p className="text-pale/80 md:pt-1">Owner: {COMPANY.proprietor}</p>
             </address>
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.14em] text-turn uppercase">
+            <h2 className="text-[11px] font-semibold tracking-[0.14em] text-turn uppercase md:text-xs">
               Enquiries
             </h2>
-            <ul className="mt-2 space-y-1.5 text-sm text-pale/75 md:mt-3 md:space-y-2">
+            <ul className="mt-1.5 space-y-0.5 text-xs text-pale/85 md:mt-3 md:space-y-1.5 md:text-sm">
               <li>{COMPANY.pricing}</li>
-              <li>Maintenance: {COMPANY.maintenanceStates}</li>
-              <li className="text-xs text-pale/60">Options vary by model.</li>
+              <li className="text-pale/80">{COMPANY.maintenanceStates}</li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4 pt-6 md:pt-8">
-          <p className="text-sm text-pale/60">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-4 md:pt-8">
+          <p className="text-xs text-pale/80 md:text-sm">
             © {new Date().getFullYear()} {COMPANY.name}
           </p>
 

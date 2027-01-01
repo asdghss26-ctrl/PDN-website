@@ -17,7 +17,7 @@ export function Process() {
     <section
       id="process"
       data-tone="nil"
-      className="border-t border-ink/15 bg-nil px-4 pb-10 pt-10 sm:px-5 md:px-12 md:pb-24 md:pt-16"
+      className="border-t border-sand-border bg-nil px-4 pb-10 pt-10 sm:px-5 md:px-12 md:pb-24 md:pt-16"
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4 md:gap-y-5">
@@ -29,7 +29,7 @@ export function Process() {
               From enquiry to installation and support
             </h2>
           </div>
-          <p className="max-w-[46ch] pb-1 text-base leading-relaxed text-ink/80 md:text-[0.98rem]">
+          <p className="max-w-[46ch] pb-1 text-base leading-relaxed text-muted md:text-[0.98rem]">
             {COMPANY.fullName} manufactures passenger and goods lifts in Chennai for homeowners and operators of hotels, hospitals, offices, shops, factories and warehouses.
           </p>
         </div>
@@ -38,32 +38,32 @@ export function Process() {
           {PROCESS.map((step, i) => (
             <li
               key={step.title}
-              className="flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-3.5 transition-colors hover:border-ink sm:p-6"
+              className="flex flex-col rounded-[3px] border border-sand-border border-t-2 border-t-drive bg-card p-3.5 transition-colors hover:border-ink sm:p-6"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold tracking-wider text-drive">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="hidden text-[11px] font-semibold tracking-wider text-ink/60 uppercase sm:inline">
+                <span className="hidden text-[11px] font-semibold tracking-wider text-muted uppercase sm:inline">
                   {STEP_PHASES[i] ?? "Phase"}
                 </span>
               </div>
               <h3 className="mt-2 font-display text-base leading-tight text-ink sm:mt-3 sm:text-xl">
                 {step.title}
               </h3>
-              <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-ink/80 sm:mt-2.5 sm:line-clamp-none sm:text-sm">
+              <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted sm:mt-2.5 sm:line-clamp-none sm:text-sm">
                 {withoutMaintenanceCaveat(step.text)}
               </p>
             </li>
           ))}
         </ol>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[3px] border border-ink/15 bg-white p-6 md:px-8">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[3px] border border-sand-border bg-card p-6 md:px-8">
           <div>
             <h3 className="font-display text-xl leading-tight">
               Need a site inspection or lift modernisation quote?
             </h3>
-            <p className="mt-1.5 text-sm text-ink/80">
+            <p className="mt-1.5 text-sm text-muted">
               Share your building floors, shaft dimensions, or existing lift details for a tailored quotation.
             </p>
           </div>

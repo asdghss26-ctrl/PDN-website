@@ -22,10 +22,10 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 w-full max-w-[100vw] border-b border-ink/15 bg-paper text-ink shadow-[0_1px_0_rgba(19,35,29,0.08)] transition-colors duration-300"
+      className="fixed inset-x-0 top-0 z-50 w-full max-w-[100vw] border-b border-sand-border bg-paper text-ink shadow-[0_1px_0_rgba(29,26,21,0.06)] transition-colors duration-300"
       style={
         open
-          ? { background: "var(--color-night)", color: "var(--color-pale)" }
+          ? { background: "var(--color-card)", color: "var(--color-ink)" }
           : undefined
       }
     >
@@ -84,16 +84,16 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-pale/15 px-5 pb-8 pt-2 md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-sand-border bg-card px-5 pb-8 pt-2 text-ink md:hidden">
           <ul>
             {NAV.map((item) => (
-              <li key={item.href} className="border-b border-pale/15">
+              <li key={item.href} className="border-b border-sand-border">
                 <a
                   href={item.href}
                   aria-current={activeRoute === item.path ? "page" : undefined}
                   className={cn(
                     "flex min-h-[44px] items-center py-3 font-display text-2xl",
-                    activeRoute === item.path && "text-turn",
+                    activeRoute === item.path && "text-drive",
                   )}
                   onClick={() => setOpen(false)}
                 >
@@ -102,7 +102,7 @@ export function Nav({ activeRoute }: { activeRoute: RoutePath }) {
               </li>
             ))}
             <li className="pt-5">
-              <p className="text-sm text-pale/75">{COMPANY.location}</p>
+              <p className="text-sm text-muted">{COMPANY.location}</p>
             </li>
           </ul>
         </nav>

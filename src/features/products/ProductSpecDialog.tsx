@@ -58,7 +58,7 @@ export function ProductSpecDialog({ product, onClose }: Props) {
         aria-labelledby="product-spec-title"
         className="max-h-[92svh] w-full max-w-[66rem] overflow-y-auto border-2 border-ink bg-paper text-ink shadow-2xl"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-6 border-b border-ink/15 bg-paper/95 px-5 py-4 backdrop-blur-sm md:px-8 md:py-5">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-6 border-b border-sand-border bg-card/95 px-5 py-4 backdrop-blur-sm md:px-8 md:py-5">
           <div>
             <p className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
               Product details
@@ -85,7 +85,7 @@ export function ProductSpecDialog({ product, onClose }: Props) {
           <div>
             {activePhoto && (
               <div>
-                <div className="relative overflow-hidden rounded-[3px] border border-ink/15 bg-ink/5">
+                <div className="relative overflow-hidden rounded-[3px] border border-sand-border bg-ink/5">
                   <img
                     src={activePhoto.src}
                     alt={activePhoto.alt}
@@ -133,7 +133,7 @@ export function ProductSpecDialog({ product, onClose }: Props) {
                         className={`overflow-hidden rounded-[3px] border-2 transition-all ${
                           idx === activePhotoIndex
                             ? "border-ink ring-1 ring-ink"
-                            : "border-ink/20 opacity-70 hover:opacity-100"
+                            : "border-sand-border opacity-70 hover:opacity-100"
                         }`}
                       >
                         <img
@@ -155,35 +155,35 @@ export function ProductSpecDialog({ product, onClose }: Props) {
           </div>
 
           {/* Right column: specification table + quote CTA */}
-          <div className="rounded-[3px] border border-ink/15 bg-nil/45 p-5 md:p-6">
+          <div className="rounded-[3px] border border-sand-border bg-nil/45 p-5 md:p-6">
             {specs.length > 0 ? (
               <div>
                 <h3 className="text-xs font-semibold tracking-[0.12em] text-door uppercase">
                   Key Attributes &amp; Specifications
                 </h3>
-                <dl className="mt-3 border-t border-ink/20">
+                <dl className="mt-3 border-t border-sand-border">
                   {specs.map(({ label, value }) => (
                     <div
                       key={label}
-                      className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 border-b border-ink/15 py-2.5 text-sm"
+                      className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 border-b border-sand-border py-2.5 text-sm"
                     >
-                      <dt className="min-w-0 font-medium text-ink/75 break-words">{label}</dt>
+                      <dt className="min-w-0 font-medium text-muted break-words">{label}</dt>
                       <dd className="min-w-0 font-semibold break-words text-ink">{value}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-xs leading-relaxed text-ink/80">
+                <p className="mt-3 text-xs leading-relaxed text-muted">
                   Please confirm specifications when requesting a quote.
                 </p>
               </div>
             ) : (
-              <p className="text-sm leading-relaxed text-ink/80">
+              <p className="text-sm leading-relaxed text-muted">
                 Please confirm specifications when requesting a quote.
               </p>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-5">
-              <p className="text-xs leading-relaxed text-ink/75">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-sand-border pt-5">
+              <p className="text-xs leading-relaxed text-muted">
                 Pricing is by quotation on request.
               </p>
               <a href={routeHref("/contact")} className="doors w-full justify-center text-center sm:w-auto" onClick={onClose}>

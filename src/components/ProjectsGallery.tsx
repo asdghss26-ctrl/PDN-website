@@ -77,7 +77,7 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
     <section
       id="projects"
       data-tone="paper"
-      className="border-t border-ink/15 bg-paper px-4 py-10 text-ink sm:px-5 md:px-12 md:py-20"
+      className="border-t border-sand-border bg-paper px-4 py-10 text-ink sm:px-5 md:px-12 md:py-20"
     >
       <div className="mx-auto max-w-[1500px]">
         {approvedProjects.length > 0 && (
@@ -96,7 +96,7 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
               {approvedProjects.map((project) => (
                 <li
                   key={project.title}
-                  className="flex w-[85vw] shrink-0 snap-start flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-3.5 transition-colors hover:border-ink sm:w-auto sm:shrink sm:p-5"
+                  className="flex w-[85vw] shrink-0 snap-start flex-col rounded-[3px] border border-sand-border border-t-2 border-t-drive bg-card p-3.5 transition-colors hover:border-ink sm:w-auto sm:shrink sm:p-5"
                 >
                   {project.image && (
                     <img
@@ -113,14 +113,14 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
                     <p className="text-xs font-semibold tracking-[0.08em] text-drive uppercase">
                       {project.location}
                     </p>
-                    <span className="rounded-[2px] bg-nil px-2 py-0.5 text-[11px] font-medium text-ink/80">
+                    <span className="rounded-[2px] bg-nil px-2 py-0.5 text-[11px] font-medium text-muted">
                       {project.liftType}
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-lg leading-tight">
                     {project.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
                     {project.description}
                   </p>
                 </li>
@@ -135,7 +135,7 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
         )}
 
         {approvedTestimonials.length > 0 && (
-          <div className={approvedProjects.length > 0 ? "mt-16 border-t border-ink/15 pt-14" : ""}>
+          <div className={approvedProjects.length > 0 ? "mt-16 border-t border-sand-border pt-14" : ""}>
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Testimonials
             </p>
@@ -150,16 +150,16 @@ export function ProjectsGallery({ projects, testimonials = [] }: Props) {
               {approvedTestimonials.map((t) => (
                 <li
                   key={t.author}
-                  className="flex w-[85vw] shrink-0 snap-start flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/55 p-4 md:w-auto md:shrink md:p-6"
+                  className="flex w-[85vw] shrink-0 snap-start flex-col justify-between rounded-[3px] border border-sand-border bg-nil/55 p-4 md:w-auto md:shrink md:p-6"
                 >
-                  <blockquote className="text-sm leading-relaxed text-ink/85">
+                  <blockquote className="text-sm leading-relaxed text-muted">
                     “{t.quote}”
                   </blockquote>
-                  <footer className="mt-5 border-t border-ink/15 pt-4">
+                  <footer className="mt-5 border-t border-sand-border pt-4">
                     <p className="font-display text-base leading-tight text-ink">
                       {t.author}
                     </p>
-                    <p className="mt-1 text-xs text-ink/70">
+                    <p className="mt-1 text-xs text-muted">
                       {t.role} · {t.location}
                     </p>
                   </footer>

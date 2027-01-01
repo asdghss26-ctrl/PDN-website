@@ -30,7 +30,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
       className="relative z-0 min-h-[calc(100svh-10rem)] bg-paper px-4 pb-12 pt-24 text-ink sm:px-5 md:px-12 md:pb-24 md:pt-28"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-ink/15 pb-5 md:pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-sand-border pb-5 md:pb-6">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
               Products
@@ -53,7 +53,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               className={`min-h-[44px] w-full rounded-full border px-2 text-center text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] md:w-auto md:shrink-0 md:whitespace-nowrap md:px-4 ${
                 tab === "catalog"
                   ? "border-drive bg-drive text-white"
-                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
+                  : "border-sand-border bg-card text-muted hover:border-ink hover:text-ink"
               }`}
             >
               <span className="md:hidden">All</span>
@@ -67,7 +67,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               className={`min-h-[44px] w-full rounded-full border px-2 text-center text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] md:w-auto md:shrink-0 md:whitespace-nowrap md:px-4 ${
                 tab === "uses"
                   ? "border-drive bg-drive text-white"
-                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
+                  : "border-sand-border bg-card text-muted hover:border-ink hover:text-ink"
               }`}
             >
               <span className="md:hidden">By use</span>
@@ -81,7 +81,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               className={`min-h-[44px] w-full rounded-full border px-2 text-center text-xs font-semibold tracking-wide transition-colors md:min-h-[40px] md:w-auto md:shrink-0 md:whitespace-nowrap md:px-4 ${
                 tab === "systems"
                   ? "border-drive bg-drive text-white"
-                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
+                  : "border-sand-border bg-card text-muted hover:border-ink hover:text-ink"
               }`}
             >
               <span className="md:hidden">Finishes</span>
@@ -102,7 +102,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
               return (
                 <li
                   key={item.id}
-                  className="group flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5 transition-colors hover:border-ink"
+                  className="group flex flex-col rounded-[3px] border border-sand-border border-t-2 border-t-drive bg-card p-5 transition-colors hover:border-ink"
                 >
                   {cover && (
                     <div className="mb-4 overflow-hidden rounded-[3px] bg-nil/50">
@@ -118,7 +118,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
                     </div>
                   )}
                   <h3 className="font-display text-xl leading-tight">{item.name}</h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink/80">
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
                     {item.summary}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-5">
@@ -136,7 +136,7 @@ export function Catalog({ initialFilter = "all" }: Props) {
                       type="button"
                       aria-haspopup="dialog"
                       onClick={() => setSelected(item)}
-                      className="inline-flex min-h-[40px] items-center text-xs font-semibold text-ink/75 underline underline-offset-4 hover:text-ink"
+                      className="inline-flex min-h-[40px] items-center text-xs font-semibold text-muted underline underline-offset-4 hover:text-ink"
                     >
                       Quick summary
                     </button>
@@ -153,16 +153,16 @@ export function Catalog({ initialFilter = "all" }: Props) {
               <h3 className="font-display text-2xl leading-tight md:text-3xl">
                 Systems and finishes
               </h3>
-              <p className="text-sm text-ink/75">Options vary by model.</p>
+              <p className="text-sm text-muted">Options vary by model.</p>
             </div>
-            <div className="mt-5 divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+            <div className="mt-5 divide-y divide-sand-border border-y border-sand-border md:hidden">
               {SYSTEM_OPTIONS.map((option, idx) => (
                 <details key={option.name} open={idx === 0} className="group">
                   <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between py-3 font-display text-lg text-ink">
                     <span>{option.name}</span>
                     <span aria-hidden="true" className="text-drive group-open:rotate-180">▾</span>
                   </summary>
-                  <p className="pb-4 text-base leading-relaxed text-ink/80">
+                  <p className="pb-4 text-base leading-relaxed text-muted">
                     {option.detail}
                   </p>
                 </details>
@@ -172,10 +172,10 @@ export function Catalog({ initialFilter = "all" }: Props) {
               {SYSTEM_OPTIONS.map((option) => (
                 <div
                   key={option.name}
-                  className="rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-5"
+                  className="rounded-[3px] border border-sand-border border-t-2 border-t-drive bg-card p-5"
                 >
                   <h4 className="font-display text-lg">{option.name}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {option.detail}
                   </p>
                 </div>

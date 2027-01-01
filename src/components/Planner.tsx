@@ -108,26 +108,26 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
           <h1 className="mt-1 font-display text-2xl">
             {projectName.trim() || `${current.name} Specification`}
           </h1>
-          <p className="mt-1 text-sm text-ink/75">
+          <p className="mt-1 text-sm text-muted">
             {COMPANY.city}, Tamil Nadu · {COMPANY.phone} · {COMPANY.email}
           </p>
         </div>
 
-        <dl className="grid grid-cols-2 gap-4 rounded-[3px] border border-ink/20 p-4 text-sm">
+        <dl className="grid grid-cols-2 gap-4 rounded-[3px] border border-sand-border p-4 text-sm">
           <div>
-            <dt className="text-xs font-semibold uppercase text-ink/60">Selected Use</dt>
+            <dt className="text-xs font-semibold uppercase text-muted">Selected Use</dt>
             <dd className="mt-1 font-semibold">{current.name}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase text-ink/60">Floors / Stops</dt>
+            <dt className="text-xs font-semibold uppercase text-muted">Floors / Stops</dt>
             <dd className="mt-1 font-semibold">{floors} floors (G + {Math.max(0, floors - 1)})</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase text-ink/60">Shaft Dimensions</dt>
+            <dt className="text-xs font-semibold uppercase text-muted">Shaft Dimensions</dt>
             <dd className="mt-1 font-semibold">{shaftWidth} mm × {shaftDepth} mm</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase text-ink/60">Drive &amp; Door</dt>
+            <dt className="text-xs font-semibold uppercase text-muted">Drive &amp; Door</dt>
             <dd className="mt-1 font-semibold">{drivePref} · {doorPref}</dd>
           </div>
         </dl>
@@ -145,7 +145,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
           </h2>
           <ul className="mt-2 grid grid-cols-2 gap-2 text-sm">
             {types.map((t) => (
-              <li key={t} className="border-b border-ink/15 py-1">
+              <li key={t} className="border-b border-sand-border py-1">
                 {t}
               </li>
             ))}
@@ -161,15 +161,15 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
           <h2 className="mt-2 max-w-[16ch] font-display text-[clamp(1.4rem,6vw,2rem)] leading-[1.06] tracking-[-0.015em] md:text-[clamp(1.75rem,3.6vw,3rem)] md:leading-[1.04]">
             Plan a lift for your building
           </h2>
-          <p className="mt-2.5 max-w-[38ch] text-base leading-relaxed text-ink/80">
+          <p className="mt-2.5 max-w-[38ch] text-base leading-relaxed text-muted">
             Select your building type, compare lift options, enter shaft dimensions and export a specification PDF.
           </p>
 
           <fieldset className="mt-5">
-            <legend className="text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
+            <legend className="text-xs font-semibold tracking-[0.12em] text-muted uppercase">
               Where will the lift be used?
             </legend>
-            <div className="mt-2.5 grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-ink/15 lg:border-y lg:border-ink/15">
+            <div className="mt-2.5 grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-sand-border lg:border-y lg:border-sand-border">
               {LIFT_USES.map((item) => {
                 const active = use === item.id;
                 return (
@@ -183,7 +183,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                     />
                     <span
                       className={cn(
-                        "flex h-full min-h-[48px] items-center justify-between gap-2 rounded-[3px] border border-ink/15 bg-white px-2.5 py-2 text-xs font-medium leading-snug transition-colors sm:px-3 sm:text-sm lg:min-h-[46px] lg:rounded-none lg:border-0 lg:bg-transparent lg:gap-4",
+                        "flex h-full min-h-[48px] items-center justify-between gap-2 rounded-[3px] border border-sand-border bg-card px-2.5 py-2 text-xs font-medium leading-snug transition-colors sm:px-3 sm:text-sm lg:min-h-[46px] lg:rounded-none lg:border-0 lg:bg-transparent lg:gap-4",
                         "hover:bg-nil peer-checked:border-drive peer-checked:bg-drive peer-checked:text-white",
                         "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-[-3px] peer-focus-visible:outline-drive",
                       )}
@@ -205,11 +205,11 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
         </div>
 
         <div className="min-w-0" aria-live="polite">
-          <div className="overflow-hidden rounded-[3px] border border-ink/20 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-[3px] border border-sand-border bg-card shadow-sm">
             {/* Compact header with side thumbnail + title + summary */}
-            <div className="grid gap-5 border-b border-ink/15 p-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center md:p-6">
+            <div className="grid gap-5 border-b border-sand-border p-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center md:p-6">
               {heroPhoto && (
-                <div className="overflow-hidden rounded-[3px] border border-ink/15 bg-nil/40">
+                <div className="overflow-hidden rounded-[3px] border border-sand-border bg-nil/40">
                   <img
                     src={heroPhoto.src}
                     alt={current.name}
@@ -227,7 +227,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                 <h3 className="mt-1.5 font-display text-2xl leading-tight">
                   {current.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/85">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {current.summary}
                 </p>
                 <button
@@ -245,7 +245,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
 
             {/* Inner tabs */}
             <div
-              className="flex flex-wrap gap-2 border-b border-ink/15 bg-nil/45 px-5 py-3 md:px-6"
+              className="flex flex-wrap gap-2 border-b border-sand-border bg-nil/45 px-5 py-3 md:px-6"
               role="tablist"
               aria-label="Lift option details"
             >
@@ -270,7 +270,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                     "min-h-[44px] rounded-full border px-3.5 text-xs font-semibold transition-colors md:min-h-[36px]",
                     tab === t.id
                       ? "border-drive bg-drive text-white"
-                      : "border-ink/20 bg-white text-ink/80 hover:border-ink",
+                      : "border-sand-border bg-card text-muted hover:border-ink",
                   )}
                 >
                   {t.label}
@@ -284,7 +284,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                   {types.map((type) => (
                     <li
                       key={type}
-                      className="border-b border-ink/15 py-2.5 text-sm font-medium leading-snug"
+                      className="border-b border-sand-border py-2.5 text-sm font-medium leading-snug"
                     >
                       {type}
                     </li>
@@ -296,7 +296,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[600px] border-collapse text-left text-xs md:text-sm">
                     <thead>
-                      <tr className="border-b-2 border-ink/20 text-[11px] font-semibold uppercase tracking-wider text-drive">
+                      <tr className="border-b-2 border-sand-border text-[11px] font-semibold uppercase tracking-wider text-drive">
                         <th className="py-2.5 pr-4">Lift Type</th>
                         <th className="py-2.5 pr-4">Capacity</th>
                         <th className="py-2.5 pr-4">Space / Shaft</th>
@@ -304,16 +304,16 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                         <th className="py-2.5">Use Case</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-ink/15">
+                    <tbody className="divide-y divide-sand-border">
                       {LIFT_COMPARISON.map((row) => (
                         <tr key={row.type} className="align-top">
                           <td className="py-3 pr-4 font-display text-sm text-ink">
                             {row.type}
                           </td>
-                          <td className="py-3 pr-4 text-ink/85">{row.capacity}</td>
-                          <td className="py-3 pr-4 text-ink/85">{row.space}</td>
-                          <td className="py-3 pr-4 text-ink/85">{row.power}</td>
-                          <td className="py-3 text-ink/85">{row.useCase}</td>
+                          <td className="py-3 pr-4 text-muted">{row.capacity}</td>
+                          <td className="py-3 pr-4 text-muted">{row.space}</td>
+                          <td className="py-3 pr-4 text-muted">{row.power}</td>
+                          <td className="py-3 text-muted">{row.useCase}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -324,17 +324,17 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
               {tab === "dimensions" && (
                 <div className="space-y-5">
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <label className="block text-xs font-semibold text-ink/75">
+                    <label className="block text-xs font-semibold text-muted">
                       Building / Project Name
                       <input
                         type="text"
                         value={projectName}
                         onChange={(e) => setProjectName(e.target.value)}
                         placeholder="e.g. Anna Nagar Residence"
-                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-ink/25 bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-sand-border bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
                       />
                     </label>
-                    <label className="block text-xs font-semibold text-ink/75">
+                    <label className="block text-xs font-semibold text-muted">
                       Number of Floors (Stops)
                       <input
                         type="number"
@@ -342,15 +342,15 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                         max={30}
                         value={floors}
                         onChange={(e) => setFloors(Math.max(2, Number(e.target.value) || 2))}
-                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-ink/25 bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-sand-border bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
                       />
                     </label>
-                    <label className="block text-xs font-semibold text-ink/75">
+                    <label className="block text-xs font-semibold text-muted">
                       Drive Preference
                       <select
                         value={drivePref}
                         onChange={(e) => setDrivePref(e.target.value)}
-                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-ink/25 bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-sand-border bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
                       >
                         <option>AC Traction (MRL)</option>
                         <option>Gearless Traction</option>
@@ -358,7 +358,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                         <option>Geared Traction</option>
                       </select>
                     </label>
-                    <label className="block text-xs font-semibold text-ink/75">
+                    <label className="block text-xs font-semibold text-muted">
                       Shaft Width (mm)
                       <input
                         type="number"
@@ -367,10 +367,10 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                         step={50}
                         value={shaftWidth}
                         onChange={(e) => setShaftWidth(Math.max(600, Number(e.target.value) || 600))}
-                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-ink/25 bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-sand-border bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
                       />
                     </label>
-                    <label className="block text-xs font-semibold text-ink/75">
+                    <label className="block text-xs font-semibold text-muted">
                       Shaft Depth (mm)
                       <input
                         type="number"
@@ -379,15 +379,15 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                         step={50}
                         value={shaftDepth}
                         onChange={(e) => setShaftDepth(Math.max(600, Number(e.target.value) || 600))}
-                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-ink/25 bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-sand-border bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
                       />
                     </label>
-                    <label className="block text-xs font-semibold text-ink/75">
+                    <label className="block text-xs font-semibold text-muted">
                       Door Style
                       <select
                         value={doorPref}
                         onChange={(e) => setDoorPref(e.target.value)}
-                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-ink/25 bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-[3px] border border-sand-border bg-paper px-3 text-sm font-normal text-ink focus:border-drive focus:outline-none"
                       >
                         <option>Automatic centre-opening</option>
                         <option>Automatic telescopic side-opening</option>
@@ -396,12 +396,12 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                     </label>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-ink/15 bg-nil/60 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-sand-border bg-nil/60 p-4">
                     <div className="max-w-[54ch]">
                       <p className="text-xs font-semibold uppercase tracking-wider text-drive">
                         Estimated Shaft Fit
                       </p>
-                      <p className="mt-1 text-sm text-ink/85">{fitNote}</p>
+                      <p className="mt-1 text-sm text-muted">{fitNote}</p>
                     </div>
                     <button
                       type="button"
@@ -416,14 +416,14 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
 
               {tab === "systems" && (
                 <>
-                  <div className="divide-y divide-ink/15 border-y border-ink/15 md:hidden">
+                  <div className="divide-y divide-sand-border border-y border-sand-border md:hidden">
                     {SYSTEM_OPTIONS.map((opt, idx) => (
                       <details key={opt.name} open={idx === 0} className="group">
                         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between py-3 text-sm font-semibold text-drive">
                           <span>{opt.name}</span>
-                          <span aria-hidden="true" className="text-ink/60 group-open:rotate-180">▾</span>
+                          <span aria-hidden="true" className="text-muted group-open:rotate-180">▾</span>
                         </summary>
-                        <p className="pb-3.5 text-base leading-relaxed text-ink/80">{opt.detail}</p>
+                        <p className="pb-3.5 text-base leading-relaxed text-muted">{opt.detail}</p>
                       </details>
                     ))}
                   </div>
@@ -431,10 +431,10 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                     {SYSTEM_OPTIONS.map((opt) => (
                       <div
                         key={opt.name}
-                        className="rounded-[3px] border border-ink/15 bg-paper p-3.5"
+                        className="rounded-[3px] border border-sand-border bg-paper p-3.5"
                       >
                         <p className="text-xs font-semibold text-drive uppercase">{opt.name}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-ink/80">{opt.detail}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted">{opt.detail}</p>
                       </div>
                     ))}
                   </div>
@@ -448,7 +448,7 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                       <button
                         type="button"
                         onClick={() => setSelectedProduct(product)}
-                        className="group block w-full overflow-hidden rounded-[3px] border border-ink/15 bg-paper text-left transition-colors hover:border-ink"
+                        className="group block w-full overflow-hidden rounded-[3px] border border-sand-border bg-paper text-left transition-colors hover:border-ink"
                       >
                         {product.photos[0] && (
                           <img
@@ -470,14 +470,14 @@ export function Planner({ use, onChange, onBrowseCategory }: Props) {
                 </ul>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-5">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-sand-border pt-5">
                 <button
                   type="button"
                   onClick={() => {
                     onBrowseCategory(current.id);
                     navigate("/products");
                   }}
-                  className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-ink/25 bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                  className="inline-flex min-h-[44px] items-center rounded-[3px] border-2 border-sand-border bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
                 >
                   Browse matching products →
                 </button>

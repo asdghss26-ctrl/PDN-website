@@ -35,9 +35,9 @@ export function ProductDetails({ item, onClose }: Props) {
         aria-modal="true"
         aria-labelledby="product-details-title"
         aria-describedby="product-details-summary"
-        className="max-h-[85svh] w-full max-w-[44rem] overflow-y-auto border-2 border-ink bg-paper text-ink"
+        className="max-h-[85svh] w-full max-w-[44rem] overflow-y-auto border-2 border-sand-border bg-card text-ink"
       >
-        <div className="flex items-start justify-between gap-6 border-b border-ink/15 px-6 py-5 md:px-8">
+        <div className="flex items-start justify-between gap-6 border-b border-sand-border px-6 py-5 md:px-8">
           <p className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">
             Product details
           </p>
@@ -60,7 +60,7 @@ export function ProductDetails({ item, onClose }: Props) {
           </h2>
           <p
             id="product-details-summary"
-            className="mt-3 max-w-[58ch] text-[0.98rem] leading-relaxed text-ink/85"
+            className="mt-3 max-w-[58ch] text-[0.98rem] leading-relaxed text-muted"
           >
             {item.summary}
           </p>
@@ -82,19 +82,19 @@ export function ProductDetails({ item, onClose }: Props) {
             </div>
           )}
 
-          <h3 className="mt-7 text-xs font-semibold tracking-[0.12em] text-ink/70 uppercase">
+          <h3 className="mt-7 text-xs font-semibold tracking-[0.12em] text-muted uppercase">
             Matching lift types
           </h3>
           <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
             {types.map((type) => (
-              <li key={type} className="border-t border-ink/15 py-2.5 text-sm font-medium">
+              <li key={type} className="border-t border-sand-border py-2.5 text-sm font-medium">
                 {type}
               </li>
             ))}
           </ul>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-ink/15 pt-6">
-            <p className="max-w-[34ch] text-sm leading-relaxed text-ink/75">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-sand-border pt-6">
+            <p className="max-w-[34ch] text-sm leading-relaxed text-muted">
               Options vary by model. Pricing is by quotation on request.
             </p>
             <a href={routeHref("/contact")} className="doors shrink-0" onClick={onClose}>

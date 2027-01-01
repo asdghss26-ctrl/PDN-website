@@ -82,7 +82,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
       : `${CATEGORY_NAMES[activeFilter]} (${PRODUCTS.filter((p) => p.categories.includes(activeFilter)).length})`;
 
   return (
-    <div className={compactTop ? "mt-6" : "mt-16 border-t border-ink/15 pt-12"}>
+    <div className={compactTop ? "mt-6" : "mt-16 border-t border-sand-border pt-12"}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         {!compactTop && (
           <div>
@@ -103,11 +103,11 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search lifts, finishes, uses..."
-                className="min-h-[44px] w-full rounded-[3px] border border-ink/25 bg-white px-3.5 text-sm text-ink placeholder:text-ink/55 focus:border-drive focus-visible:outline-3 focus-visible:outline-drive"
+                className="min-h-[44px] w-full rounded-[3px] border border-sand-border bg-card px-3.5 text-sm text-ink placeholder:text-muted focus:border-drive focus-visible:outline-3 focus-visible:outline-drive"
               />
             </label>
           )}
-          <p className="text-sm tabular-nums text-ink/75">
+          <p className="text-sm tabular-nums text-muted">
             Showing {visibleItems.length} of {items.length} models
           </p>
         </div>
@@ -122,16 +122,16 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
               aria-expanded={filterOpen}
               aria-controls="product-filter-sheet"
               onClick={() => setFilterOpen(true)}
-              className="inline-flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[3px] border border-ink/20 bg-white px-4 text-sm font-semibold text-ink"
+              className="inline-flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[3px] border border-sand-border bg-card px-4 text-sm font-semibold text-ink"
             >
               <span className="min-w-0 truncate">
-                <span className="text-ink/65">Filter: </span>
+                <span className="text-muted">Filter: </span>
                 {activeFilterLabel}
               </span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 20 20"
-                className="size-4 shrink-0 text-ink/70"
+                className="size-4 shrink-0 text-muted"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
@@ -152,7 +152,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
               className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
                 activeFilter === "all"
                   ? "border-drive bg-drive text-white"
-                  : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
+                  : "border-sand-border bg-card text-muted hover:border-ink hover:text-ink"
               }`}
             >
               All ({PRODUCTS.length})
@@ -167,7 +167,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                   className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-semibold tracking-wide transition-colors md:min-h-[38px] ${
                     activeFilter === u.id
                       ? "border-drive bg-drive text-white"
-                      : "border-ink/20 bg-white text-ink/80 hover:border-ink hover:text-ink"
+                      : "border-sand-border bg-card text-muted hover:border-ink hover:text-ink"
                   }`}
                 >
                   {u.name} ({count})
@@ -191,20 +191,20 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="product-filter-title"
-                className="absolute inset-x-0 bottom-0 flex max-h-[min(78svh,42rem)] flex-col rounded-t-[10px] border-t border-ink/15 bg-paper pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl"
+                className="absolute inset-x-0 bottom-0 flex max-h-[min(78svh,42rem)] flex-col rounded-t-[10px] border-t border-sand-border bg-paper pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl"
               >
-                <div className="flex items-center justify-between gap-4 border-b border-ink/15 px-4 py-3">
+                <div className="flex items-center justify-between gap-4 border-b border-sand-border px-4 py-3">
                   <div>
                     <p id="product-filter-title" className="text-sm font-semibold text-ink">
                       Filter products
                     </p>
-                    <p className="mt-0.5 text-xs text-ink/65">Choose a category</p>
+                    <p className="mt-0.5 text-xs text-muted">Choose a category</p>
                   </div>
                   <button
                     ref={sheetCloseRef}
                     type="button"
                     onClick={closeFilter}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[3px] border border-ink/20 px-3 text-sm font-semibold text-ink hover:border-ink"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[3px] border border-sand-border px-3 text-sm font-semibold text-ink hover:border-ink"
                   >
                     Close
                   </button>
@@ -227,7 +227,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                         }`}
                       >
                         <span>All</span>
-                        <span className="tabular-nums text-ink/65">{PRODUCTS.length}</span>
+                        <span className="tabular-nums text-muted">{PRODUCTS.length}</span>
                       </button>
                     </li>
                     {usedCategories.map((u) => {
@@ -250,7 +250,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                             }`}
                           >
                             <span>{u.name}</span>
-                            <span className="tabular-nums text-ink/65">{count}</span>
+                            <span className="tabular-nums text-muted">{count}</span>
                           </button>
                         </li>
                       );
@@ -264,8 +264,8 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
       )}
 
       {items.length === 0 ? (
-        <div className="mt-10 rounded-[3px] border border-ink/15 bg-white p-8 text-center">
-          <p className="text-base text-ink/85">
+        <div className="mt-10 rounded-[3px] border border-sand-border bg-card p-8 text-center">
+          <p className="text-base text-muted">
             No products matched your search or filter.
           </p>
           <button
@@ -289,7 +289,7 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
               return (
                 <li
                   key={product.id}
-                  className="group flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-drive bg-white p-2.5 transition-colors hover:border-ink sm:p-5"
+                  className="group flex flex-col rounded-[3px] border border-sand-border border-t-2 border-t-drive bg-card p-2.5 transition-colors hover:border-ink sm:p-5"
                 >
                   {product.photos[0] && (
                     <button
@@ -320,20 +320,20 @@ export function ProductGrid({ category, initialFilter = "all", compactTop = fals
                       {highlights.slice(0, 1).map((h) => (
                         <span
                           key={h.label}
-                          className="rounded-[2px] bg-nil px-2 py-0.5 text-[10px] font-medium text-ink/85 sm:px-2.5 sm:text-[11px]"
+                          className="rounded-[2px] bg-nil px-2 py-0.5 text-[10px] font-medium text-muted sm:px-2.5 sm:text-[11px]"
                         >
                           {h.value}
                         </span>
                       ))}
                       {highlights[1] && (
-                        <span className="hidden rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-medium text-ink/85 sm:inline-block">
+                        <span className="hidden rounded-[2px] bg-nil px-2.5 py-0.5 text-[11px] font-medium text-muted sm:inline-block">
                           {highlights[1].value}
                         </span>
                       )}
                     </div>
                   )}
                   {product.description && (
-                    <p className="mt-2.5 hidden flex-1 text-sm leading-relaxed text-ink/80 sm:line-clamp-3 sm:block">
+                    <p className="mt-2.5 hidden flex-1 text-sm leading-relaxed text-muted sm:line-clamp-3 sm:block">
                       {product.description}
                     </p>
                   )}
