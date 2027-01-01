@@ -11,7 +11,7 @@ export function About({ overview }: Props) {
       data-tone="paper"
       className="bg-paper px-5 pb-16 pt-24 text-ink md:px-12 md:pb-20 md:pt-28"
     >
-      <div className="mx-auto grid max-w-[1500px] gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div data-reveal className="reveal mx-auto grid max-w-[1500px] gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
             About Us

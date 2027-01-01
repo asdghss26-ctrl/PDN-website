@@ -109,7 +109,7 @@ export function createContactShading(renderer: THREE.WebGLRenderer, taps: number
       unproject,
       texel: { value: texel },
       reach: { value: 1 },
-      radius: { value: 0.18 },
+      radius: { value: 0.14 },
     },
     { defines: { TAPS: taps } },
   );

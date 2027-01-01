@@ -19,7 +19,7 @@ export function Services({ items }: Props) {
       data-tone="nil"
       className="bg-nil px-5 py-16 text-ink md:px-12 md:py-20"
     >
-      <div className="mx-auto max-w-[1500px]">
+      <div data-reveal className="reveal mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-door uppercase">
@@ -39,7 +39,7 @@ export function Services({ items }: Props) {
 
         <ul className="mt-10 grid gap-8 md:grid-cols-3">
           {items.map((service) => (
-            <li key={service.name} className="border-t-2 border-drive pt-5">
+            <li key={service.name} className="lift-card rounded-[3px] border border-ink/10 border-t-2 border-t-brass bg-white/70 p-5">
               <h3 className="font-display text-xl leading-tight">{service.name}</h3>
               <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-ink/80">
                 {withoutMaintenanceCaveat(service.detail)}

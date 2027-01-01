@@ -15,11 +15,11 @@ import { CERTIFICATIONS, PROJECTS } from "./lib/sections";
 import { routeHref, useRoute, type RoutePath } from "./lib/router";
 
 const BROWSER_BAR: Record<string, string> = {
-  day: "#c6d6c9",
-  nil: "#c6d6c9",
-  night: "#0c1916",
-  paper: "#eef3ec",
-  door: "#1d4d3f",
+  day: "#dce8df",
+  nil: "#dce8df",
+  night: "#0c1b14",
+  paper: "#f3f1e8",
+  door: "#163d2d",
 };
 
 /** Tell the top bar which section it is lying over, so its colours always match. */
@@ -51,6 +51,34 @@ function useTone(route: RoutePath) {
       window.removeEventListener("resize", queue);
       window.removeEventListener("tonechange", queue);
     };
+  }, [route]);
+}
+
+/** Reveal marked sections once on scroll. */
+function useReveal(route: RoutePath) {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (!els.length) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      els.forEach((el) => el.classList.add("is-shown"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-shown");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+    els.forEach((el) => {
+      if (!el.classList.contains("is-shown")) io.observe(el);
+    });
+    return () => io.disconnect();
   }, [route]);
 }
 
@@ -88,7 +116,7 @@ function HomeDirectory() {
       aria-label="Explore PDN Elevators"
       className="bg-paper px-5 py-20 md:px-12 md:py-24"
     >
-      <div className="mx-auto max-w-[1500px]">
+      <div data-reveal className="reveal mx-auto max-w-[1500px]">
         <p className="text-xs font-semibold tracking-[0.14em] text-drive uppercase">
           Explore the site
         </p>
@@ -97,10 +125,10 @@ function HomeDirectory() {
             <a
               key={page.path}
               href={routeHref(page.path)}
-              className="group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-nil/65 p-6 transition-colors hover:border-ink hover:bg-nil"
+              className="lift-card group flex flex-col justify-between rounded-[3px] border border-ink/15 bg-white/70 p-6 hover:border-ink hover:bg-white"
             >
               <div>
-                <span className="font-mono text-xs tabular-nums text-door">{page.code}</span>
+                <span className="font-mono text-xs tabular-nums text-drive">{page.code}</span>
                 <h2 className="mt-3 font-display text-xl leading-tight">{page.title}</h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink/75">{page.summary}</p>
               </div>
@@ -119,6 +147,7 @@ export default function App() {
   const [use, setUse] = useState<UseId>("homes");
   const route = useRoute();
   useTone(route);
+  useReveal(route);
 
   return (
     <>

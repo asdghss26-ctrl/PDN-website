@@ -122,7 +122,8 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
   const size = { w: 1, h: 1 };
   /** The part of the screen the model may use. It changes with the text of each step. */
   let safeAt = (_: number): Box => ({ x: 0, y: 0, w: size.w, h: size.h });
-  let maxRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const cap = () => Math.min(window.devicePixelRatio || 1, 2);
+  let maxRatio = cap();
   /** Pixels we are willing to draw per frame, so very large screens stay smooth. */
   const BUDGET = 4.5e6;
   const ratio = () => Math.min(maxRatio, Math.max(1, Math.sqrt(BUDGET / (size.w * size.h))));
@@ -249,20 +250,55 @@ export async function createStage(canvas: HTMLCanvasElement, options: Options) {
     options.onFrame({ s, night: dark, focus, locate });
   }
 
-  /* Drop the resolution a little if the device cannot keep up. */
+  /* Drop the resolution a little if the device cannot keep up, then recover when stable. */
   let slow = 0;
+  let fast = 0;
   function watchSpeed(dt: number) {
-    slow = dt > 0.028 ? slow + 1 : Math.max(0, slow - 2);
+    if (dt > 0.028) {
+      slow += 1;
+      fast = 0;
+    } else {
+      slow = Math.max(0, slow - 1);
+      fast += 1;
+    }
+
     if (slow > 40 && ratio() <= 1 && shading) {
       shading = false;
       slow = 0;
+      fast = 0;
       dirty = true;
+      return;
     }
     if (slow > 40 && ratio() > 1) {
       maxRatio = Math.max(1, ratio() - 0.25);
       slow = 0;
+      fast = 0;
       renderer.setPixelRatio(ratio());
       renderer.setSize(size.w, size.h, false);
+      dirty = true;
+      return;
+    }
+
+    // Recover quality after sustained fast frames.
+    if (fast > 120) {
+      let changed = false;
+      if (!shading) {
+        shading = true;
+        changed = true;
+      }
+      const targetMax = cap();
+      if (maxRatio < targetMax) {
+        maxRatio = Math.min(targetMax, maxRatio + 0.25);
+        renderer.setPixelRatio(ratio());
+        renderer.setSize(size.w, size.h, false);
+        changed = true;
+      }
+      if (changed) {
+        dirty = true;
+        fast = 0;
+      } else {
+        fast = 60;
+      }
     }
   }
 

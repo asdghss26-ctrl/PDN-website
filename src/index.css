@@ -19,16 +19,17 @@
   --font-display: "Special Gothic Expanded One", "Arial Black", sans-serif;
   --font-sans: "Special Gothic Variable", "Helvetica Neue", Arial, sans-serif;
 
-  /* Machine-room green, and the paint on the parts */
-  --color-nil: #c6d6c9;
-  --color-paper: #eef3ec;
-  --color-ink: #10231e;
-  --color-night: #0c1916;
-  --color-pale: #dfeae0;
-  --color-door: #1d4d3f;
+  /* Warm light theme */
+  --color-nil: #dce8df;
+  --color-paper: #f3f1e8;
+  --color-ink: #10221a;
+  --color-night: #0c1b14;
+  --color-pale: #e7ece4;
+  --color-door: #163d2d;
   --color-lamp: #ffedc9;
-  --color-drive: #23735a;
+  --color-drive: #14503a;
   --color-turn: #f5b417;
+  --color-brass: #c8962e;
   --color-stop: #c23a22;
 
   --ease-door: cubic-bezier(0.7, 0, 0.2, 1);
@@ -331,5 +332,66 @@
       var(--color-ink) calc(50% - 1px) calc(50% + 1px),
       var(--color-turn) calc(50% + 1px)
     );
+  }
+
+  /* Section reveal: rise 16px and fade in once. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 400ms ease, transform 400ms ease;
+  }
+  .reveal.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Card lift */
+  .lift-card {
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+  @media (hover: hover) {
+    .lift-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(16, 34, 26, 0.08);
+    }
+  }
+  .lift-card:active {
+    transform: translateY(-1px);
+  }
+
+  /* Dialog / sheet transitions */
+  .dialog-backdrop {
+    animation: fade-in 220ms ease;
+  }
+  .dialog-panel {
+    animation: dialog-in 260ms ease;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .lift-card {
+      transition: border-color 220ms ease !important;
+    }
+    .lift-card:hover,
+    .lift-card:active {
+      transform: none;
+      box-shadow: none;
+    }
+    .dialog-backdrop,
+    .dialog-panel {
+      animation: none !important;
+    }
   }
 }

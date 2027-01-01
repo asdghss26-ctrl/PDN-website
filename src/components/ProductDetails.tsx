@@ -20,7 +20,7 @@ export function ProductDetails({ item, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-night/80 p-4 sm:p-6"
+      className="dialog-backdrop fixed inset-0 z-50 grid place-items-center bg-night/70 p-4 sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -31,7 +31,7 @@ export function ProductDetails({ item, onClose }: Props) {
         aria-modal="true"
         aria-labelledby="product-details-title"
         aria-describedby="product-details-summary"
-        className="max-h-[85svh] w-full max-w-[44rem] overflow-y-auto border-2 border-ink bg-paper text-ink"
+        className="dialog-panel max-h-[85svh] w-full max-w-[44rem] overflow-y-auto border-2 border-ink bg-paper text-ink"
       >
         <div className="flex items-start justify-between gap-6 border-b border-ink/15 px-6 py-5 md:px-8">
           <p className="text-xs font-semibold tracking-[0.12em] text-drive uppercase">

@@ -10,6 +10,10 @@ export function Process() {
   const [open, setOpen] = useState<boolean[]>(() => PROCESS.map(() => false));
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(PROCESS.map(() => true));
+      return;
+    }
     const watcher = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -27,7 +31,7 @@ export function Process() {
 
   return (
     <section id="process" data-tone="nil" className="bg-nil px-5 pb-20 pt-16 md:px-12 md:pb-28 md:pt-20">
-      <div className="mx-auto max-w-[1500px]">
+      <div data-reveal className="reveal mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-door uppercase">

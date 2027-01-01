@@ -33,7 +33,7 @@ export function ProductGrid({ category }: Props) {
         {items.map((product) => (
           <li
             key={product.id}
-            className="flex flex-col rounded-[3px] border border-pale/20 border-t-2 border-t-turn bg-ink/35 p-5"
+            className="lift-card flex flex-col rounded-[3px] border border-ink/15 border-t-2 border-t-brass bg-white p-5"
           >
             {product.photos[0] && (
               <img
@@ -43,14 +43,14 @@ export function ProductGrid({ category }: Props) {
               />
             )}
             <h3 className="font-display text-lg leading-tight">{product.name}</h3>
-            <p className="mt-2 flex-1 text-xs leading-relaxed text-pale/75">
+            <p className="mt-2 flex-1 text-xs leading-relaxed text-ink/70">
               {product.categories.map((id) => CATEGORY_NAMES[id]).join(" / ")}
             </p>
             <button
               type="button"
               aria-haspopup="dialog"
               onClick={() => setSelected(product)}
-              className="mt-5 inline-flex min-h-[44px] items-center self-start border-b-2 border-turn text-sm font-semibold text-turn transition-colors hover:text-pale"
+              className="mt-5 inline-flex min-h-[44px] items-center self-start border-b-2 border-drive text-sm font-semibold text-drive transition-colors duration-200 hover:text-ink"
             >
               View details
             </button>
